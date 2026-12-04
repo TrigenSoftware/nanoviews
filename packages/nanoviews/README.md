@@ -2,7 +2,6 @@
 
 [![ESM-only package][package]][package-url]
 [![NPM version][npm]][npm-url]
-[![Dependencies status][deps]][deps-url]
 [![Install size][size]][size-url]
 [![Build status][build]][build-url]
 [![Coverage status][coverage]][coverage-url]
@@ -13,10 +12,7 @@
 [npm]: https://img.shields.io/npm/v/nanoviews.svg
 [npm-url]: https://npmjs.com/package/nanoviews
 
-[deps]: https://img.shields.io/librariesio/release/npm/nanoviews
-[deps-url]: https://libraries.io/npm/nanoviews
-
-[size]: https://deno.bundlejs.com/badge?q=nanoviews
+[size]: https://img.shields.io/bundlejs/size/nanoviews
 [size-url]: https://bundlejs.com/?q=nanoviews
 
 [build]: https://img.shields.io/github/actions/workflow/status/TrigenSoftware/nanoviews/tests.yml?branch=main

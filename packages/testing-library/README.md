@@ -2,7 +2,6 @@
 
 [![ESM-only package][package]][package-url]
 [![NPM version][npm]][npm-url]
-[![Dependencies status][deps]][deps-url]
 [![Build status][build]][build-url]
 
 [package]: https://img.shields.io/badge/package-ESM--only-ffe536.svg
@@ -10,9 +9,6 @@
 
 [npm]: https://img.shields.io/npm/v/@nanoviews/testing-library.svg
 [npm-url]: https://npmjs.com/package/@nanoviews/testing-library
-
-[deps]: https://img.shields.io/librariesio/release/npm/@nanoviews/testing-library
-[deps-url]: https://libraries.io/npm/@nanoviews%2Ftesting-library
 
 [build]: https://img.shields.io/github/actions/workflow/status/TrigenSoftware/nanoviews/tests.yml?branch=main
 [build-url]: https://github.com/TrigenSoftware/nanoviews/actions
