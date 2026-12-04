@@ -312,7 +312,7 @@ export interface ImgHTMLAttributes<T extends HTMLElement> extends HTMLAttributes
   alt?: Signalish<string | EmptyValue>
   crossOrigin?: Signalish<CrossOrigin>
   decoding?: Signalish<'async' | 'auto' | 'sync' | EmptyValue>
-  fetchPriority?: Signalish<'high' | 'low' | 'auto'>
+  fetchPriority?: Signalish<'high' | 'low' | 'auto' | EmptyValue>
   height?: Signalish<number | string | EmptyValue>
   isMap?: Signalish<boolean | EmptyValue>
   loading?: Signalish<'eager' | 'lazy' | EmptyValue>
@@ -488,7 +488,7 @@ export interface LinkHTMLAttributes<T extends HTMLElement> extends HTMLAttribute
   blocking?: Signalish<'render' | EmptyValue>
   crossOrigin?: Signalish<CrossOrigin>
   disabled?: Signalish<boolean | EmptyValue>
-  fetchPriority?: Signalish<'high' | 'low' | 'auto'>
+  fetchPriority?: Signalish<'high' | 'low' | 'auto' | EmptyValue>
   href?: Signalish<string | EmptyValue>
   hrefLang?: Signalish<string | EmptyValue>
   integrity?: Signalish<string | EmptyValue>
