@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.2](https://github.com/TrigenSoftware/nanoviews/compare/v1.1.1...v1.1.2) (2026-12-04)
+
+### Bug Fixes
+
+* let `img` and `link` take an empty `fetchPriority` ([#108](https://github.com/TrigenSoftware/nanoviews/issues/108)) ([fd71eaa](https://github.com/TrigenSoftware/nanoviews/commit/fd71eaa432b4824061339554c27090dda03ea077))
+
 ## [1.1.1](https://github.com/TrigenSoftware/nanoviews/compare/v1.0.1...v1.1.1) (2026-10-28)
 
 ### Bug Fixes
