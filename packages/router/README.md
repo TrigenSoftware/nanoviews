@@ -2,7 +2,6 @@
 
 [![ESM-only package][package]][package-url]
 [![NPM version][npm]][npm-url]
-[![Dependencies status][deps]][deps-url]
 [![Install size][size]][size-url]
 [![Build status][build]][build-url]
 [![Coverage status][coverage]][coverage-url]
@@ -13,10 +12,7 @@
 [npm]: https://img.shields.io/npm/v/@nanoviews/router.svg
 [npm-url]: https://npmjs.com/package/@nanoviews/router
 
-[deps]: https://img.shields.io/librariesio/release/npm/@nanoviews/router
-[deps-url]: https://libraries.io/npm/@nanoviews%2Frouter
-
-[size]: https://deno.bundlejs.com/badge?q=@nanoviews/router
+[size]: https://img.shields.io/bundlejs/size/@nanoviews/router
 [size-url]: https://bundlejs.com/?q=@nanoviews/router
 
 [build]: https://img.shields.io/github/actions/workflow/status/TrigenSoftware/nanoviews/tests.yml?branch=main
