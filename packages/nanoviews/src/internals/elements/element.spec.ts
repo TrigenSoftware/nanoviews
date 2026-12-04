@@ -91,6 +91,24 @@ describe('nanoviews', () => {
           expect(container.innerHTML).toBe('<div><a>Link!</a></div>')
         })
 
+        it('should remove reactive fetchpriority from img and link', () => {
+          const fetchPriority = signal<'high' | undefined>('high')
+          const { container } = render(() => createElement('div')(
+            createElement('img', {
+              fetchPriority
+            }),
+            createElement('link', {
+              fetchPriority
+            })
+          ))
+
+          expect(container.innerHTML).toBe('<div><div><img fetchpriority="high"><link fetchpriority="high"></div></div>')
+
+          fetchPriority(undefined)
+
+          expect(container.innerHTML).toBe('<div><div><img><link></div></div>')
+        })
+
         it('should render boolean reactive attribute', () => {
           const dataValue = signal<string | boolean>('#')
           const { container } = render(() => createElement('span', {
