@@ -67,7 +67,7 @@ Hand an instance over as it is, without calling it: in `render(Counter({ $count 
 
 ### The Mount Target and `container`
 
-The view is mounted into a fresh `<div>` appended to the container, and the container is `document.body` by default. So `container.innerHTML` starts with that `<div>`, which is `container.firstElementChild`:
+The view is mounted into a fresh `<div>` appended to the container, and the container is `document.body` by default. So `container.innerHTML` starts with that `<div>`, which `render` returns as `target`:
 
 ```ts
 import { it, expect } from 'vitest'
@@ -75,9 +75,10 @@ import { render } from '@nanoviews/testing-library'
 import { p } from 'nanoviews'
 
 it('should render a paragraph', () => {
-  const { container } = render(() => p()('Hello'))
+  const { container, target } = render(() => p()('Hello'))
 
   expect(container.innerHTML).toBe('<div><p>Hello</p></div>')
+  expect(target.innerHTML).toBe('<p>Hello</p>')
 })
 ```
 

@@ -60,6 +60,7 @@ export function render<Q extends Queries = typeof defaultQueries>(app: App, rend
 
   return {
     container,
+    target,
     debug(el: HTMLElement = container) {
       console.log(prettyDOM(el))
     },
