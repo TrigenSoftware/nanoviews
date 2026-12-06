@@ -38,7 +38,7 @@ describe('nanoviews', () => {
       it('should handle static value', () => {
         const { container } = render(StaticValue())
 
-        expect(container.innerHTML).toBe('<div><b>True</b></div>')
+        expect(container.innerHTML).toBe('<b>True</b>')
       })
 
       it('should handle reactive value', () => {
@@ -47,11 +47,11 @@ describe('nanoviews', () => {
           value
         }))
 
-        expect(container.innerHTML).toBe('<div><b>True: true</b></div>')
+        expect(container.innerHTML).toBe('<b>True: true</b>')
 
         value(false)
 
-        expect(container.innerHTML).toBe('<div>False</div>')
+        expect(container.innerHTML).toBe('False')
       })
 
       it('should handle reactive value then only', () => {
@@ -60,11 +60,11 @@ describe('nanoviews', () => {
           value
         }))
 
-        expect(container.innerHTML).toBe('<div><b>True: true</b></div>')
+        expect(container.innerHTML).toBe('<b>True: true</b>')
 
         value(false)
 
-        expect(container.innerHTML).toBe('<div></div>')
+        expect(container.innerHTML).toBe('')
       })
 
       it('should render a write to the condition made by the branch it selected', () => {
@@ -88,12 +88,12 @@ describe('nanoviews', () => {
 
         $open(true)
 
-        expect(container.innerHTML).toBe('<div><i>closed</i></div>')
+        expect(container.innerHTML).toBe('<i>closed</i>')
 
         // the branch the write brought back is live, not merely rendered
         $text('shut')
 
-        expect(container.innerHTML).toBe('<div><i>shut</i></div>')
+        expect(container.innerHTML).toBe('<i>shut</i>')
       })
 
       it('should render a write to the condition made while the branch renders', () => {
@@ -119,7 +119,7 @@ describe('nanoviews', () => {
 
         $open(true)
 
-        expect(container.innerHTML).toBe('<div><i>closed</i></div>')
+        expect(container.innerHTML).toBe('<i>closed</i>')
         expect(runs).toEqual([0, 0])
 
         $tick(1)
@@ -153,7 +153,7 @@ describe('nanoviews', () => {
           }
         ))
 
-        expect(container.innerHTML).toBe('<div><i>closed</i></div>')
+        expect(container.innerHTML).toBe('<i>closed</i>')
         expect(runs).toEqual([0])
 
         $tick(1)
@@ -231,7 +231,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><b>dark</b></div>')
+        expect(container.innerHTML).toBe('<b>dark</b>')
       })
     })
   })

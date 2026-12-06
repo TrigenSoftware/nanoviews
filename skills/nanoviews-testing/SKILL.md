@@ -1,6 +1,6 @@
 ---
 name: nanoviews-testing
-description: "Conventions and API for unit-testing nanoviews views with @nanoviews/testing-library and Vitest: the happy-dom setup and cleanup entry, what render takes (a function returning a view, a component instance among them), what container is, driving value and checked bindings with fireEvent, synchronous assertions after signal writes, awaiting resolved/query/onMount data, overriding dependency injection with context$ and provide, and rendering composed stories. Apply when writing or editing *.spec.ts files for nanoviews components, blocks or stores wired into views."
+description: "Conventions and API for unit-testing nanoviews views with @nanoviews/testing-library and Vitest: the happy-dom setup and cleanup entry, what render takes (a function returning a view, a component instance among them), what container and baseElement are, driving value and checked bindings with fireEvent, synchronous assertions after signal writes, awaiting resolved/query/onMount data, overriding dependency injection with context$ and provide, and rendering composed stories. Apply when writing or editing *.spec.ts files for nanoviews components, blocks or stores wired into views."
 license: MIT
 compatibility:
   - Claude Code
@@ -47,7 +47,7 @@ metadata:
 ## Mental model
 
 - Synchronous: when a signal write or a `fireEvent` call returns, the DOM is updated. Assert on the next line, without `await`; waits are for promises and the `select` cases below.
-- `container` is `document.body` by default, and the view sits in a fresh `<div>` in it: `container.innerHTML` is `'<div>...</div>'`, and a `portal` into the body lands next to that `<div>`.
+- `container` is the fresh `<div>` that the view is mounted into, so `container.innerHTML` is the HTML of the view. `baseElement` is `document.body` by default: the queries search it, and a `portal` into the body lands in it, next to the container.
 - Blocks detach rather than hide: a hidden `show_` child is out of the document, an `if_` branch switched away from is gone with its state. Assert absence with `queryBy*` returning `null`.
 
 ## Setup

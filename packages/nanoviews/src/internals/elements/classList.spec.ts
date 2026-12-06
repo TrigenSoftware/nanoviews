@@ -66,7 +66,7 @@ describe('nanoviews', () => {
           it('should render static class list', () => {
             const { container } = render(StaticValue())
 
-            expect(container.innerHTML).toBe('<div><div class="class1 class3">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div class="class1 class3">Hello, world!</div>')
           })
 
           it('should join a list with no accessors once, without an effect', () => {
@@ -135,19 +135,19 @@ describe('nanoviews', () => {
               rounded
             }))
 
-            expect(container.innerHTML).toBe('<div><button class="button primary">Hello, world!</button></div>')
+            expect(container.innerHTML).toBe('<button class="button primary">Hello, world!</button>')
 
             primary(false)
 
-            expect(container.innerHTML).toBe('<div><button class="button regular">Hello, world!</button></div>')
+            expect(container.innerHTML).toBe('<button class="button regular">Hello, world!</button>')
 
             rounded(true)
 
-            expect(container.innerHTML).toBe('<div><button class="button regular rounded">Hello, world!</button></div>')
+            expect(container.innerHTML).toBe('<button class="button regular rounded">Hello, world!</button>')
 
             primary(true)
 
-            expect(container.innerHTML).toBe('<div><button class="button primary rounded">Hello, world!</button></div>')
+            expect(container.innerHTML).toBe('<button class="button primary rounded">Hello, world!</button>')
           })
 
           it('should render partially reactive class list', () => {
@@ -157,15 +157,15 @@ describe('nanoviews', () => {
               rounded: true
             }))
 
-            expect(container.innerHTML).toBe('<div><button class="button primary rounded">Hello, world!</button></div>')
+            expect(container.innerHTML).toBe('<button class="button primary rounded">Hello, world!</button>')
 
             primary(false)
 
-            expect(container.innerHTML).toBe('<div><button class="button regular rounded">Hello, world!</button></div>')
+            expect(container.innerHTML).toBe('<button class="button regular rounded">Hello, world!</button>')
 
             primary(true)
 
-            expect(container.innerHTML).toBe('<div><button class="button primary rounded">Hello, world!</button></div>')
+            expect(container.innerHTML).toBe('<button class="button primary rounded">Hello, world!</button>')
           })
 
           it('should render reactive class list on SVG element', () => {
@@ -206,11 +206,11 @@ describe('nanoviews', () => {
               ]
             }))
 
-            expect(container.innerHTML).toBe('<div><div class="card card_wide">Card</div></div>')
+            expect(container.innerHTML).toBe('<div class="card card_wide">Card</div>')
 
             dark(true)
 
-            expect(container.innerHTML).toBe('<div><div class="card card_wide card_dark">Card</div></div>')
+            expect(container.innerHTML).toBe('<div class="card card_wide card_dark">Card</div>')
           })
 
           it('should type and return a string, an accessor or either', () => {
@@ -230,11 +230,11 @@ describe('nanoviews', () => {
               class: classList('button', () => primary() && 'button_primary')
             })())
 
-            expect(container.innerHTML).toBe('<div><div class="button button_primary"></div></div>')
+            expect(container.innerHTML).toBe('<div class="button button_primary"></div>')
 
             primary(false)
 
-            expect(container.innerHTML).toBe('<div><div class="button"></div></div>')
+            expect(container.innerHTML).toBe('<div class="button"></div>')
           })
         })
       })

@@ -65,9 +65,9 @@ render(Counter({
 
 Hand an instance over as it is, without calling it: in `render(Counter({ $count })())` the render of `Counter` runs right there, outside of `mount`, where an `effect$` throws `Cannot read properties of undefined (reading 'depsTail')`. Anything that is not a function, such as a node built by hand, throws a `TypeError` when `render` calls it. TypeScript rejects both.
 
-### The Mount Target and `container`
+### `container` and `baseElement`
 
-The view is mounted into a fresh `<div>` appended to the container, and the container is `document.body` by default. So `container.innerHTML` starts with that `<div>`, which `render` returns as `target`:
+The view is mounted into a fresh `<div>` appended to `document.body`. `render` returns that `<div>` as `container`, and the body as `baseElement`:
 
 ```ts
 import { it, expect } from 'vitest'
@@ -75,14 +75,14 @@ import { render } from '@nanoviews/testing-library'
 import { p } from 'nanoviews'
 
 it('should render a paragraph', () => {
-  const { container, target } = render(() => p()('Hello'))
+  const { container, baseElement } = render(() => p()('Hello'))
 
-  expect(container.innerHTML).toBe('<div><p>Hello</p></div>')
-  expect(target.innerHTML).toBe('<p>Hello</p>')
+  expect(container.innerHTML).toBe('<p>Hello</p>')
+  expect(baseElement.innerHTML).toBe('<div><p>Hello</p></div>')
 })
 ```
 
-A node that a [`portal`](/guides/advanced/#portal) mounts into `document.body` lands next to that `<div>`, not inside it, and goes away with the view:
+A node that a [`portal`](/guides/advanced/#portal) mounts into `document.body` lands next to the container, not inside it, so it is found in `baseElement`. It goes away with the view:
 
 ```ts
 import { it, expect } from 'vitest'
@@ -90,22 +90,23 @@ import { render } from '@nanoviews/testing-library'
 import { div, p, portal } from 'nanoviews'
 
 it('should render the toast next to the view', () => {
-  const { container } = render(() => (
+  const { container, baseElement } = render(() => (
     div()(
       'Page',
       portal(() => document.body, p()('Toast'))
     )
   ))
 
-  expect(container.innerHTML).toBe('<div><div>Page</div></div><p>Toast</p>')
+  expect(container.innerHTML).toBe('<div>Page</div>')
+  expect(baseElement.innerHTML).toBe('<div><div>Page</div></div><p>Toast</p>')
 })
 ```
 
-Another target or container goes into the [options](/testing/api/#renderoptions) of `render`.
+Another container or base element goes into the [options](/testing/api/#renderoptions) of `render`.
 
 ### Queries and `screen`
 
-Queries are bound to the container, so they can be destructured from the `render` result or taken from `screen`. With the default container both query `document.body`:
+Queries are bound to the base element, so they can be destructured from the `render` result or taken from `screen`. With the default base element both query `document.body`:
 
 ```ts
 import { it, expect } from 'vitest'
@@ -547,7 +548,7 @@ it('should use the default theme', () => {
     )
   ))
 
-  expect(container.innerHTML).toBe('<div><div class="card card_light">Hello</div></div>')
+  expect(container.innerHTML).toBe('<div class="card card_light">Hello</div>')
 })
 ```
 
@@ -687,7 +688,7 @@ it('should render the name', async () => {
 
   await name
 
-  expect(container.innerHTML).toBe('<div><p>Rick</p></div>')
+  expect(container.innerHTML).toBe('<p>Rick</p>')
 })
 ```
 
@@ -718,7 +719,7 @@ it('should render the name from the API', async () => {
 
   await waitTasks($name)
 
-  expect(container.innerHTML).toBe('<div><p>Rick</p></div>')
+  expect(container.innerHTML).toBe('<p>Rick</p>')
 })
 ```
 
@@ -785,11 +786,11 @@ it('should follow the primary arg', () => {
     primary: $primary
   }))
 
-  expect(container.innerHTML).toBe('<div><button class="button button_primary">Send</button></div>')
+  expect(container.innerHTML).toBe('<button class="button button_primary">Send</button>')
 
   $primary(false)
 
-  expect(container.innerHTML).toBe('<div><button class="button">Send</button></div>')
+  expect(container.innerHTML).toBe('<button class="button">Send</button>')
 })
 ```
 
