@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.2.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.0.0...v1.2.0) (2026-12-06)
+
+### Features
+
+* return the mount target from `render` ([#111](https://github.com/TrigenSoftware/nanoviews/issues/111)) ([6e61918](https://github.com/TrigenSoftware/nanoviews/commit/6e6191809a156ee2589274981fc47bcc1d045767))
+
 ## [1.0.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.0.0-alpha.9...v1.0.0) (2026-10-21)
 
 ### Nanoviews 1.0 🎉
