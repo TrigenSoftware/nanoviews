@@ -692,7 +692,7 @@ describe('style', () => {
   it('should render static value', () => {
     const { container } = render(StaticValue())
 
-    expect(container.innerHTML).toBe('<div><div style="color: green;">Hello, world!</div></div>')
+    expect(container.innerHTML).toBe('<div style="color: green;">Hello, world!</div>')
   })
 
   it('should render overridden value', () => {
@@ -700,7 +700,7 @@ describe('style', () => {
       color: 'red'
     }))
 
-    expect(container.innerHTML).toBe('<div><div style="color: red;">Hello, world!</div></div>')
+    expect(container.innerHTML).toBe('<div style="color: red;">Hello, world!</div>')
   })
 
   it('should render reactive value', () => {
@@ -709,16 +709,16 @@ describe('style', () => {
       color: $color
     }))
 
-    expect(container.innerHTML).toBe('<div><div style="color: green;">Hello, world!</div></div>')
+    expect(container.innerHTML).toBe('<div style="color: green;">Hello, world!</div>')
 
     $color('red')
 
-    expect(container.innerHTML).toBe('<div><div style="color: red;">Hello, world!</div></div>')
+    expect(container.innerHTML).toBe('<div style="color: red;">Hello, world!</div>')
   })
 })
 ```
 
-Import the stories module as a namespace: `composeStories` takes the meta from its `default` export and composes the stories of the other exports. The extra `<div>` in `container.innerHTML` is the element the view was mounted into: `container` is `document.body`, and `render` creates the target `<div>` inside of it.
+Import the stories module as a namespace: `composeStories` takes the meta from its `default` export and composes the stories of the other exports.
 
 ## Args
 
@@ -787,13 +787,13 @@ const { Default, Dark } = composeStories(Stories, preview)
 it('should take the theme from the preview decorator', () => {
   const { container } = render(Default())
 
-  expect(container.innerHTML).toBe('<div><span>light</span></div>')
+  expect(container.innerHTML).toBe('<span>light</span>')
 })
 
 it('should take the globals of the story', () => {
   const { container } = render(Dark())
 
-  expect(container.innerHTML).toBe('<div><span>dark</span></div>')
+  expect(container.innerHTML).toBe('<span>dark</span>')
 })
 ```
 
@@ -835,7 +835,7 @@ it('should greet the loaded user', async () => {
 
   const { container } = render(Loaded())
 
-  expect(container.innerHTML).toBe('<div><p>Hello, Ada</p></div>')
+  expect(container.innerHTML).toBe('<p>Hello, Ada</p>')
 })
 ```
 

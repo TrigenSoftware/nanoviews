@@ -34,7 +34,7 @@ describe('nanoviews', () => {
         it('should render static primitive child', () => {
           const { container } = render(StaticPrimitiveChild())
 
-          expect(container.innerHTML).toBe('<div><b>Hello, world!</b></div>')
+          expect(container.innerHTML).toBe('<b>Hello, world!</b>')
         })
 
         it('should render reactive primitive child', () => {
@@ -43,17 +43,17 @@ describe('nanoviews', () => {
             text
           }))
 
-          expect(container.innerHTML).toBe('<div><b>Hello, world!</b></div>')
+          expect(container.innerHTML).toBe('<b>Hello, world!</b>')
 
           text('Hello, nanoviews!')
 
-          expect(container.innerHTML).toBe('<div><b>Hello, nanoviews!</b></div>')
+          expect(container.innerHTML).toBe('<b>Hello, nanoviews!</b>')
         })
 
         it('should render static primitive attribute', () => {
           const { container } = render(StaticPrimitiveAttribute())
 
-          expect(container.innerHTML).toBe('<div><a href="#">Link!</a></div>')
+          expect(container.innerHTML).toBe('<a href="#">Link!</a>')
         })
 
         it('should render reactive primitive attribute', () => {
@@ -62,11 +62,11 @@ describe('nanoviews', () => {
             href
           }))
 
-          expect(container.innerHTML).toBe('<div><a href="#">Link!</a></div>')
+          expect(container.innerHTML).toBe('<a href="#">Link!</a>')
 
           href('https://github.com/dangreen')
 
-          expect(container.innerHTML).toBe('<div><a href="https://github.com/dangreen">Link!</a></div>')
+          expect(container.innerHTML).toBe('<a href="https://github.com/dangreen">Link!</a>')
         })
 
         it('should remove reactive attribute', () => {
@@ -75,20 +75,20 @@ describe('nanoviews', () => {
             href
           }))
 
-          expect(container.innerHTML).toBe('<div><a href="#">Link!</a></div>')
+          expect(container.innerHTML).toBe('<a href="#">Link!</a>')
 
           // @ts-expect-error - test case
           href(null)
 
-          expect(container.innerHTML).toBe('<div><a>Link!</a></div>')
+          expect(container.innerHTML).toBe('<a>Link!</a>')
 
           href('#')
 
-          expect(container.innerHTML).toBe('<div><a href="#">Link!</a></div>')
+          expect(container.innerHTML).toBe('<a href="#">Link!</a>')
 
           href(undefined)
 
-          expect(container.innerHTML).toBe('<div><a>Link!</a></div>')
+          expect(container.innerHTML).toBe('<a>Link!</a>')
         })
 
         it('should remove reactive fetchpriority from img and link', () => {
@@ -102,11 +102,11 @@ describe('nanoviews', () => {
             })
           ))
 
-          expect(container.innerHTML).toBe('<div><div><img fetchpriority="high"><link fetchpriority="high"></div></div>')
+          expect(container.innerHTML).toBe('<div><img fetchpriority="high"><link fetchpriority="high"></div>')
 
           fetchPriority(undefined)
 
-          expect(container.innerHTML).toBe('<div><div><img><link></div></div>')
+          expect(container.innerHTML).toBe('<div><img><link></div>')
         })
 
         it('should render boolean reactive attribute', () => {
@@ -115,15 +115,15 @@ describe('nanoviews', () => {
             'data-value': dataValue
           })('Data attribute test'))
 
-          expect(container.innerHTML).toBe('<div><span data-value="#">Data attribute test</span></div>')
+          expect(container.innerHTML).toBe('<span data-value="#">Data attribute test</span>')
 
           dataValue(true)
 
-          expect(container.innerHTML).toBe('<div><span data-value="true">Data attribute test</span></div>')
+          expect(container.innerHTML).toBe('<span data-value="true">Data attribute test</span>')
 
           dataValue(false)
 
-          expect(container.innerHTML).toBe('<div><span data-value="false">Data attribute test</span></div>')
+          expect(container.innerHTML).toBe('<span data-value="false">Data attribute test</span>')
         })
 
         it('should remove boolean attribute on false', () => {
@@ -133,7 +133,7 @@ describe('nanoviews', () => {
             hidden: true
           }))
 
-          expect(container.innerHTML).toBe('<div><input type="checkbox" hidden="true"></div>')
+          expect(container.innerHTML).toBe('<input type="checkbox" hidden="true">')
         })
 
         it('should toggle reactive boolean attribute', () => {
@@ -147,12 +147,12 @@ describe('nanoviews', () => {
 
           disabled(false)
 
-          expect(container.innerHTML).toBe('<div><button>Save</button></div>')
+          expect(container.innerHTML).toBe('<button>Save</button>')
           expect(button.disabled).toBe(false)
 
           disabled(true)
 
-          expect(container.innerHTML).toBe('<div><button disabled="true">Save</button></div>')
+          expect(container.innerHTML).toBe('<button disabled="true">Save</button>')
         })
 
         it('should keep false as a string on enumerated and aria attributes', () => {
@@ -164,11 +164,11 @@ describe('nanoviews', () => {
             'aria-hidden': hidden
           })('Text'))
 
-          expect(container.innerHTML).toBe('<div><div draggable="false" contenteditable="false" spellcheck="false" aria-hidden="false">Text</div></div>')
+          expect(container.innerHTML).toBe('<div draggable="false" contenteditable="false" spellcheck="false" aria-hidden="false">Text</div>')
 
           hidden(true)
 
-          expect(container.innerHTML).toBe('<div><div draggable="false" contenteditable="false" spellcheck="false" aria-hidden="true">Text</div></div>')
+          expect(container.innerHTML).toBe('<div draggable="false" contenteditable="false" spellcheck="false" aria-hidden="true">Text</div>')
         })
 
         it('should handle events', () => {
@@ -177,7 +177,7 @@ describe('nanoviews', () => {
             onClick
           }))
 
-          expect(container.innerHTML).toBe('<div><button>Click me!</button></div>')
+          expect(container.innerHTML).toBe('<button>Click me!</button>')
 
           fireEvent.click(screen.getByRole('button'))
 
@@ -288,13 +288,13 @@ describe('nanoviews', () => {
         it('should render children', () => {
           const { container } = render(Children())
 
-          expect(container.innerHTML).toBe('<div><ul><li>One</li><li>Two</li><li>Three</li></ul></div>')
+          expect(container.innerHTML).toBe('<ul><li>One</li><li>Two</li><li>Three</li></ul>')
         })
 
         it('should render no elements without children', () => {
           const { container } = render(NoChildren())
 
-          expect(container.innerHTML).toBe('<div><div><hr>^ hr, br &gt;<br>^ br, hr &gt;<hr></div></div>')
+          expect(container.innerHTML).toBe('<div><hr>^ hr, br &gt;<br>^ br, hr &gt;<hr></div>')
         })
 
         it('should render no nodes for empty and boolean children, but keep zero', () => {
@@ -306,8 +306,8 @@ describe('nanoviews', () => {
             0
           ))
 
-          expect(container.innerHTML).toBe('<div><div>0</div></div>')
-          expect(container.firstChild!.childNodes.length).toBe(1)
+          expect(container.innerHTML).toBe('<div>0</div>')
+          expect(container.childNodes.length).toBe(1)
         })
       })
     })

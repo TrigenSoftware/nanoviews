@@ -32,19 +32,19 @@ describe('nanoviews', () => {
         it('should render without slot', () => {
           const { container } = render(NoSlot())
 
-          expect(container.innerHTML).toBe('<div><div>Children: Hello!</div></div>')
+          expect(container.innerHTML).toBe('<div>Children: Hello!</div>')
         })
 
         it('should render slot', () => {
           const { container } = render(Slot())
 
-          expect(container.innerHTML).toBe('<div><div>Children: Hello! <b>World!</b></div></div>')
+          expect(container.innerHTML).toBe('<div>Children: Hello! <b>World!</b></div>')
         })
 
         it('should render slots in declaration order', () => {
           const { container } = render(Slots())
 
-          expect(container.innerHTML).toBe('<div><div><b>Hello! </b>World! <b>From Slot!</b></div></div>')
+          expect(container.innerHTML).toBe('<div><b>Hello! </b>World! <b>From Slot!</b></div>')
         })
       })
 
@@ -53,14 +53,14 @@ describe('nanoviews', () => {
           const { container } = render(ComponentSlots())
 
           expect(container.innerHTML).toBe(
-            '<div><main class="page"><header data-testid="header">Header content</header>Main content<footer data-testid="footer">Footer content</footer></main></div>'
+            '<main class="page"><header data-testid="header">Header content</header>Main content<footer data-testid="footer">Footer content</footer></main>'
           )
         })
 
         it('should take a slot without the children call', () => {
           const { container } = render(UncalledSlot())
 
-          expect(container.innerHTML).toBe('<div><main><header data-testid="header"></header>Main content</main></div>')
+          expect(container.innerHTML).toBe('<main><header data-testid="header"></header>Main content</main>')
         })
 
         it('should throw on a slot that is not declared', () => {
@@ -70,7 +70,7 @@ describe('nanoviews', () => {
         it('should provide context to a slot', () => {
           const { container } = render(SlotThroughContext())
 
-          expect(container.innerHTML).toBe('<div><div role="dialog">Edit<button>Save draft</button></div></div>')
+          expect(container.innerHTML).toBe('<div role="dialog">Edit<button>Save draft</button></div>')
         })
       })
 
@@ -78,7 +78,7 @@ describe('nanoviews', () => {
         it('should render a slot on its own', () => {
           const { container } = render(StandaloneSlot())
 
-          expect(container.innerHTML).toBe('<div><div><header class="alone">Alone</header></div></div>')
+          expect(container.innerHTML).toBe('<div><header class="alone">Alone</header></div>')
         })
 
         it('should take no children when the render has no children parameter', () => {

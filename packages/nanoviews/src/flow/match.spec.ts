@@ -39,7 +39,7 @@ describe('nanoviews', () => {
       it('should handle static value', () => {
         const { container } = render(StaticValue())
 
-        expect(container.innerHTML).toBe('<div><b>Ready</b></div>')
+        expect(container.innerHTML).toBe('<b>Ready</b>')
       })
 
       it('should handle reactive value', () => {
@@ -50,15 +50,15 @@ describe('nanoviews', () => {
           error
         }))
 
-        expect(container.innerHTML).toBe('<div><i>Loading</i></div>')
+        expect(container.innerHTML).toBe('<i>Loading</i>')
 
         loading(false)
 
-        expect(container.innerHTML).toBe('<div>Ready</div>')
+        expect(container.innerHTML).toBe('Ready')
 
         error(true)
 
-        expect(container.innerHTML).toBe('<div><b>Error</b></div>')
+        expect(container.innerHTML).toBe('<b>Error</b>')
       })
 
       it('should render nothing when no case holds and there is no default', () => {
@@ -69,11 +69,11 @@ describe('nanoviews', () => {
           error
         }))
 
-        expect(container.innerHTML).toBe('<div><i>Loading</i></div>')
+        expect(container.innerHTML).toBe('<i>Loading</i>')
 
         loading(false)
 
-        expect(container.innerHTML).toBe('<div></div>')
+        expect(container.innerHTML).toBe('')
       })
 
       it('should hand the case its own value, still a signal', () => {
@@ -82,13 +82,13 @@ describe('nanoviews', () => {
           post
         }))
 
-        expect(container.innerHTML).toBe('<div>No post</div>')
+        expect(container.innerHTML).toBe('No post')
 
         post({
           title: 'one'
         })
 
-        expect(container.innerHTML).toBe('<div><b>one</b></div>')
+        expect(container.innerHTML).toBe('<b>one</b>')
 
         // The branch took the signal, not the value: a change to the post
         // updates the text and leaves the branch where it is
@@ -98,7 +98,7 @@ describe('nanoviews', () => {
           title: 'two'
         })
 
-        expect(container.innerHTML).toBe('<div><b>two</b></div>')
+        expect(container.innerHTML).toBe('<b>two</b>')
         expect(container.querySelector('b')).toBe(node)
       })
 
@@ -110,7 +110,7 @@ describe('nanoviews', () => {
           error
         }))
 
-        expect(container.innerHTML).toBe('<div><i>Loading</i></div>')
+        expect(container.innerHTML).toBe('<i>Loading</i>')
         expect(error).not.toHaveBeenCalled()
 
         loading(false)
@@ -128,14 +128,14 @@ describe('nanoviews', () => {
           error
         }))
 
-        expect(container.innerHTML).toBe('<div><i>Loading</i></div>')
+        expect(container.innerHTML).toBe('<i>Loading</i>')
 
         batch(() => {
           loading(false)
           failed(true)
         })
 
-        expect(container.innerHTML).toBe('<div><b>Error</b></div>')
+        expect(container.innerHTML).toBe('<b>Error</b>')
         expect(error).toHaveBeenCalledOnce()
       })
 
@@ -152,11 +152,11 @@ describe('nanoviews', () => {
 
         // Without a batch the block settles on the default in between, and
         // that frame is what a `batch` around the pair hides
-        expect(container.innerHTML).toBe('<div>Ready</div>')
+        expect(container.innerHTML).toBe('Ready')
 
         failed(true)
 
-        expect(container.innerHTML).toBe('<div><b>Error</b></div>')
+        expect(container.innerHTML).toBe('<b>Error</b>')
         expect(error).toHaveBeenCalledTimes(2)
       })
 
@@ -167,7 +167,7 @@ describe('nanoviews', () => {
           default_(() => 'second')
         ))
 
-        expect(container.innerHTML).toBe('<div>first</div>')
+        expect(container.innerHTML).toBe('first')
       })
 
       it('should narrow value type of union signal in case child', () => {
@@ -212,7 +212,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><b>dark</b></div>')
+        expect(container.innerHTML).toBe('<b>dark</b>')
       })
     })
   })

@@ -19,7 +19,7 @@ describe('nanoviews', () => {
       it('should render static markup', () => {
         const { container } = render(StaticValue())
 
-        expect(container.innerHTML).toBe('<div><div><p>Hello, world!</p></div></div>')
+        expect(container.innerHTML).toBe('<div><p>Hello, world!</p></div>')
       })
 
       it('should render reactive markup', () => {
@@ -28,11 +28,11 @@ describe('nanoviews', () => {
           html
         }))
 
-        expect(container.innerHTML).toBe('<div><div><p>Hello, world!</p></div></div>')
+        expect(container.innerHTML).toBe('<div><p>Hello, world!</p></div>')
 
         html('<p>Hello, <b>nanoviews</b>!</p>')
 
-        expect(container.innerHTML).toBe('<div><div><p>Hello, <b>nanoviews</b>!</p></div></div>')
+        expect(container.innerHTML).toBe('<div><p>Hello, <b>nanoviews</b>!</p></div>')
       })
     })
   })

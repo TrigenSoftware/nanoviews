@@ -36,7 +36,7 @@ describe('nanoviews', () => {
       it('should render a static value', () => {
         const { container } = render(StaticValue())
 
-        expect(container.innerHTML).toBe('<div><b>shown</b></div>')
+        expect(container.innerHTML).toBe('<b>shown</b>')
       })
 
       it('should render nothing for a static falsy value without calling render', () => {
@@ -52,15 +52,15 @@ describe('nanoviews', () => {
           visible
         }))
 
-        expect(container.innerHTML).toBe('<div></div>')
+        expect(container.innerHTML).toBe('')
 
         visible(true)
 
-        expect(container.innerHTML).toBe('<div><b>content</b></div>')
+        expect(container.innerHTML).toBe('<b>content</b>')
 
         visible(false)
 
-        expect(container.innerHTML).toBe('<div></div>')
+        expect(container.innerHTML).toBe('')
       })
 
       it('should keep the tree alive and up to date across the toggles', () => {
@@ -72,7 +72,7 @@ describe('nanoviews', () => {
         }))
         const [node] = container.getElementsByTagName('b')
 
-        expect(container.innerHTML).toBe('<div><b>a</b></div>')
+        expect(container.innerHTML).toBe('<b>a</b>')
 
         visible(false)
         text('b')
@@ -80,7 +80,7 @@ describe('nanoviews', () => {
 
         // the tree is parked, not destroyed: the same node comes back, and
         // the binding kept it fresh while it was hidden
-        expect(container.innerHTML).toBe('<div><b>b</b></div>')
+        expect(container.innerHTML).toBe('<b>b</b>')
         expect(container.getElementsByTagName('b')[0]).toBe(node)
       })
 
@@ -93,20 +93,20 @@ describe('nanoviews', () => {
 
         fireEvent.click(counter)
 
-        expect(container.innerHTML).toBe('<div><button>Count: 1</button></div>')
+        expect(container.innerHTML).toBe('<button>Count: 1</button>')
 
         visible(false)
 
-        expect(container.innerHTML).toBe('<div></div>')
+        expect(container.innerHTML).toBe('')
 
         visible(true)
 
         expect(container.getElementsByTagName('button')[0]).toBe(counter)
-        expect(container.innerHTML).toBe('<div><button>Count: 1</button></div>')
+        expect(container.innerHTML).toBe('<button>Count: 1</button>')
 
         fireEvent.click(counter)
 
-        expect(container.innerHTML).toBe('<div><button>Count: 2</button></div>')
+        expect(container.innerHTML).toBe('<button>Count: 2</button>')
       })
 
       it('should build the child of a static value within the context it is placed in', () => {
@@ -116,7 +116,7 @@ describe('nanoviews', () => {
           ))
         ))
 
-        expect(container.innerHTML).toBe('<div><b>dark</b></div>')
+        expect(container.innerHTML).toBe('<b>dark</b>')
       })
     })
   })

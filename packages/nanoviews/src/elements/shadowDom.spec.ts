@@ -18,7 +18,7 @@ describe('nanoviews', () => {
       it('should attach shadow dom', () => {
         const { container } = render(Default())
 
-        expect(container.innerHTML).toBe('<div><div data-testid="shadow-root"></div></div>')
+        expect(container.innerHTML).toBe('<div data-testid="shadow-root"></div>')
 
         const shadowRoot = screen.getByTestId('shadow-root').shadowRoot
 

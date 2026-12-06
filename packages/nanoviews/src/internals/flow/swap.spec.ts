@@ -35,21 +35,21 @@ describe('nanoviews', () => {
           expect(ComponentA).toHaveBeenCalledTimes(1)
           expect(ComponentB).toHaveBeenCalledTimes(0)
           expect(decider).toHaveBeenCalledTimes(1)
-          expect(container.innerHTML).toBe('<div><div>(A) dark</div></div>')
+          expect(container.innerHTML).toBe('<div>(A) dark</div>')
 
           $value(false)
 
           expect(ComponentA).toHaveBeenCalledTimes(1)
           expect(ComponentB).toHaveBeenCalledTimes(1)
           expect(decider).toHaveBeenCalledTimes(2)
-          expect(container.innerHTML).toBe('<div><div>(B) dark</div></div>')
+          expect(container.innerHTML).toBe('<div>(B) dark</div>')
 
           $value(true)
 
           expect(ComponentA).toHaveBeenCalledTimes(2)
           expect(ComponentB).toHaveBeenCalledTimes(1)
           expect(decider).toHaveBeenCalledTimes(3)
-          expect(container.innerHTML).toBe('<div><div>(A) dark</div></div>')
+          expect(container.innerHTML).toBe('<div>(A) dark</div>')
         })
       })
     })

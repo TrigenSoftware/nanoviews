@@ -31,14 +31,14 @@ describe('nanoviews', () => {
       it('should render a static value', () => {
         const { container } = render(StaticValue())
 
-        expect(container.innerHTML).toBe('<div><b>static</b></div>')
+        expect(container.innerHTML).toBe('<b>static</b>')
       })
 
       it('should call the render once for a static value without subscribing', () => {
         const render_ = vi.fn((value: string) => b()(value))
         const { container } = render(() => swap_('static', render_))
 
-        expect(container.innerHTML).toBe('<div><b>static</b></div>')
+        expect(container.innerHTML).toBe('<b>static</b>')
         expect(render_).toHaveBeenCalledTimes(1)
       })
 
@@ -49,17 +49,17 @@ describe('nanoviews', () => {
         }))
         const [first] = container.getElementsByTagName('b')
 
-        expect(container.innerHTML).toBe('<div><b>list</b></div>')
+        expect(container.innerHTML).toBe('<b>list</b>')
 
         tab('grid')
 
-        expect(container.innerHTML).toBe('<div><i>grid</i></div>')
+        expect(container.innerHTML).toBe('<i>grid</i>')
 
         // the child is rebuilt, not updated: the node the first value made
         // is gone rather than reused
         tab('list')
 
-        expect(container.innerHTML).toBe('<div><b>list</b></div>')
+        expect(container.innerHTML).toBe('<b>list</b>')
         expect(container.getElementsByTagName('b')[0]).not.toBe(first)
       })
 
@@ -70,7 +70,7 @@ describe('nanoviews', () => {
           ))
         ))
 
-        expect(container.innerHTML).toBe('<div><b>dark</b></div>')
+        expect(container.innerHTML).toBe('<b>dark</b>')
       })
     })
   })
