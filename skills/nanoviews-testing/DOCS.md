@@ -177,7 +177,7 @@ Hand an instance over as it is, without calling it: in `render(Counter({ $count 
 
 ### The Mount Target and `container`
 
-The view is mounted into a fresh `<div>` appended to the container, and the container is `document.body` by default. So `container.innerHTML` starts with that `<div>`, which is `container.firstElementChild`:
+The view is mounted into a fresh `<div>` appended to the container, and the container is `document.body` by default. So `container.innerHTML` starts with that `<div>`, which `render` returns as `target`:
 
 ```ts
 import { it, expect } from 'vitest'
@@ -185,9 +185,10 @@ import { render } from '@nanoviews/testing-library'
 import { p } from 'nanoviews'
 
 it('should render a paragraph', () => {
-  const { container } = render(() => p()('Hello'))
+  const { container, target } = render(() => p()('Hello'))
 
   expect(container.innerHTML).toBe('<div><p>Hello</p></div>')
+  expect(target.innerHTML).toBe('<p>Hello</p>')
 })
 ```
 
@@ -955,6 +956,7 @@ it('should need an injection context', () => {
 The result contains:
 
 - `container`: the element the queries are bound to, `document.body` unless the [`container`](#renderoptions) option was passed. Note that the view is mounted into the target, not directly into the container.
+- `target`: the element the view is mounted into: the [`target`](#renderoptions) option, or the `<div>` that `render` appended to the container.
 - `debug(el = container)`: logs the DOM of the element, formatted with `prettyDOM`.
 - `destroy()`: unmounts this view early. It is idempotent, and it leaves the target element in the document; removing the element is the job of `cleanup`.
 - All the [queries](https://testing-library.com/docs/queries/about): `getBy*`, `queryBy*`, `findBy*` and their `*All*` variants, bound to `container`.
@@ -965,11 +967,12 @@ import { render } from '@nanoviews/testing-library'
 import { div } from 'nanoviews'
 
 it('should unmount early', () => {
-  const { container, debug, destroy } = render(() => div()('bye'))
+  const { container, target, debug, destroy } = render(() => div()('bye'))
 
   debug() // logs the pretty printed container
 
   expect(container.innerHTML).toBe('<div><div>bye</div></div>')
+  expect(target.innerHTML).toBe('<div>bye</div>')
 
   destroy()
 

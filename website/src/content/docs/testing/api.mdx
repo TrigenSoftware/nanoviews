@@ -54,6 +54,7 @@ it('should need an injection context', () => {
 The result contains:
 
 - `container`: the element the queries are bound to, `document.body` unless the [`container`](#renderoptions) option was passed. Note that the view is mounted into the target, not directly into the container.
+- `target`: the element the view is mounted into: the [`target`](#renderoptions) option, or the `<div>` that `render` appended to the container.
 - `debug(el = container)`: logs the DOM of the element, formatted with `prettyDOM`.
 - `destroy()`: unmounts this view early. It is idempotent, and it leaves the target element in the document; removing the element is the job of `cleanup`.
 - All the [queries](https://testing-library.com/docs/queries/about): `getBy*`, `queryBy*`, `findBy*` and their `*All*` variants, bound to `container`.
@@ -64,11 +65,12 @@ import { render } from '@nanoviews/testing-library'
 import { div } from 'nanoviews'
 
 it('should unmount early', () => {
-  const { container, debug, destroy } = render(() => div()('bye'))
+  const { container, target, debug, destroy } = render(() => div()('bye'))
 
   debug() // logs the pretty printed container
 
   expect(container.innerHTML).toBe('<div><div>bye</div></div>')
+  expect(target.innerHTML).toBe('<div>bye</div>')
 
   destroy()
 
