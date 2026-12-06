@@ -35,25 +35,25 @@ describe('nanoviews', () => {
       it('should render default value', () => {
         const { container } = render(DefaultValue())
 
-        expect(container.innerHTML).toBe('<div><div>Theme: light</div></div>')
+        expect(container.innerHTML).toBe('<div>Theme: light</div>')
       })
 
       it('should render one context', () => {
         const { container } = render(OneContext())
 
-        expect(container.innerHTML).toBe('<div><div>Theme: dark</div></div>')
+        expect(container.innerHTML).toBe('<div>Theme: dark</div>')
       })
 
       it('should render few contexts', () => {
         const { container } = render(FewContexts())
 
-        expect(container.innerHTML).toBe('<div><div>Theme: dark User: Admin</div></div>')
+        expect(container.innerHTML).toBe('<div>Theme: dark User: Admin</div>')
       })
 
       it('should override a value in a nested context', () => {
         const { container } = render(NestedContext())
 
-        expect(container.innerHTML).toBe('<div><div><div>Theme: dark</div><div>Theme: blue</div></div></div>')
+        expect(container.innerHTML).toBe('<div><div>Theme: dark</div><div>Theme: blue</div></div>')
       })
 
       it('should inherit from the parent of a given context instance rather than the current context', () => {
@@ -69,7 +69,7 @@ describe('nanoviews', () => {
           context$(context)(ThemeAndUser())
         ))
 
-        expect(container.innerHTML).toBe('<div><div>Theme: blue User: Admin</div></div>')
+        expect(container.innerHTML).toBe('<div>Theme: blue User: Admin</div>')
       })
 
       it('should resolve dependencies into a given context instance', () => {
@@ -80,7 +80,7 @@ describe('nanoviews', () => {
 
         inject(Count$, context)(1)
 
-        expect(container.innerHTML).toBe('<div><div>1</div></div>')
+        expect(container.innerHTML).toBe('<div>1</div>')
       })
 
       describe('stories', () => {
@@ -111,7 +111,7 @@ describe('nanoviews', () => {
           }, {})
           const { container } = render(Story())
 
-          expect(container.innerHTML).toBe('<div><div>Theme: dark</div></div>')
+          expect(container.innerHTML).toBe('<div>Theme: dark</div>')
         })
 
         it('should render a story inside the context its decorator opens', () => {
@@ -130,7 +130,7 @@ describe('nanoviews', () => {
           }, {})
           const { container } = render(Story())
 
-          expect(container.innerHTML).toBe('<div><div>Theme: dark</div></div>')
+          expect(container.innerHTML).toBe('<div>Theme: dark</div>')
         })
 
         it('should run a decorator inside the context an outer decorator opens', () => {
@@ -154,7 +154,7 @@ describe('nanoviews', () => {
           }, {})
           const { container } = render(Story())
 
-          expect(container.innerHTML).toBe('<div><div class="dark"><div>Story</div></div></div>')
+          expect(container.innerHTML).toBe('<div class="dark"><div>Story</div></div>')
         })
 
         it('should render a story inside the context of the view it goes into', () => {
@@ -170,7 +170,7 @@ describe('nanoviews', () => {
             Story()
           ))
 
-          expect(container.innerHTML).toBe('<div><div>Theme: dark</div></div>')
+          expect(container.innerHTML).toBe('<div>Theme: dark</div>')
         })
       })
     })
@@ -179,7 +179,7 @@ describe('nanoviews', () => {
       it('should hide the providers above', () => {
         const { container } = render(IsolatedContext())
 
-        expect(container.innerHTML).toBe('<div><div><div>Theme: dark</div><div>Theme: light User: Admin</div></div></div>')
+        expect(container.innerHTML).toBe('<div><div>Theme: dark</div><div>Theme: light User: Admin</div></div>')
       })
     })
   })

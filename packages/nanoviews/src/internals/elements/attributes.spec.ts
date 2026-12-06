@@ -60,7 +60,7 @@ describe('nanoviews', () => {
           it('should render static value', () => {
             const { container } = render(StaticStyle())
 
-            expect(container.innerHTML).toBe('<div><div style="color: green;">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div style="color: green;">Hello, world!</div>')
           })
 
           it('should render reactive value', () => {
@@ -69,11 +69,11 @@ describe('nanoviews', () => {
               color
             }))
 
-            expect(container.innerHTML).toBe('<div><div style="color: green;">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div style="color: green;">Hello, world!</div>')
 
             color('red')
 
-            expect(container.innerHTML).toBe('<div><div style="color: red;">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div style="color: red;">Hello, world!</div>')
           })
 
           it('should render custom properties', () => {
@@ -82,11 +82,11 @@ describe('nanoviews', () => {
               color
             }))
 
-            expect(container.innerHTML).toBe('<div><div style="--accent: green; --gap: 4px;">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div style="--accent: green; --gap: 4px;">Hello, world!</div>')
 
             color('red')
 
-            expect(container.innerHTML).toBe('<div><div style="--accent: red; --gap: 4px;">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div style="--accent: red; --gap: 4px;">Hello, world!</div>')
           })
 
           it('should render multi-word properties', () => {
@@ -95,11 +95,11 @@ describe('nanoviews', () => {
               color
             }))
 
-            expect(container.innerHTML).toBe('<div><div style="background-color: green; font-size: 12px;">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div style="background-color: green; font-size: 12px;">Hello, world!</div>')
 
             color('red')
 
-            expect(container.innerHTML).toBe('<div><div style="background-color: red; font-size: 12px;">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div style="background-color: red; font-size: 12px;">Hello, world!</div>')
           })
 
           it('should drop the properties the new object no longer names', () => {
@@ -108,15 +108,15 @@ describe('nanoviews', () => {
               bold
             }))
 
-            expect(container.innerHTML).toBe('<div><div style="font-weight: bold; color: red;">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div style="font-weight: bold; color: red;">Hello, world!</div>')
 
             bold(false)
 
-            expect(container.innerHTML).toBe('<div><div style="color: blue;">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div style="color: blue;">Hello, world!</div>')
 
             bold(true)
 
-            expect(container.innerHTML).toBe('<div><div style="color: red; font-weight: bold;">Hello, world!</div></div>')
+            expect(container.innerHTML).toBe('<div style="color: red; font-weight: bold;">Hello, world!</div>')
           })
         })
 

@@ -69,7 +69,7 @@ describe('nanoviews', () => {
       it('should handle static array', () => {
         const { container } = render(StaticValue())
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li><li>Collapse</li><li>Mira</li><li>Miposhka</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li><li>Collapse</li><li>Mira</li><li>Miposhka</li></ul>')
       })
 
       it('should handle reactive array', () => {
@@ -84,7 +84,7 @@ describe('nanoviews', () => {
           items
         }))
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li><li>Collapse</li><li>Mira</li><li>Miposhka</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li><li>Collapse</li><li>Mira</li><li>Miposhka</li></ul>')
 
         items([
           'Satanic',
@@ -94,7 +94,7 @@ describe('nanoviews', () => {
           'Miposhka'
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Satanic</li><li>Larl</li><li>Collapse</li><li>Rue</li><li>Miposhka</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Satanic</li><li>Larl</li><li>Collapse</li><li>Rue</li><li>Miposhka</li></ul>')
       })
 
       it('should render placeholder', () => {
@@ -109,11 +109,11 @@ describe('nanoviews', () => {
           items
         }))
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li><li>Collapse</li><li>Mira</li><li>Miposhka</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li><li>Collapse</li><li>Mira</li><li>Miposhka</li></ul>')
 
         items([])
 
-        expect(container.innerHTML).toBe('<div><ul><li>No items</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>No items</li></ul>')
       })
 
       it('should not recreate nodes', () => {
@@ -128,7 +128,7 @@ describe('nanoviews', () => {
           items
         }))
 
-        expect(container.innerHTML).toBe('<div><ul><li>Satanic</li><li>Larl</li><li>Collapse</li><li>Rue</li><li>Miposhka</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Satanic</li><li>Larl</li><li>Collapse</li><li>Rue</li><li>Miposhka</li></ul>')
 
         const listItems = [
           screen.getByText('Satanic'),
@@ -146,7 +146,7 @@ describe('nanoviews', () => {
           'Miposhka'
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Satanic</li><li>Larl</li><li>Malik</li><li>Rue</li><li>Miposhka</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Satanic</li><li>Larl</li><li>Malik</li><li>Rue</li><li>Miposhka</li></ul>')
 
         ;[
           screen.getByText('Satanic'),
@@ -176,7 +176,7 @@ describe('nanoviews', () => {
           items
         }))
 
-        expect(container.innerHTML).toBe('<div><ul><li>Satanic</li><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Satanic</li><li>Larl</li></ul>')
 
         expect(onEffect.mock.calls).toEqual([['Satanic'], ['Larl']])
         onEffect.mock.calls.length = 0
@@ -194,7 +194,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li></ul>')
 
         expect(onEffect.mock.calls).toEqual([['Yatoro']])
         onEffect.mock.calls.length = 0
@@ -232,7 +232,7 @@ describe('nanoviews', () => {
           items
         }))
 
-        expect(container.innerHTML).toBe('<div><ul><li>Satanic</li><li>Larl</li><li>Collapse</li><li>Rue</li><li>Miposhka</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Satanic</li><li>Larl</li><li>Collapse</li><li>Rue</li><li>Miposhka</li></ul>')
 
         expect(onEffect.mock.calls).toEqual([
           ['Satanic'],
@@ -274,7 +274,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Miposhka</li><li>Rue</li><li>Collapse</li><li>Larl</li><li>Satanic</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Miposhka</li><li>Rue</li><li>Collapse</li><li>Larl</li><li>Satanic</li></ul>')
 
         expect(onEffect.mock.calls).toEqual([])
         onEffect.mock.calls.length = 0
@@ -312,7 +312,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Miposhka</li><li>Rue</li><li>Collapse</li><li>Larl</li><li>Yatoro</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Miposhka</li><li>Rue</li><li>Collapse</li><li>Larl</li><li>Yatoro</li></ul>')
 
         expect(onEffect.mock.calls).toEqual([['Yatoro']])
 
@@ -347,7 +347,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li></ul>')
 
         items([
           {
@@ -368,7 +368,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Collapse</li><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Collapse</li><li>Larl</li></ul>')
       })
 
       it('should move a multi node row across a row that rendered nothing', () => {
@@ -396,7 +396,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>Larl</li><li>*</li><li>Yatoro</li><li>*</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Larl</li><li>*</li><li>Yatoro</li><li>*</li></ul>')
 
         items([
           {
@@ -413,7 +413,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>*</li><li>Larl</li><li>*</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>*</li><li>Larl</li><li>*</li></ul>')
       })
 
       it('should write a row back into the items array', () => {
@@ -440,11 +440,11 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li></ul>')
 
         names[1]('Collapse')
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Collapse</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Collapse</li></ul>')
         expect(items()).toEqual([
           {
             id: 1,
@@ -498,7 +498,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Collapse</li><li>Larl</li><li>Yatoro</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Collapse</li><li>Larl</li><li>Yatoro</li></ul>')
 
         // the row of id 1 now sits last, so its write must land there
         rows[0]({
@@ -506,7 +506,7 @@ describe('nanoviews', () => {
           name: 'Satanic'
         })
 
-        expect(container.innerHTML).toBe('<div><ul><li>Collapse</li><li>Larl</li><li>Satanic</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Collapse</li><li>Larl</li><li>Satanic</li></ul>')
         expect(items().map(({ id }) => id)).toEqual([3, 2, 1])
         expect(items()[2].name).toBe('Satanic')
       })
@@ -539,7 +539,7 @@ describe('nanoviews', () => {
           name: 'Collapse'
         })
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Collapse</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Collapse</li></ul>')
         expect(source()[1].name).toBe('Larl')
 
         // the next update from the source replaces the local row value
@@ -554,7 +554,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li></ul>')
       })
 
       it('should hand out a read-only row for a read-only items array', () => {
@@ -624,11 +624,11 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ul>')
 
         items([1, 2])
 
-        expect(container.innerHTML).toBe('<div><ul><li>1</li><li>2</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>1</li><li>2</li></ul>')
         expect(destroyed).toEqual([3, 4, 5])
       })
 
@@ -643,7 +643,7 @@ describe('nanoviews', () => {
 
         items([1, 2, 4, 5])
 
-        expect(container.innerHTML).toBe('<div><ul><li>1</li><li>2</li><li>4</li><li>5</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>1</li><li>2</li><li>4</li><li>5</li></ul>')
         expect(screen.getByText('1')).toBe(kept[0])
         expect(screen.getByText('5')).toBe(kept[1])
       })
@@ -665,7 +665,7 @@ describe('nanoviews', () => {
 
         items([...source].reverse())
 
-        expect(container.innerHTML).toBe(`<div><ul>${[...source].reverse().map(id => `<li>${id}</li>`).join('')}</ul></div>`)
+        expect(container.innerHTML).toBe(`<ul>${[...source].reverse().map(id => `<li>${id}</li>`).join('')}</ul>`)
 
         source.forEach((id, index) => {
           expect(screen.getByText(String(id))).toBe(nodes[index])
@@ -691,17 +691,17 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li></ul>')
 
         // the reconcile pushes the new value into the row, and a value that
         // happens to be a function must be stored, not invoked as a reducer
         items([second, first])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Larl</li><li>Yatoro</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Larl</li><li>Yatoro</li></ul>')
 
         items([first, second])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li></ul>')
         expect(calls).toBe(0)
       })
 
@@ -749,7 +749,7 @@ describe('nanoviews', () => {
           name: 'Miposhka'
         })
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Collapse</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Collapse</li></ul>')
         expect(items()).toEqual([
           {
             id: 1,
@@ -800,7 +800,7 @@ describe('nanoviews', () => {
           name: 'Miposhka'
         })
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li></ul>')
         expect(items()).toEqual([
           {
             id: 1,
@@ -842,7 +842,7 @@ describe('nanoviews', () => {
           name: 'Miposhka'
         })
 
-        expect(container.innerHTML).toBe('<div><ul><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Larl</li></ul>')
         expect(items()).toEqual([
           {
             id: 1,
@@ -889,7 +889,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li></ul>')
       })
 
       it('should render a write made by a row that survived an update', () => {
@@ -926,7 +926,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Larl</li></ul>')
       })
 
       it('should render a write made by a row while it renders', () => {
@@ -964,7 +964,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li><li>Larl</li></ul>')
         expect(untracked(items)).toEqual([
           {
             id: 1,
@@ -1007,7 +1007,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Larl</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Larl</li></ul>')
         expect(untracked(items)).toEqual([
           {
             id: 1,
@@ -1038,7 +1038,7 @@ describe('nanoviews', () => {
 
         items([])
 
-        expect(container.innerHTML).toBe('<div><ul><li>nobody</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>nobody</li></ul>')
         expect(runs).toEqual([0])
       })
 
@@ -1051,7 +1051,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>nobody</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>nobody</li></ul>')
 
         items([
           {
@@ -1060,16 +1060,16 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro</li></ul>')
 
         // no array is the same emptiness as an empty one
         items(undefined)
 
-        expect(container.innerHTML).toBe('<div><ul><li>nobody</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>nobody</li></ul>')
 
         items([])
 
-        expect(container.innerHTML).toBe('<div><ul><li>nobody</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>nobody</li></ul>')
       })
 
       it('should hand the tracking key to the row', () => {
@@ -1089,7 +1089,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>a:Yatoro:0</li><li>b:Larl:1</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>a:Yatoro:0</li><li>b:Larl:1</li></ul>')
 
         // The key is the row's own: it stays with the row wherever the row
         // goes, while the index follows the position
@@ -1104,7 +1104,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>b:Larl:0</li><li>a:Yatoro:1</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>b:Larl:0</li><li>a:Yatoro:1</li></ul>')
       })
 
       it('should hand the index as the key when there is no tracker', () => {
@@ -1115,7 +1115,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>0:Yatoro:0</li><li>1:Larl:1</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>0:Yatoro:0</li><li>1:Larl:1</li></ul>')
       })
 
       it('should hand the index as the key of a static array row', () => {
@@ -1125,7 +1125,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>0:Yatoro:0</li><li>1:Larl:1</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>0:Yatoro:0</li><li>1:Larl:1</li></ul>')
       })
 
       it('should carry the tracking key through `as_`', () => {
@@ -1145,7 +1145,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>a:Yatoro:0</li><li>b:Larl:1</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>a:Yatoro:0</li><li>b:Larl:1</li></ul>')
       })
 
       it('should hand the row through a transform with `as_`', () => {
@@ -1165,7 +1165,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><ul><li>Yatoro:0</li><li>Larl:1</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Yatoro:0</li><li>Larl:1</li></ul>')
 
         // the transformed row is still the row: a write reaches the array
         untracked(items)[0].name = 'x'
@@ -1180,7 +1180,7 @@ describe('nanoviews', () => {
           }
         ])
 
-        expect(container.innerHTML).toBe('<div><ul><li>Collapse:0</li><li>Larl:1</li></ul></div>')
+        expect(container.innerHTML).toBe('<ul><li>Collapse:0</li><li>Larl:1</li></ul>')
       })
 
       it('should keep a row written through `as_` writable', () => {
@@ -1283,7 +1283,7 @@ describe('nanoviews', () => {
               if (ids.length) {
                 expect([...container.querySelectorAll('li')].map(node => Number(node.textContent)), where).toEqual(ids)
               } else {
-                expect(container.innerHTML, where).toBe('<div><ul><li>nobody</li></ul></div>')
+                expect(container.innerHTML, where).toBe('<ul><li>nobody</li></ul>')
               }
 
               expect(ids.filter(id => !started.has(id)), where).toEqual([])
@@ -1301,7 +1301,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><li>dark</li></div>')
+        expect(container.innerHTML).toBe('<li>dark</li>')
       })
 
       it('should build the placeholder of an empty static array within the context it is placed in', () => {
@@ -1316,7 +1316,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><li>dark</li></div>')
+        expect(container.innerHTML).toBe('<li>dark</li>')
       })
     })
   })

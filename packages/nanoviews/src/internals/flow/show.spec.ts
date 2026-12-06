@@ -21,19 +21,19 @@ describe('nanoviews', () => {
           const { container } = render(() => show($visible, renderFn))
 
           expect(renderFn).toHaveBeenCalledTimes(1)
-          expect(container.innerHTML).toBe('<div></div>')
+          expect(container.innerHTML).toBe('')
 
           $visible(true)
 
-          expect(container.innerHTML).toBe('<div><div>a</div></div>')
+          expect(container.innerHTML).toBe('<div>a</div>')
 
           $visible(false)
 
-          expect(container.innerHTML).toBe('<div></div>')
+          expect(container.innerHTML).toBe('')
 
           $visible(true)
 
-          expect(container.innerHTML).toBe('<div><div>a</div></div>')
+          expect(container.innerHTML).toBe('<div>a</div>')
           expect(renderFn).toHaveBeenCalledTimes(1)
         })
 
@@ -56,16 +56,16 @@ describe('nanoviews', () => {
             return child
           })
 
-          expect(container.innerHTML).toBe('<div><div>shown</div></div>')
+          expect(container.innerHTML).toBe('<div>shown</div>')
           expect(log).toEqual(['content', 'after'])
 
           $visible(false)
 
-          expect(container.innerHTML).toBe('<div></div>')
+          expect(container.innerHTML).toBe('')
 
           $visible(true)
 
-          expect(container.innerHTML).toBe('<div><div>shown</div></div>')
+          expect(container.innerHTML).toBe('<div>shown</div>')
         })
 
         it('should keep the hidden tree up to date through `noDefer` effects', () => {
@@ -76,13 +76,13 @@ describe('nanoviews', () => {
           $text('b')
           $visible(true)
 
-          expect(container.innerHTML).toBe('<div><div>b</div></div>')
+          expect(container.innerHTML).toBe('<div>b</div>')
 
           $visible(false)
           $text('c')
           $visible(true)
 
-          expect(container.innerHTML).toBe('<div><div>c</div></div>')
+          expect(container.innerHTML).toBe('<div>c</div>')
         })
 
         it('should run deferred effects only while shown and sync them on wake', () => {
@@ -136,24 +136,24 @@ describe('nanoviews', () => {
             })
           )))
 
-          expect(container.innerHTML).toBe('<div><div>outer</div></div>')
+          expect(container.innerHTML).toBe('<div>outer</div>')
           expect(log).toEqual([])
 
           $outer(false)
           $outer(true)
 
-          expect(container.innerHTML).toBe('<div><div>outer</div></div>')
+          expect(container.innerHTML).toBe('<div>outer</div>')
           expect(log).toEqual([])
 
           $inner(true)
 
-          expect(container.innerHTML).toBe('<div><div>outer<span>inner</span></div></div>')
+          expect(container.innerHTML).toBe('<div>outer<span>inner</span></div>')
           expect(log).toEqual(['inner effect'])
 
           $outer(false)
           $outer(true)
 
-          expect(container.innerHTML).toBe('<div><div>outer<span>inner</span></div></div>')
+          expect(container.innerHTML).toBe('<div>outer<span>inner</span></div>')
         })
 
         it('should apply an inner toggle flipped before the first show of the outer', () => {
@@ -177,12 +177,12 @@ describe('nanoviews', () => {
 
           $outer(true)
 
-          expect(container.innerHTML).toBe('<div><div>outer</div></div>')
+          expect(container.innerHTML).toBe('<div>outer</div>')
           expect(log).toEqual([])
 
           $inner(true)
 
-          expect(container.innerHTML).toBe('<div><div>outer<span>inner</span></div></div>')
+          expect(container.innerHTML).toBe('<div>outer<span>inner</span></div>')
           expect(log).toEqual(['inner effect'])
         })
 
@@ -198,7 +198,7 @@ describe('nanoviews', () => {
 
           $visible(true)
 
-          expect(container.innerHTML).toBe('<div></div>')
+          expect(container.innerHTML).toBe('')
         })
 
         it('should run cleanups while the DOM is still attached', () => {
@@ -214,7 +214,7 @@ describe('nanoviews', () => {
             return el
           }))
 
-          expect(container.innerHTML).toBe('<div><div>content</div></div>')
+          expect(container.innerHTML).toBe('<div>content</div>')
 
           $visible(false)
 
@@ -243,14 +243,14 @@ describe('nanoviews', () => {
 
           $outer(true)
 
-          expect(container.innerHTML).toBe('<div><div>outer<span>inner</span></div></div>')
+          expect(container.innerHTML).toBe('<div>outer<span>inner</span></div>')
           expect(log).toEqual(['inner effect'])
 
           $outer(false)
           $inner(false)
           $outer(true)
 
-          expect(container.innerHTML).toBe('<div><div>outer</div></div>')
+          expect(container.innerHTML).toBe('<div>outer</div>')
           expect(log).toEqual(['inner effect'])
         })
       })
