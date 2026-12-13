@@ -3,18 +3,18 @@
   "compilerOptions": {
     "composite": true,
     "emitDeclarationOnly": true,
-    "rewriteRelativeImportExtensions": false,
     "rootDir": "../../",
     "outDir": "node_modules/.cache/tsc",
     "allowJs": true
   },
   "include": [
-    "../../oxlint.config.ts",
     "src",
     "test",
     ".storybook/**/*.ts",
     "*.js",
     "*.ts"
   ],
-  "exclude": []
+  "exclude": [
+    "**/oxlint.config.ts"
+  ]
 }

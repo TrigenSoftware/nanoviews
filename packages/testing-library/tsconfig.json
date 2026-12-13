@@ -3,7 +3,6 @@
   "compilerOptions": {
     "composite": true,
     "emitDeclarationOnly": true,
-    "rewriteRelativeImportExtensions": false,
     "rootDir": "../../",
     "outDir": "node_modules/.cache/tsc",
     "allowJs": true
@@ -13,7 +12,9 @@
     "*.js",
     "*.ts"
   ],
-  "exclude": [],
+  "exclude": [
+    "**/oxlint.config.ts"
+  ],
   "references": [
     {
       "path": "../nanoviews"
