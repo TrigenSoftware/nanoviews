@@ -31,5 +31,16 @@
     "target": "ESNext",
     /* Completeness */
     "skipLibCheck": true
-  }
+  },
+  "references": [
+    {
+      "path": "./packages/nanoviews"
+    },
+    {
+      "path": "./packages/router"
+    },
+    {
+      "path": "./packages/testing-library"
+    }
+  ]
 }
