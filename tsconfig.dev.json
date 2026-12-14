@@ -1,14 +1,17 @@
 {
-  "extends": "./tsconfig.json",
   "compilerOptions": {
     "composite": true,
-    "allowJs": true
+    "rootDir": ".",
+    "outDir": "./node_modules/.cache/tsc",
+    "allowJs": true,
+    "emitDeclarationOnly": true
   },
   "files": [
     "oxlint.config.ts"
   ],
   "include": [
     "${configDir}/src",
+    "${configDir}/test",
     "${configDir}/*.js",
     "${configDir}/*.ts"
   ],

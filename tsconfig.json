@@ -15,9 +15,7 @@
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true,
     /* Emit */
-    "rootDir": ".",
     "outDir": "./node_modules/.cache/tsc",
-    "emitDeclarationOnly": true,
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
@@ -35,10 +33,7 @@
     /* Completeness */
     "skipLibCheck": true
   },
-  "include": [
-    "${configDir}/*.ts",
-    "${configDir}/test"
-  ],
+  "files": [],
   "references": [
     { "path": "./packages/nanoviews" },
     { "path": "./packages/nanoviews/tsconfig.test.json" },

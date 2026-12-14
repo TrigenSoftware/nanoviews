@@ -4,6 +4,7 @@
     "../../tsconfig.dev.json"
   ],
   "exclude": [
+    "test",
     "**/*.spec.ts",
     "**/*.stories.ts"
   ]
