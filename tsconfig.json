@@ -15,6 +15,9 @@
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true,
     /* Emit */
+    "rootDir": ".",
+    "outDir": "./node_modules/.cache/tsc",
+    "emitDeclarationOnly": true,
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
@@ -31,5 +34,17 @@
     "target": "ESNext",
     /* Completeness */
     "skipLibCheck": true
-  }
+  },
+  "include": [
+    "${configDir}/*.ts",
+    "${configDir}/test"
+  ],
+  "references": [
+    { "path": "./packages/nanoviews" },
+    { "path": "./packages/nanoviews/tsconfig.test.json" },
+    { "path": "./packages/router" },
+    { "path": "./packages/storybook" },
+    { "path": "./packages/storybook-vite" },
+    { "path": "./packages/testing-library" }
+  ]
 }
