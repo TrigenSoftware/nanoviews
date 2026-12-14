@@ -64,7 +64,7 @@
     "build": "run clear:dist build:dist",
     "lint": "oxlint",
     "format": "oxlint --fix",
-    "test:types": "tsc --noEmit",
+    "test:types": "tsc -b",
     "test": "run -p lint test:types"
   },
   "peerDependencies": {

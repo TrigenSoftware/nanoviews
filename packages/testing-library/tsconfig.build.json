@@ -1,16 +1,8 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": "../../tsconfig.build.json",
   "compilerOptions": {
-    "rootDir": "./src",
-    "outDir": "dist",
     "types": [
       "node"
     ]
-  },
-  "include": [
-    "src"
-  ],
-  "exclude": [
-    "**/*.config.ts"
-  ]
+  }
 }

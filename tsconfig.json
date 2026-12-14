@@ -15,6 +15,7 @@
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true,
     /* Emit */
+    "outDir": "./node_modules/.cache/tsc",
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
@@ -31,5 +32,13 @@
     "target": "ESNext",
     /* Completeness */
     "skipLibCheck": true
-  }
+  },
+  "files": [],
+  "references": [
+    { "path": "./packages/nanoviews" },
+    { "path": "./packages/router" },
+    { "path": "./packages/storybook" },
+    { "path": "./packages/storybook-vite" },
+    { "path": "./packages/testing-library" }
+  ]
 }

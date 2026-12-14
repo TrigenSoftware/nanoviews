@@ -25,7 +25,7 @@
     "test:install-deps": "playwright install chromium",
     "test:unit": "pnpm -r --no-sort --if-present --filter './packages/*' test:unit",
     "test:size": "pnpm -r --no-sort --if-present --filter './packages/*' test:size",
-    "test:types": "pnpm -r --no-sort --if-present --filter './packages/*' test:types",
+    "test:types": "tsc -b",
     "test": "run -p lint test:unit test:types",
     "docs:build": "pnpm -r --no-sort --filter './website' build",
     "skills:docs": "skills-docs --tabs pnpm --drop 'Next Steps'",
