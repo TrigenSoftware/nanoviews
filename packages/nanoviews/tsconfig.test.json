@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.dev.json",
+  "include": [
+    "src/**/*.spec.ts",
+    "src/**/*.stories.ts",
+    "test",
+    ".storybook/**/*.ts"
+  ],
+  "references": [
+    { "path": "." },
+    { "path": "../storybook" },
+    { "path": "../storybook-vite" },
+    { "path": "../testing-library" }
+  ]
+}
