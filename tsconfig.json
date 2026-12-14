@@ -37,6 +37,8 @@
   "references": [
     { "path": "./packages/nanoviews" },
     { "path": "./packages/router" },
+    { "path": "./packages/storybook" },
+    { "path": "./packages/storybook-vite" },
     { "path": "./packages/testing-library" }
   ]
 }

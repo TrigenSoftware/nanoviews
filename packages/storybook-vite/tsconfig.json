@@ -1,0 +1,10 @@
+{
+  "extends": [
+    "../../tsconfig.json",
+    "../../tsconfig.dev.json"
+  ],
+  "references": [
+    { "path": "../nanoviews" },
+    { "path": "../storybook" }
+  ]
+}
