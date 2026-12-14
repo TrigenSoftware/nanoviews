@@ -1,9 +1,0 @@
-{
-  "extends": [
-    "../../tsconfig.json",
-    "../../tsconfig.dev.json"
-  ],
-  "references": [
-    { "path": "../storybook" }
-  ]
-}

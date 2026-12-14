@@ -3,9 +3,15 @@
     "./tsconfig.build.json",
     "../../tsconfig.dev.json"
   ],
-  "exclude": [
+  "include": [
+    "src",
     "test",
-    "**/*.spec.ts",
-    "**/*.stories.ts"
+    ".storybook/**/*.ts",
+    "../storybook*/src",
+    "*.js",
+    "*.ts"
+  ],
+  "references": [
+    { "path": "../testing-library" }
   ]
 }

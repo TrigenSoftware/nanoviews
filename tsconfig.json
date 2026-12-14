@@ -36,10 +36,7 @@
   "files": [],
   "references": [
     { "path": "./packages/nanoviews" },
-    { "path": "./packages/nanoviews/tsconfig.test.json" },
     { "path": "./packages/router" },
-    { "path": "./packages/storybook" },
-    { "path": "./packages/storybook-vite" },
     { "path": "./packages/testing-library" }
   ]
 }
