@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.2.1](https://github.com/TrigenSoftware/nanoviews/compare/v1.2.0...v1.2.1) (2026-12-20)
+
+### Bug Fixes
+
+* **nanoviews:** check the box by a click on the `Indeterminate` state ([#119](https://github.com/TrigenSoftware/nanoviews/issues/119)) ([8b0b5f4](https://github.com/TrigenSoftware/nanoviews/commit/8b0b5f4ae110f3081a458e5bdf38fa3f94370556))
+* **nanoviews:** put a control back to its signal when a capture handler stops the event ([#121](https://github.com/TrigenSoftware/nanoviews/issues/121)) ([abc5887](https://github.com/TrigenSoftware/nanoviews/commit/abc5887bded698642a6118a4cc591c99505ea736))
+
 ## [1.2.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.1.2...v1.2.0) (2026-12-06)
 
 ### Features
