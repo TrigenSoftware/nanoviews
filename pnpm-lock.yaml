@@ -503,8 +503,8 @@ importers:
   packages/router:
     devDependencies:
       '@nano_kit/router':
-        specifier: ^2.4.0
-        version: 2.4.0(@nano_kit/store@2.0.0)
+        specifier: ^6.0.0
+        version: 6.1.2(@nano_kit/store@2.0.0)
       '@nano_kit/store':
         specifier: ^2.0.0
         version: 2.0.0
@@ -1554,6 +1554,12 @@ packages:
     engines: {node: '>=24'}
     peerDependencies:
       '@nano_kit/store': ^2.0.0
+
+  '@nano_kit/router@6.1.2':
+    resolution: {integrity: sha512-/Y9hUUsKWJnj8y6W4OgOpovhXhY3Ho0S858YEMCE2RUnFnTV428UXIP6kpub4DbEpIRuuYMTqVsBdoz+WzzGFw==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      '@nano_kit/store': ^6.0.0
 
   '@nano_kit/store@2.0.0':
     resolution: {integrity: sha512-uHZR+okno55lxjtVZ+UXoWQoIhYEJrMGdCQcouVKssAK/CeWmBmAjyKqR1CFm1WPvVAKuffRaOGAkUA750YWGA==}
@@ -6534,6 +6540,10 @@ snapshots:
       '@nano_kit/store': 2.0.0
 
   '@nano_kit/router@2.4.0(@nano_kit/store@2.0.0)':
+    dependencies:
+      '@nano_kit/store': 2.0.0
+
+  '@nano_kit/router@6.1.2(@nano_kit/store@2.0.0)':
     dependencies:
       '@nano_kit/store': 2.0.0
 
