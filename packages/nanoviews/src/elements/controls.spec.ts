@@ -92,15 +92,52 @@ describe('nanoviews', () => {
               }
             })
 
-            // both listeners run whatever the key order was; only what the
-            // handler sees in the signal follows it, and the DOM value is
-            // current either way
+            // the binding runs before the handler whatever the key order was
             expect($bound()).toBe('a')
             expect($reversed()).toBe('b')
             expect(seen).toEqual([
               'bound:a',
-              'reversed:'
+              'reversed:b'
             ])
+          })
+
+          it('should put the value back when a capture handler stops the event', () => {
+            const $value = signal('initial')
+            const $reversed = signal('initial')
+            const onInput = vi.fn()
+            const onInputCapture = (event: Event) => event.stopPropagation()
+            const { container } = render(() => fragment(
+              input({
+                value: $value,
+                onInput,
+                onInputCapture
+              }),
+              input({
+                onInputCapture,
+                onInput,
+                value: $reversed
+              }),
+              input({
+                value: () => 'read-only',
+                onInputCapture
+              })
+            ))
+            const [bound, reversed, readOnly] = Array.from(container.querySelectorAll('input'))
+
+            for (const textbox of [bound, reversed, readOnly]) {
+              fireEvent.input(textbox, {
+                target: {
+                  value: 'user input'
+                }
+              })
+            }
+
+            expect(bound.value).toBe('initial')
+            expect($value()).toBe('initial')
+            expect(reversed.value).toBe('initial')
+            expect($reversed()).toBe('initial')
+            expect(readOnly.value).toBe('read-only')
+            expect(onInput).not.toHaveBeenCalled()
           })
 
           it('should follow a read-only accessor without writing back', () => {
@@ -307,6 +344,23 @@ describe('nanoviews', () => {
             expect(checked()).toBe(true)
           })
 
+          it('should put the check back when a capture handler stops the event', () => {
+            const $checked = signal(true)
+
+            render(() => input({
+              type: 'checkbox',
+              checked: $checked,
+              onChangeCapture: event => event.stopPropagation()
+            }))
+
+            const checkbox = screen.getByRole<HTMLInputElement>('checkbox')
+
+            fireEvent.click(checkbox)
+
+            expect(checkbox.checked).toBe(true)
+            expect($checked()).toBe(true)
+          })
+
           it('should follow a read-only accessor without writing back', () => {
             const $checked = vi.fn(() => true)
             const { container } = render(() => input({
@@ -419,6 +473,42 @@ describe('nanoviews', () => {
             selected: true
           })).toHaveLength(1)
           expect(values()).toEqual(['blue'])
+        })
+
+        it('should put the value back when a capture handler stops the event', () => {
+          const $value = signal<string | undefined>('2')
+          const { container } = render(() => select({
+            value: $value,
+            onChangeCapture: event => event.stopPropagation()
+          })(
+            option({
+              value: '1'
+            })('One'),
+            option({
+              value: '2'
+            })('Two'),
+            option({
+              value: '3'
+            })('Three')
+          ))
+          const control = container.querySelector('select')!
+          const pick = () => fireEvent.change(control, {
+            target: {
+              value: '3'
+            }
+          })
+
+          pick()
+
+          expect(control.value).toBe('2')
+          expect($value()).toBe('2')
+
+          // No option of the value: the first one shows, as after the build
+          $value(undefined)
+          pick()
+
+          expect(control.value).toBe('1')
+          expect($value()).toBe(undefined)
         })
 
         it('should follow a read-only accessor without writing back', () => {
