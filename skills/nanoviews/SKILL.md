@@ -154,7 +154,8 @@ export const TodoList = component$(({ title, $todos, $left }: TodoListProps) => 
 - In a `for_` row, read `$item()` and `$index()`, never `$items()`, which wakes every row on every change of the list. A list typed `T[] | null` has read-only rows: keep an edited list non-nullable, `[]` for no items.
 - `record` and `deepRecord` share one cached record per signal, shaped by the first call: use one of them per signal. `pick` throws on a `null` collection, while the children of a record read `undefined`.
 - `inject` works only synchronously while a view is built: inject in the component body and close over the result in handlers and effects. A provided signal has the exact type the factory returns: `provide(Theme$, signal<Theme>('dark'))`.
-- Keys apply in order: a handler for the event of a binding, `onInput` for `value`, sees the new value in the signal only when it stands after the binding, and a `range` input takes `min` and `max` before `value` and `defaultValue`.
+- Keys apply in order: a `range` input takes `min` and `max` before `value` and `defaultValue`.
+- `onInput` and `onChange` see the new value in the signal of a binding, in any order of the keys. To refuse an input, call `stopPropagation` in `onInputCapture` or `onChangeCapture`: the control goes back to the signal. `preventDefault` does nothing there.
 - A checkbox signal that holds the third state is typed with it, `signal<boolean | typeof Indeterminate>(false)`: `signal(false)` rejects `Indeterminate`.
 - A `computed` that reads its previous value takes a type argument, `computed<string>((last = '') => ...)`, or it is typed `unknown`.
 - Nanoviews has no SSR, hydration or error boundaries: keep an expected failure in a signal and render it with a block. The exports DOCS.md lists under Internal Exports are not for application code.

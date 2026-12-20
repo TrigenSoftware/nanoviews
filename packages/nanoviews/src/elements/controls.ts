@@ -67,19 +67,34 @@ function setInputAttribute(
     // The accessor is typed as one of `unknown`: the writer casts the value
     // to the property it writes
     if (isAccessor<Accessor<unknown>>(value)) {
-      deferEffect(() => {
-        // An empty value is an empty text, and no check either
-        setInput(input, name, value() ?? '')
-      }, true)
+      // An empty value is an empty text, and no check either
+      const apply = () => setInput(input, name, value() ?? '')
+
+      deferEffect(apply, true)
 
       // The state, and the state only, is two-way: the user's input goes to
       // a writable signal. A read-only accessor, a computed say, only drives
       // the control
-      if (isLive && isWritable(value)) {
-        input.addEventListener(
+      if (isLive) {
+        const listener = (event: Event) => {
+          // Stopped by a capture handler of the control: the input is refused,
+          // and the control goes back to what the accessor holds. Neither
+          // `input` nor `change` can be prevented, so this is the only sign
+          // oxlint-disable-next-line typescript/no-deprecated
+          if (event.cancelBubble) {
+            apply()
+          } else if (isWritable(value)) {
+            value((input as HTMLInputElement)[name])
+          }
+        }
+
+        // In the capture phase to hear a stopped event too, and deferred to
+        // stand after every capture handler, whatever the order of the keys
+        deferEffect(() => input.addEventListener(
           name === 'checked' ? 'change' : 'input',
-          () => value((input as HTMLInputElement)[name])
-        )
+          listener,
+          true
+        ))
       }
     } else if (!isEmpty(value)) {
       setInput(input, name, value)
@@ -150,15 +165,25 @@ function setSelectAttribute(
         // the tree is in. Tracked, so it follows the accessor
         deferEffect(apply)
 
-        // The signal is written by the user only, on a change
-        if (isLive && isWritable(value)) {
-          // What the user picked: one value, or the list of them under
-          // `multiple`
-          select.addEventListener('change', () => value(
-            select.multiple
-              ? Array.from(select.selectedOptions, option => option.value)
-              : select.value
-          ))
+        // The signal is written by the user only, on a change, and a refused
+        // one is put back, as in an input
+        if (isLive) {
+          const listener = (event: Event) => {
+            // oxlint-disable-next-line typescript/no-deprecated
+            if (event.cancelBubble) {
+              apply()
+            } else if (isWritable(value)) {
+              // What the user picked: one value, or the list of them under
+              // `multiple`
+              value(
+                select.multiple
+                  ? Array.from(select.selectedOptions, option => option.value)
+                  : select.value
+              )
+            }
+          }
+
+          deferEffect(() => select.addEventListener('change', listener, true))
         }
       }
     }

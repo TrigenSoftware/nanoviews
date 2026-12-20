@@ -2399,7 +2399,9 @@ input({
 
 With `value` first, the control would still have the default bounds, 0 and 100, when the value lands, and would show 100 while the signal holds `'150'`.
 
-A handler for the event a binding listens to, `onInput` for `value` and `onChange` for `checked` or a `select`, sees the new value in the signal only when it stands after the binding. In front of the binding the handler runs first, while the signal still holds the previous value. `event.target` has the new value either way.
+## Handlers
+
+A binding hears the event before the `onInput` and `onChange` handlers of the control, whatever the order of the keys, so they see the new value in the signal:
 
 ```ts
 import { signal } from 'nanoviews/store'
@@ -2415,6 +2417,28 @@ input({
   }
 })
 ```
+
+The `Capture` handlers of the control run before the binding, while the signal still holds the previous value. One that calls `stopPropagation` refuses the input: the signal keeps its value, the control goes back to it, and the handlers after the binding do not run. Neither `input` nor `change` can be prevented, so `preventDefault` does nothing here.
+
+```ts
+import { signal } from 'nanoviews/store'
+import { input } from 'nanoviews'
+
+const $name = signal('')
+const $saving = signal(false)
+
+input({
+  type: 'text',
+  value: $name,
+  onInputCapture(event) {
+    if ($saving()) {
+      event.stopPropagation()
+    }
+  }
+})
+```
+
+A control that follows a read-only accessor goes back to what the accessor holds in the same way.
 
 ## `textarea`
 
