@@ -26,9 +26,8 @@ function setInput(
   if (property === 'checked') {
     // The third state is a flag of its own: the check underneath is cleared,
     // so a click always checks the box, whatever it was before
-    (input as HTMLInputElement).checked = ((input as HTMLInputElement).indeterminate = next === Indeterminate)
-      ? false
-      : next as boolean
+    (input as HTMLInputElement).checked = next === true;
+    (input as HTMLInputElement).indeterminate = next === Indeterminate
   } else if (property === 'defaultChecked') {
     (input as HTMLInputElement).defaultChecked = next as boolean
   } else if (property === 'defaultValue') {
