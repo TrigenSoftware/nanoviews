@@ -40,11 +40,17 @@ export type Component<P extends object, C extends unknown[] = Children> = (
  */
 export type PolymorphicTarget = (props?: any) => LazyElement<any, any>
 
+// The key of the props with the default target: a polymorphic component carries
+// them for the types only, as its generic signature tells those of any target
+declare const defaultTargetProps: unique symbol
+
 /**
  * The props of a polymorphic target: the attributes of an element, the props
- * of a component
+ * of a component, those with the default target of a polymorphic one
  */
-export type PropsOf<T extends PolymorphicTarget> = NonNullable<Parameters<T>[0]>
+export type PropsOf<T extends PolymorphicTarget> = typeof defaultTargetProps extends keyof T
+  ? NonNullable<T[typeof defaultTargetProps]>
+  : NonNullable<Parameters<T>[0]>
 
 type TargetOf<T extends ElementName | PolymorphicTarget> = T extends ElementName ? ElementFactory<T> : T
 
@@ -99,13 +105,16 @@ export type PolymorphicComponentProps<T extends PolymorphicTarget, P extends obj
  * targets it takes, the default one without it, and are optional when none of
  * them is required
  */
-export type PolymorphicComponent<
+export interface PolymorphicComponent<
   D extends PolymorphicTarget,
   P extends object,
   C extends unknown[] = Children,
   A extends PolymorphicTarget = PolymorphicTarget
-> = <T extends A = Extract<D, A>>(
-  ...args: {} extends PolymorphicComponentProps<T, P>
-    ? [props?: PolymorphicComponentProps<T, P>]
-    : [props: PolymorphicComponentProps<T, P>]
-) => ComponentInstance<C>
+> {
+  [defaultTargetProps]?: PolymorphicComponentProps<D, P>
+  <T extends A = Extract<D, A>>(
+    ...args: {} extends PolymorphicComponentProps<T, P>
+      ? [props?: PolymorphicComponentProps<T, P>]
+      : [props: PolymorphicComponentProps<T, P>]
+  ): ComponentInstance<C>
+}
