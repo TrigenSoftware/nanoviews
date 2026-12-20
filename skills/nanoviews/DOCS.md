@@ -2449,7 +2449,7 @@ input({
 
 ### `Indeterminate`
 
-The `Indeterminate` symbol is the [third state](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox#indeterminate_state_checkboxes) of a checkbox. It sets the `indeterminate` property and leaves the check underneath as it was, and a boolean clears it. A click of the user clears it too, and a writable signal receives the boolean the click left. A signal that holds the third state is typed with the symbol:
+The `Indeterminate` symbol is the [third state](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox#indeterminate_state_checkboxes) of a checkbox. It sets the `indeterminate` property and clears the check underneath, and a boolean sets the check and clears the property. A click of the user always checks the box, whatever it was before the third state, and a writable signal receives `true`. A signal that holds the third state is typed with the symbol:
 
 ```ts
 import { signal } from 'nanoviews/store'

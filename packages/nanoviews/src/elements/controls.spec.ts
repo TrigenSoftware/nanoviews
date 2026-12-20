@@ -287,6 +287,26 @@ describe('nanoviews', () => {
             expect(checkbox.checked).toBe(false)
           })
 
+          it('should be checked by a click on the indeterminate state', () => {
+            const checked = signal<boolean | typeof Indeterminate>(true)
+
+            render(Checkbox({
+              checked
+            }))
+
+            const checkbox = screen.getByRole<HTMLInputElement>('checkbox')
+
+            checked(Indeterminate)
+
+            expect(checkbox.indeterminate).toBe(true)
+
+            fireEvent.click(checkbox)
+
+            expect(checkbox.indeterminate).toBe(false)
+            expect(checkbox.checked).toBe(true)
+            expect(checked()).toBe(true)
+          })
+
           it('should follow a read-only accessor without writing back', () => {
             const $checked = vi.fn(() => true)
             const { container } = render(() => input({
@@ -317,6 +337,7 @@ describe('nanoviews', () => {
             const checkbox = container.querySelector('input')!
 
             expect(checkbox.indeterminate).toBe(true)
+            expect(checkbox.checked).toBe(false)
             expect(checkbox.defaultChecked).toBe(true)
 
             $default(false)
