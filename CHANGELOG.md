@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.2.2](https://github.com/TrigenSoftware/nanoviews/compare/v1.2.1...v1.2.2) (2026-12-20)
+
+### Bug Fixes
+
+* **nanoviews:** check the props of a polymorphic component given in `as` of another ([#122](https://github.com/TrigenSoftware/nanoviews/issues/122)) ([de660ee](https://github.com/TrigenSoftware/nanoviews/commit/de660ee800cbe9380620f20e3b0beb79098782b4))
+
 ## [1.2.1](https://github.com/TrigenSoftware/nanoviews/compare/v1.2.0...v1.2.1) (2026-12-20)
 
 ### Bug Fixes
