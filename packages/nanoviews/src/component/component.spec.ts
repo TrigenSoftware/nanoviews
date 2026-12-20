@@ -16,7 +16,8 @@ import type {
   Child,
   Component,
   LazyElement,
-  PolymorphicProps
+  PolymorphicProps,
+  PropsOf
 } from '../internals/types/index.js'
 import {
   div,
@@ -227,6 +228,51 @@ describe('nanoviews', () => {
         })
       })
 
+      it('should type the props by the polymorphic component in `as`', () => {
+        const Box = polymorphic$(({ as = div, ...props }: PolymorphicProps<'div'>, children) => as(props)(...children))
+        const NavLink = polymorphic$(({ as = Link, ...props }: PolymorphicProps<typeof Link>, children) => as(props)(...children))
+        const { container } = render(Box({
+          as: Button,
+          variant: 'secondary',
+          type: 'submit'
+        })(
+          'Save'
+        ))
+
+        expect(container.innerHTML).toBe('<div><button class="button button_secondary" type="submit">Save</button></div>')
+
+        Box({
+          as: NavLink,
+          to: '/home'
+        })
+
+        Box({
+          as: Button,
+          // @ts-expect-error the button keeps the type of its own prop
+          variant: 'tertiary'
+        })
+        Box({
+          as: Button,
+          // @ts-expect-error and of an attribute
+          type: 'link'
+        })
+        Box({
+          as: Button,
+          // @ts-expect-error a button has no `href`
+          href: '/docs/'
+        })
+        // @ts-expect-error the link takes its `to`
+        Box({
+          as: NavLink
+        })
+      })
+
+      it('should give `PropsOf` the props with the default target', () => {
+        expectTypeOf<PropsOf<typeof Button>['variant']>().toEqualTypeOf<ButtonProps['variant']>()
+        expectTypeOf<PropsOf<typeof Button>['type']>().toEqualTypeOf<Attributes<'button'>['type']>()
+        expectTypeOf<PropsOf<typeof Button>>().not.toHaveProperty('href')
+      })
+
       it('should keep the type of an own prop named after an attribute', () => {
         interface BadgeProps extends PolymorphicProps<'span'> {
           color?: 'danger' | 'success'
@@ -273,6 +319,27 @@ describe('nanoviews', () => {
         Paper({
           // @ts-expect-error a span is not among the targets
           as: span
+        })
+      })
+
+      it('should type the props by each of the targets the props allow', () => {
+        const Action = polymorphic$(({ as = button, ...props }: PolymorphicProps<'button', 'a'>, children) => as(props)(...children))
+        const { container } = render(Action({
+          type: 'submit'
+        })(
+          'Save'
+        ))
+
+        expect(container.innerHTML).toBe('<div><button type="submit">Save</button></div>')
+
+        Action({
+          as: a,
+          href: '/docs/'
+        })
+
+        Action({
+          // @ts-expect-error a button has no `href`
+          href: '/docs/'
         })
       })
 
