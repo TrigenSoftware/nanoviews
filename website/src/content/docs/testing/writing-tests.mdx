@@ -753,9 +753,9 @@ it('should close the connection after the view is gone', () => {
 
   onMount($messages, () => close)
 
-  const { destroy } = render(() => p()(length($messages)))
+  const { unmount } = render(() => p()(length($messages)))
 
-  destroy()
+  unmount()
 
   expect(close).not.toHaveBeenCalled()
 

@@ -38,10 +38,10 @@ export function render<Q extends Queries = typeof defaultQueries>(app: App, rend
   const { queries } = renderOptions
   const baseElement = renderOptions.baseElement || renderOptions.container || document.body
   const container = renderOptions.container || baseElement.appendChild(document.createElement('div'))
-  let unmount: Destroy
+  let destroy: Destroy
 
   try {
-    unmount = mount(app, container)
+    destroy = mount(app, container)
   } catch (error) {
     if (container.parentNode === document.body) {
       document.body.removeChild(container)
@@ -52,9 +52,9 @@ export function render<Q extends Queries = typeof defaultQueries>(app: App, rend
 
   containerCache.add({
     container,
-    unmount
+    unmount: destroy
   })
-  unmountCache.add(unmount)
+  unmountCache.add(destroy)
 
   return {
     container,
@@ -62,10 +62,10 @@ export function render<Q extends Queries = typeof defaultQueries>(app: App, rend
     debug(el: HTMLElement = baseElement) {
       console.log(prettyDOM(el))
     },
-    destroy() {
-      if (unmountCache.has(unmount)) {
-        unmount()
-        unmountCache.delete(unmount)
+    unmount() {
+      if (unmountCache.has(destroy)) {
+        destroy()
+        unmountCache.delete(destroy)
       }
     },
     ...getQueriesForElement<Q>(baseElement, queries)
