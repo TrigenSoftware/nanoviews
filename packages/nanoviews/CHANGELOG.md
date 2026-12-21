@@ -3,6 +3,27 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.2.2...v2.0.0) (2026-12-21)
+
+### ⚠ BREAKING CHANGES
+
+* all `@nano_kit/*` packages of an app have to be updated to 6 together with
+  Nanoviews. `ValueOrAccessor`, `AnyValueOrAccessor`, `ValueOrSignal`, `ValueOrWritableSignal` and
+  `MaybeAccessorValue` are removed from `nanoviews/store`, use `Signalish`, `AnySignalish` and
+  `SignalishValue`. `canGoBack` and `CanGoBack$` are removed from `@nanoviews/router`, read
+  `navigation.$canGoBack()`.
+* the type of `ref` includes a list, so a component that calls the `ref` it received,
+  `ref?.(element)`, puts it into the list of its element instead: `ref: [$own, ref]`.
+
+### Features
+
+* add `useId` for the ids that wire the elements of a component ([#125](https://github.com/TrigenSoftware/nanoviews/issues/125)) ([3a85300](https://github.com/TrigenSoftware/nanoviews/commit/3a85300f886ff540cb23642e6ec8bfa6f3d471a1))
+* let `ref` take a list, as `class` does ([#139](https://github.com/TrigenSoftware/nanoviews/issues/139)) ([76470af](https://github.com/TrigenSoftware/nanoviews/commit/76470af8495d17a633c6746616e10d1e5f5529a0)), closes [#126](https://github.com/TrigenSoftware/nanoviews/issues/126)
+
+### Bug Fixes
+
+* update nano_kit packages to 6 ([#128](https://github.com/TrigenSoftware/nanoviews/issues/128)) ([76b7f51](https://github.com/TrigenSoftware/nanoviews/commit/76b7f51c8e10bd2bc9ea45a1a052dc41b4254844))
+
 ## [1.2.2](https://github.com/TrigenSoftware/nanoviews/compare/v1.2.1...v1.2.2) (2026-12-20)
 
 ### Bug Fixes

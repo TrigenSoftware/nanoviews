@@ -3,6 +3,33 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.1.0...v2.0.0) (2026-12-21)
+
+### ⚠ BREAKING CHANGES
+
+* all `@nano_kit/*` packages of an app have to be updated to 6 together with
+  Nanoviews. `ValueOrAccessor`, `AnyValueOrAccessor`, `ValueOrSignal`, `ValueOrWritableSignal` and
+  `MaybeAccessorValue` are removed from `nanoviews/store`, use `Signalish`, `AnySignalish` and
+  `SignalishValue`. `canGoBack` and `CanGoBack$` are removed from `@nanoviews/router`, read
+  `navigation.$canGoBack()`.
+* the hooks have the names of `@nano_kit/react-router`:
+  - `syncHead$` is `useSyncHead`
+  - `syncPageHead$` is `usePageSyncHead`
+  - `titleAnnouncer$` is `useTitleAnnouncer`
+  - `pageTitleAnnouncer$` is `usePageTitleAnnouncer`
+  - `listenLinks$` is `useListenLinks`
+  - `listenNavigationLinks$` is `useNavigationListenLinks`
+  - `enableLinkComponentPreload$` is `useLinkComponentPreload`
+  - `enableLinkComponentAriaCurrent$` is `useLinkComponentAriaCurrent`
+
+### Features
+
+* name the hooks as in React, `useSyncHead` in place of `syncHead$` ([#138](https://github.com/TrigenSoftware/nanoviews/issues/138)) ([d356a27](https://github.com/TrigenSoftware/nanoviews/commit/d356a27dd81d363b27b7aa27d18f5949733b42b6))
+
+### Bug Fixes
+
+* update nano_kit packages to 6 ([#128](https://github.com/TrigenSoftware/nanoviews/issues/128)) ([76b7f51](https://github.com/TrigenSoftware/nanoviews/commit/76b7f51c8e10bd2bc9ea45a1a052dc41b4254844))
+
 ## [1.1.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.0.0...v1.1.0) (2026-10-28)
 
 ### Features

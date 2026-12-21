@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.0.0...v2.0.0) (2026-12-21)
+
+### ⚠ BREAKING CHANGES
+
+* `@nanoviews/storybook` and `@nanoviews/storybook-vite` need Storybook 11 and
+  Vite 6.3 or later. Storybook 10 and Vite 5 are not supported any more.
+
+### Features
+
+* require Storybook 11 ([#136](https://github.com/TrigenSoftware/nanoviews/issues/136)) ([a3a3436](https://github.com/TrigenSoftware/nanoviews/commit/a3a34361958bb8b687f26f8b5ba2c7f7b2eccd3b))
+
 ## [1.0.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.0.0-alpha.9...v1.0.0) (2026-10-21)
 
 ### Nanoviews 1.0 🎉
