@@ -1,41 +1,47 @@
 {
-  "version": 1,
   "skills": {
     "codex": {
-      "source": "TrigenSoftware/scripts",
-      "sourceType": "github",
+      "commit": "cc46f59b8ab03a6925d3ce4b638e32e28223c550",
+      "computedHash": "08cbc7f9896b78d51efd35c2aea782a67eaf4a81be182322884ae7175ae94f3d",
       "skillPath": "skills/codex/SKILL.md",
-      "computedHash": "0006450795f583f78494421a4bb07c9ec853243b03a1e60ee5bbd965b9a25708"
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
     },
     "conventional-commit-message": {
-      "source": "conventional-changelog/conventional-changelog",
-      "sourceType": "github",
+      "commit": "c620c95b9d99f723459357e8c0b765e4c356a91f",
+      "computedHash": "ca7c5705c61159b955cd3022f035c839bdded58e06b8641dd875df34e3919a44",
       "skillPath": "skills/conventional-commit-message/SKILL.md",
-      "computedHash": "6ae250d67edc757e2e54163dae2d32f7b44bd8827231cbab2895db8fc0331ac3"
+      "source": "conventional-changelog/conventional-changelog",
+      "sourceType": "github"
     },
     "simple-release-action": {
-      "source": "TrigenSoftware/simple-release",
-      "sourceType": "github",
+      "commit": "4636f4bc62637092a84be237943e5b17727c30ba",
+      "computedHash": "e30793cc93aa7e2ba0a31c31a5e9eee343c20b9caeba05d0a45c1f60567b3942",
       "skillPath": "skills/simple-release-action/SKILL.md",
-      "computedHash": "172a623973cd6c66fd971b8c69680d67212f04023ae1428cf1c673170cd62007"
+      "source": "TrigenSoftware/simple-release",
+      "sourceType": "github"
     },
     "size-limit": {
-      "source": "TrigenSoftware/scripts",
-      "sourceType": "github",
+      "commit": "cc46f59b8ab03a6925d3ce4b638e32e28223c550",
+      "computedHash": "3946f8c0b4b52655219446b4122c67d62a08e6daf8231e41746b92169e24dbf2",
       "skillPath": "skills/size-limit/SKILL.md",
-      "computedHash": "eff8783cbf63b1ec2f7de5427dcc9c07628c8f67e482d8cec7de5673a33a52c0"
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
     },
     "tree-shaking": {
-      "source": "TrigenSoftware/scripts",
-      "sourceType": "github",
+      "commit": "cc46f59b8ab03a6925d3ce4b638e32e28223c550",
+      "computedHash": "8ea125bbd65cc163b69e639a95b76495bba340fd79378de3cd7c7a434e2fb2e8",
       "skillPath": "skills/tree-shaking/SKILL.md",
-      "computedHash": "058d048ec51f904a7107cef2ee95095d6f533faf887cb9e885f9fb188c9da635"
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
     },
     "unit-tests": {
-      "source": "TrigenSoftware/scripts",
-      "sourceType": "github",
+      "commit": "cc46f59b8ab03a6925d3ce4b638e32e28223c550",
+      "computedHash": "4e4ee9669e143611b1c9d6fd7a00ad4c9cd33b96c71ee7a0c0ad8d7355f34b1d",
       "skillPath": "skills/unit-tests/SKILL.md",
-      "computedHash": "8c7d478c49514dc67b24929ee3ee0605983bbb67a8726d19ac8f92c45eaac349"
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
