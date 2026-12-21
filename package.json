@@ -20,6 +20,7 @@
   "scripts": {
     "clear": "pnpm -r --no-sort --if-present clear",
     "build": "pnpm -r --no-sort --filter './packages/*' build",
+    "build:storybook": "pnpm -r --no-sort --if-present build:storybook",
     "lint": "pnpm -r --no-sort --if-present --filter './packages/*' lint",
     "format": "pnpm -r --no-sort --if-present --filter './packages/*' format",
     "test:install-deps": "playwright install chromium",

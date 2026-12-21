@@ -9,6 +9,7 @@
     "build:sprite": "node ./scripts/svg-sprite.js",
     "build": "tsc && vite build",
     "build:only": "vite build",
+    "build:storybook": "storybook build",
     "preview": "vite preview",
     "test:types": "tsc",
     "storybook": "storybook dev -p 6006"
