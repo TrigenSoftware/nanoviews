@@ -21,9 +21,9 @@ import {
   lang,
   meta,
   title,
-  enableLinkComponentAriaCurrent$,
-  enableLinkComponentPreload$,
-  syncHead$
+  useLinkComponentAriaCurrent,
+  useLinkComponentPreload,
+  useSyncHead
 } from '@nanoviews/router'
 import { Intl$ } from '#src/stores/intl'
 import { User$ } from '#src/stores/user'
@@ -66,9 +66,9 @@ const Layout = component$(() => {
     void logout()
   }
 
-  syncHead$()
-  enableLinkComponentPreload$(true)
-  enableLinkComponentAriaCurrent$()
+  useSyncHead()
+  useLinkComponentPreload(true)
+  useLinkComponentAriaCurrent()
 
   return div({
     class: 'app'

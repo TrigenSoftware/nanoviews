@@ -80,18 +80,18 @@ export function ariaCurrent<R extends Routes>(
   return createAriaCurrent(() => $location, isAriaCurrent)
 }
 
-const applyAriaCurrent = /* @__PURE__ */ createAriaCurrent(() => inject(Location$))
+const useAriaCurrent = /* @__PURE__ */ createAriaCurrent(() => inject(Location$))
 
 /**
  * Enable automatic `aria-current` handling for Link component.
  * Should be used inside injection context with route location and navigation provided.
  * @param isAriaCurrent - Custom predicate to determine whether the link is current.
  */
-export function enableLinkComponentAriaCurrent$(
+export function useLinkComponentAriaCurrent(
   isAriaCurrent?: IsAriaCurrent<AppRoutes>
 ) {
   const settings: AriaCurrentSettings<AppRoutes> = inject(LinkSettings$)
 
   settings.isAriaCurrent = isAriaCurrent
-  settings.addHook(applyAriaCurrent)
+  settings.addHook(useAriaCurrent)
 }

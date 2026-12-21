@@ -23,7 +23,7 @@ import {
 } from './link.js'
 import {
   ariaCurrent,
-  enableLinkComponentAriaCurrent$
+  useLinkComponentAriaCurrent
 } from './aria-current.js'
 
 const routes = {
@@ -153,11 +153,11 @@ describe('router', () => {
       })
     })
 
-    describe('enableLinkComponentAriaCurrent$', () => {
+    describe('useLinkComponentAriaCurrent', () => {
       it('should enable aria-current for Link component', () => {
         const [$location, navigation] = virtualNavigation<Routes>('/about', routes)
         const App = component$(() => {
-          enableLinkComponentAriaCurrent$()
+          useLinkComponentAriaCurrent()
 
           return Link({
             href: '/about'
@@ -174,7 +174,7 @@ describe('router', () => {
       it('should use custom isAriaCurrent predicate for Link component', () => {
         const [$location, navigation] = virtualNavigation<Routes>('/about', routes)
         const App = component$(() => {
-          enableLinkComponentAriaCurrent$((_, location) => location.route === 'about')
+          useLinkComponentAriaCurrent((_, location) => location.route === 'about')
 
           return Link({
             href: '/'

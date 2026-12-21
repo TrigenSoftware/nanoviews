@@ -9,7 +9,7 @@ import {
   signal,
   text
 } from 'nanoviews/store'
-import { formValidity$ } from '../hooks'
+import { useFormValidity } from '../hooks'
 import { Button } from '../Button'
 import { FormGroup } from '../FormGroup'
 import { TextArea } from '../TextArea'
@@ -33,7 +33,7 @@ export const Default: Story = {
       details: ''
     }))
     // The submit button waits for every required field
-    const $valid = formValidity$($form, $data)
+    const $valid = useFormValidity($form, $data)
     const onSubmitCallback = (event: Event) => {
       event.preventDefault()
     }

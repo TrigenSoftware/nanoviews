@@ -31,7 +31,7 @@ import {
 } from './link.js'
 import {
   preloadable,
-  enableLinkComponentPreload$
+  useLinkComponentPreload
 } from './preloadable.js'
 
 const routes = {
@@ -126,7 +126,7 @@ describe('router', () => {
       })
     })
 
-    describe('enableLinkComponentPreload$', () => {
+    describe('useLinkComponentPreload', () => {
       it('should enable preload by default for Link component', async () => {
         const aboutLoader = vi.fn(() => about)
         const pages = [
@@ -134,7 +134,7 @@ describe('router', () => {
         ]
         const navigation = virtualNavigation<Routes>('/', routes)[1]
         const App = component$(() => {
-          enableLinkComponentPreload$(true)
+          useLinkComponentPreload(true)
 
           return Link({
             to: 'about'

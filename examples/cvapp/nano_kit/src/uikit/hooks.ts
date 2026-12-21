@@ -11,7 +11,7 @@ import { effect$ } from 'nanoviews'
  * @param $data - The data the form controls show.
  * @returns A signal of whether the form is currently valid.
  */
-export function formValidity$(
+export function useFormValidity(
   $form: Accessor<HTMLFormElement | null>,
   $data: Accessor<unknown>
 ) {

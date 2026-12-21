@@ -22,7 +22,7 @@ import {
 import type { ApplicationDraft } from '~/services/application.types'
 import typography from '~/uikit/typography.module.css'
 import { MAX_DETAILS_LENGTH } from '~/constants'
-import { formValidity$ } from '~/uikit/hooks'
+import { useFormValidity } from '~/uikit/hooks'
 import { Button } from '~/uikit/Button'
 import {
   type FormProps,
@@ -62,7 +62,7 @@ export const ApplicationForm = component$(({
 }: ApplicationFormProps) => {
   const $form = signal<HTMLFormElement | null>(null)
   const $formData = record(signal<ApplicationDraft>(EMPTY_DRAFT))
-  const $isValid = formValidity$($form, $formData)
+  const $isValid = useFormValidity($form, $formData)
   const $title = computed(() => [$formData.$title(), $formData.$company()].filter(v => v.trim()).join(', '))
   let upsertTask: RequestPromise<void> | null = null
   const onSubmitCallback = (event: Event) => {
