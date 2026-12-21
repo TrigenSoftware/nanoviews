@@ -42,15 +42,15 @@ async function numberText(locator: Locator) {
 
 let browser: Browser
 
-beforeAll(async () => {
-  browser = await chromium.launch()
-})
-
-afterAll(async () => {
-  await browser?.close()
-})
-
 describe('Event Board App', async () => {
+  beforeAll(async () => {
+    browser = await chromium.launch()
+  })
+
+  afterAll(async () => {
+    await browser?.close()
+  })
+
   const list = await implementations({
     self: import.meta.dirname,
     root: join(import.meta.dirname, '..', '..')

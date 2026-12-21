@@ -422,6 +422,30 @@ describe('nanoviews', () => {
             expect(checkbox.hasAttribute('checked')).toBe(false)
           })
         })
+
+        describe('other attributes', () => {
+          it('should keep the other reactive attributes bound', () => {
+            const $placeholder = signal('Name')
+            const $disabled = signal(false)
+            const { container } = render(() => input({
+              placeholder: $placeholder,
+              disabled: $disabled,
+              class: ['field', () => $disabled() && 'field_disabled']
+            }))
+            const textbox = container.querySelector('input')!
+
+            expect(textbox.placeholder).toBe('Name')
+            expect(textbox.disabled).toBe(false)
+            expect(textbox.className).toBe('field')
+
+            $placeholder('Full name')
+            $disabled(true)
+
+            expect(textbox.placeholder).toBe('Full name')
+            expect(textbox.disabled).toBe(true)
+            expect(textbox.className).toBe('field field_disabled')
+          })
+        })
       })
 
       describe('select', () => {
@@ -829,32 +853,6 @@ describe('nanoviews', () => {
           container.querySelector('form')!.reset()
 
           expect(textbox.value).toBe('text')
-        })
-      })
-
-      describe('input', () => {
-        describe('other attributes', () => {
-          it('should keep the other reactive attributes bound', () => {
-            const $placeholder = signal('Name')
-            const $disabled = signal(false)
-            const { container } = render(() => input({
-              placeholder: $placeholder,
-              disabled: $disabled,
-              class: ['field', () => $disabled() && 'field_disabled']
-            }))
-            const textbox = container.querySelector('input')!
-
-            expect(textbox.placeholder).toBe('Name')
-            expect(textbox.disabled).toBe(false)
-            expect(textbox.className).toBe('field')
-
-            $placeholder('Full name')
-            $disabled(true)
-
-            expect(textbox.placeholder).toBe('Full name')
-            expect(textbox.disabled).toBe(true)
-            expect(textbox.className).toBe('field field_disabled')
-          })
         })
       })
     })

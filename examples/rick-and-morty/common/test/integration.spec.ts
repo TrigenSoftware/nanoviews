@@ -39,15 +39,15 @@ async function openPage(
 
 let browser: Browser
 
-beforeAll(async () => {
-  browser = await chromium.launch()
-})
-
-afterAll(async () => {
-  await browser?.close()
-})
-
 describe('Rick And Morty App', async () => {
+  beforeAll(async () => {
+    browser = await chromium.launch()
+  })
+
+  afterAll(async () => {
+    await browser?.close()
+  })
+
   const list = await implementations({
     self: import.meta.dirname,
     root: join(import.meta.dirname, '..', '..')
@@ -391,57 +391,42 @@ describe('Rick And Morty App', async () => {
           preloadRequests.push(request.url())
         }
       }
-      const TOP_NAV_LINKS = [
-        'Characters',
-        'Locations',
-        'Episodes'
-      ] as const
+      const expectOpened = async (linkName: string) => {
+        await page.locator('article > a').first().waitFor({
+          state: 'visible',
+          timeout: UI_TIMEOUT
+        })
+        await expect.poll(
+          async () => await page.$$eval(
+            'header nav a[aria-current="page"]',
+            links => links.map(link => link.textContent?.trim())
+          ),
+          {
+            timeout: UI_TIMEOUT
+          }
+        ).toEqual([linkName])
+      }
 
       try {
         await openPage(page, url, '/characters')
 
         page.on('request', onRequest)
 
-        for (let i = 0, linkName: string, nextLinkName: string; i < TOP_NAV_LINKS.length; i++) {
-          linkName = TOP_NAV_LINKS[i]
-          nextLinkName = TOP_NAV_LINKS[i + 1]
+        await expectOpened('Characters')
 
-          if (i === 0) {
-            await page.locator('article > a').first().waitFor({
-              state: 'visible',
-              timeout: UI_TIMEOUT
-            })
-          }
+        for (const linkName of ['Locations', 'Episodes']) {
+          const link = page.getByRole('link', {
+            name: linkName
+          }).first()
 
-          await expect.poll(
-            async () => await page.$$eval(
-              'header nav a[aria-current="page"]',
-              links => links.map(link => link.textContent?.trim())
-            ),
-            {
-              timeout: UI_TIMEOUT
-            }
-          ).toEqual([linkName])
+          preloadRequests.length = 0
 
-          if (nextLinkName) {
-            preloadRequests.length = 0
-
-            await page.getByRole('link', {
-              name: nextLinkName
-            }).first().hover()
-
-            await expect.poll(() => preloadRequests.length, {
-              timeout: UI_TIMEOUT
-            }).toBeGreaterThan(0)
-
-            await page.getByRole('link', {
-              name: nextLinkName
-            }).first().click()
-            await page.locator('article > a').first().waitFor({
-              state: 'visible',
-              timeout: UI_TIMEOUT
-            })
-          }
+          await link.hover()
+          await expect.poll(() => preloadRequests.length, {
+            timeout: UI_TIMEOUT
+          }).toBeGreaterThan(0)
+          await link.click()
+          await expectOpened(linkName)
         }
 
         expect(documentRequests).toEqual([])
