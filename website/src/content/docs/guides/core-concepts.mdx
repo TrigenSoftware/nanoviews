@@ -584,7 +584,7 @@ The build of a view belongs to the scope that `mount` opens, and so do its bindi
 A few naming conventions make the reactive parts of the code recognizable:
 
 - `$count`: a signal or an accessor starts with `$`. So does a prop typed as an accessor or a signal: `$items`, `$value`.
-- `component$`, `effect$`, `context$`: a trailing `$` marks a function tied to the view being built. It is called in a render, or makes a component that renders there.
-- `syncTitle$`, `listenResize$`: an effect of your own, the counterpart of a custom hook in React, is camelCase with a trailing `$`: a function that calls `effect$` or `inject` and is called in a render. The effects of [`@nanoviews/router`](/router/), such as `syncHead$` and `listenNavigationLinks$`, are named the same way.
+- `component$`, `effect$`, `context$`: a trailing `$` marks a function of the library tied to the view being built. It is called in a render, or makes a component that renders there.
+- `useInterval`, `useHotkey`: a hook starts with `use`, as in React. It is a function that calls `effect$`, `inject` or another hook, and so is called in a render. [`useId`](/guides/components/#useid) and the hooks of [`@nanoviews/router`](/router/), such as `useSyncHead` and `useNavigationListenLinks`, are named the same way. A render runs once, so there are no rules of hooks: a hook may be called in a branch of a block or in a row of a list too.
 - `if_`, `for_`, `switch_`: control flow ends with `_`. `if`, `for` and `switch` are keywords, and the other blocks follow them.
 - `Theme$`: PascalCase with a trailing `$` is an injectable factory, a [dependency injection](/guides/dependency-injection/) token.

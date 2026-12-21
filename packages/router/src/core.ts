@@ -94,7 +94,7 @@ export const App = /* @__PURE__ */ component$(() => pageView(inject(Page$)))
  * Sync the document head with the head descriptors of the matched page, while the view is mounted.
  * @param $page - Accessor of the matched page reference
  */
-export function syncPageHead$($page: Accessor<PageRef<unknown> | null>) {
+export function usePageSyncHead($page: Accessor<PageRef<unknown> | null>) {
   effect$(() => syncHead($page))
 }
 
@@ -103,7 +103,7 @@ export function syncPageHead$($page: Accessor<PageRef<unknown> | null>) {
  * `Page$` from the injection context, while the view is mounted.
  * The head factories are resolved within that injection context.
  */
-export function syncHead$() {
+export function useSyncHead() {
   const context = getContext()
   const $page = inject(Page$)
 
@@ -114,7 +114,7 @@ export function syncHead$() {
  * Announce each new title of the matched page to assistive technologies, while the view is mounted.
  * @param $page - Accessor of the matched page reference
  */
-export function pageTitleAnnouncer$($page: Accessor<PageRef<unknown> | null>) {
+export function usePageTitleAnnouncer($page: Accessor<PageRef<unknown> | null>) {
   effect$(() => titleAnnouncer($page))
 }
 
@@ -123,7 +123,7 @@ export function pageTitleAnnouncer$($page: Accessor<PageRef<unknown> | null>) {
  * context to assistive technologies, while the view is mounted.
  * The head factories are resolved within that injection context.
  */
-export function titleAnnouncer$() {
+export function useTitleAnnouncer() {
   const context = getContext()
   const $page = inject(Page$)
 

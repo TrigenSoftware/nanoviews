@@ -42,10 +42,10 @@ import {
   Outlet,
   router,
   pageView,
-  syncPageHead$,
-  syncHead$,
-  pageTitleAnnouncer$,
-  titleAnnouncer$
+  usePageSyncHead,
+  useSyncHead,
+  usePageTitleAnnouncer,
+  useTitleAnnouncer
 } from './core.js'
 
 const HomePage = component$(() => div()('Home Page'))
@@ -323,7 +323,7 @@ describe('router', () => {
       })
     })
 
-    describe('syncPageHead$', () => {
+    describe('usePageSyncHead', () => {
       it('should sync the document head with the matched page', () => {
         const [$location, navigation] = virtualNavigation('/home', {
           home: '/home',
@@ -340,7 +340,7 @@ describe('router', () => {
           })
         ])
         const Root = component$(() => {
-          syncPageHead$($page)
+          usePageSyncHead($page)
 
           return pageView($page)
         })
@@ -355,7 +355,7 @@ describe('router', () => {
       })
     })
 
-    describe('syncHead$', () => {
+    describe('useSyncHead', () => {
       it('should sync the document head with the page resolving head factories within the injection context', () => {
         function HomeTitle$() {
           return 'Home'
@@ -376,7 +376,7 @@ describe('router', () => {
           })
         ])
         const Root = component$(() => {
-          syncHead$()
+          useSyncHead()
 
           return App()
         })
@@ -422,7 +422,7 @@ describe('router', () => {
       })
     })
 
-    describe('pageTitleAnnouncer$', () => {
+    describe('usePageTitleAnnouncer', () => {
       beforeEach(() => {
         vi.useFakeTimers()
       })
@@ -447,7 +447,7 @@ describe('router', () => {
           })
         ])
         const Root = component$(() => {
-          pageTitleAnnouncer$($page)
+          usePageTitleAnnouncer($page)
 
           return pageView($page)
         })
@@ -464,7 +464,7 @@ describe('router', () => {
       })
     })
 
-    describe('titleAnnouncer$', () => {
+    describe('useTitleAnnouncer', () => {
       beforeEach(() => {
         vi.useFakeTimers()
       })
@@ -493,7 +493,7 @@ describe('router', () => {
           })
         ])
         const Root = component$(() => {
-          titleAnnouncer$()
+          useTitleAnnouncer()
 
           return App()
         })

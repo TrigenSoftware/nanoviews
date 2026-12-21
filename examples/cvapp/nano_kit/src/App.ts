@@ -6,7 +6,7 @@ import {
   page,
   layout,
   resetScroll,
-  listenNavigationLinks$,
+  useNavigationListenLinks,
   router,
   pageView
 } from '@nanoviews/router'
@@ -27,7 +27,7 @@ const $page = router($location, [
 ])
 
 export const App = component$(() => {
-  listenNavigationLinks$(navigation)
+  useNavigationListenLinks(navigation)
 
   effect$((initial) => {
     const shouldReset = $location.$action() !== 'replace' && !initial

@@ -108,7 +108,7 @@ export const TodoList = component$(({ title, $todos, $left }: TodoListProps) => 
 
 - `$name` for signals, computeds, accessors and records. A prop typed `Signalish<T>`, which takes a plain value and a signal alike, keeps a plain name (`title` above); a prop typed `Accessor<T>`, for read-only reactive input, or `WritableSignal<T>`, for state the component writes back, is always reactive and takes the `$` (`$todos`, `$left`).
 - A record kept whole takes the `$` name and the signal it wraps a plain one: the row `todo` and its record `$todo` above, or `({ $user: user }) => { const $user = deepRecord(user) ... }` for a prop.
-- A function that must run while a view is built, because it calls `inject` or `effect$`, ends with `$`, the way `effect$`, `context$` and `component$` do: `syncHead$`, `listenNavigationLinks$` and helpers of your own. A factory callable anywhere keeps a plain name: `pageView`, `linkComponent`.
+- A function that must run while a view is built, because it calls `inject`, `effect$` or another hook, is a hook and starts with `use`, as in React: `useId`, `useSyncHead`, `useNavigationListenLinks` and helpers of your own. In camelCase, only the functions of the library end with `$`: `effect$`, `context$`, `component$`. A factory callable anywhere keeps a plain name: `pageView`, `linkComponent`.
 - Blocks end with `_` (`if_`, `for_`, `show_match_`), dependency injection factories and tokens are PascalCase with `$` (`Theme$`, `Api$`), and components are PascalCase.
 
 ## Components
@@ -133,7 +133,7 @@ export const TodoList = component$(({ title, $todos, $left }: TodoListProps) => 
 
 ## Differences from React, Solid and Svelte
 
-- A render runs once and nothing re-renders, so there are no rules of hooks and no dependency arrays: an effect tracks what it reads, and `effect$` may be called in a branch, a row or a helper, as long as a view is being built.
+- A render runs once and nothing re-renders, so there are no rules of hooks and no dependency arrays: an effect tracks what it reads, and `effect$` or a hook may be called in a branch, a row or another hook, as long as a view is being built.
 - Never unwrap a signal at build time for what the view shows, `const count = $count()`, `` `${$count()} items` `` or `$items().map(...)`: it freezes. Reactive text is a separate child, `'Total: ', $total`, never a template string.
 - A render is not tracked: a read there is a one-off and needs no `untracked`. That is how a value fixed for the life of the view is read, such as the id of a row tracked by id. `get`, `untracked` and `action` are for reads inside an effect, a computed or an accessor that must not subscribe it.
 - Habits that are type errors: `className`, `htmlFor`, `key`, `onDoubleClick`, a lowercase `tabindex`, a `style` string (write `class`, `for`, a `for_` tracker, `onDblClick`, `tabIndex`, a style object). A number in `style` gets no `px`. `value` and `checked` are the live state and `defaultValue` and `defaultChecked` the reset defaults, as in React; files have no binding.

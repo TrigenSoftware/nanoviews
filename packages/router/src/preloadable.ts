@@ -71,16 +71,16 @@ export function preloadable(
   return createPreloadHook(isFunction(pages) ? pages : () => pages, preloadByDefault)
 }
 
-const preload = /* @__PURE__ */ createPreloadHook(() => inject(Pages$))
+const usePreload = /* @__PURE__ */ createPreloadHook(() => inject(Pages$))
 
 /**
  * Enable link preloading capabilities for Link component.
  * Should be used inside injection context with navigation and pages provided.
  * @param preloadByDefault - Whether to preload pages by default.
  */
-export function enableLinkComponentPreload$(preloadByDefault = false) {
+export function useLinkComponentPreload(preloadByDefault = false) {
   const settings: PreloadSettings = inject(LinkSettings$)
 
   settings.preloadByDefault = preloadByDefault
-  settings.addHook(preload)
+  settings.addHook(usePreload)
 }

@@ -94,7 +94,7 @@ function createLinkSettings<R extends Routes>(navigation: Navigation<R>) {
  * Listen raw link clicks on the document to navigate without Link component, while the view is mounted.
  * @param navigation - Router navigation object
  */
-export function listenNavigationLinks$<R extends Routes = Routes>(navigation: Navigation<R>) {
+export function useNavigationListenLinks<R extends Routes = Routes>(navigation: Navigation<R>) {
   effect$(() => listenLinks(navigation))
 }
 
@@ -102,8 +102,8 @@ export function listenNavigationLinks$<R extends Routes = Routes>(navigation: Na
  * Listen raw link clicks on the document to navigate without Link component, while the view is mounted.
  * Should be used inside injection context with navigation provided.
  */
-export function listenLinks$() {
-  listenNavigationLinks$(inject(Navigation$))
+export function useListenLinks() {
+  useNavigationListenLinks(inject(Navigation$))
 }
 
 /**

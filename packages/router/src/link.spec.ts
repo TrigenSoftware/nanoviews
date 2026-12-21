@@ -34,8 +34,8 @@ import {
 import {
   Link,
   linkComponent,
-  listenNavigationLinks$,
-  listenLinks$
+  useNavigationListenLinks,
+  useListenLinks
 } from './link.js'
 
 const routes = {
@@ -234,11 +234,11 @@ describe('router', () => {
       })
     })
 
-    describe('listenNavigationLinks$', () => {
+    describe('useNavigationListenLinks', () => {
       it('should navigate on click of a raw link while the view is mounted', () => {
         const [$location, navigation] = virtualNavigation('/', routes)
         const App = component$(() => {
-          listenNavigationLinks$(navigation)
+          useNavigationListenLinks(navigation)
 
           return a({
             href: '/about'
@@ -269,11 +269,11 @@ describe('router', () => {
       })
     })
 
-    describe('listenLinks$', () => {
+    describe('useListenLinks', () => {
       it('should navigate with the navigation from the injection context', () => {
         const [$location, navigation] = virtualNavigation<Routes>('/', routes)
         const App = component$(() => {
-          listenLinks$()
+          useListenLinks()
 
           return a({
             href: '/about'

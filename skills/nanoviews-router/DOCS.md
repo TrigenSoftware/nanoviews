@@ -185,12 +185,12 @@ A page is built anew when another page is matched, and stays as it is when only 
 ```ts
 // layouts/Main.ts
 import { main, nav, component$ } from 'nanoviews'
-import { Link, Outlet, enableLinkComponentPreload$, enableLinkComponentAriaCurrent$, syncHead$ } from '@nanoviews/router'
+import { Link, Outlet, useLinkComponentPreload, useLinkComponentAriaCurrent, useSyncHead } from '@nanoviews/router'
 
 export default component$(() => {
-  enableLinkComponentPreload$(true)
-  enableLinkComponentAriaCurrent$()
-  syncHead$()
+  useLinkComponentPreload(true)
+  useLinkComponentAriaCurrent()
+  useSyncHead()
 
   return (
     main()(
@@ -228,7 +228,7 @@ export const pages = [
 ]
 ```
 
-At `/` the navigation is `<nav><a href="/" aria-current="page">Home</a><a href="/users/1">Profile</a></nav>`, and hovering `Profile` loads the chunk of the user page. Like `effect$`, the functions ending with `$` are called in a component render, and the `enable…$` ones before the links they extend are built.
+At `/` the navigation is `<nav><a href="/" aria-current="page">Home</a><a href="/users/1">Profile</a></nav>`, and hovering `Profile` loads the chunk of the user page. Like `effect$`, the hooks are called in a component render, and the `useLinkComponent…` ones before the links they extend are built.
 
 ## `Outlet`
 
@@ -262,16 +262,16 @@ const $page = router($location, [
 
 A layout provides nothing but its outlet, so a store that a page injects lives where it would without the layout. With the root context opened above the page, `context$()(pageView($page))`, a store that a page creates outlives the layout being built anew: a draft typed into an editor page is still there when the user comes back to it.
 
-## `listenNavigationLinks$` and `listenLinks$`
+## `useNavigationListenLinks` and `useListenLinks`
 
 These route the clicks on plain anchors, from markup of your own or from a component that renders an `a` with an `href`, as long as the component they are called in is mounted:
 
 ```ts
 import { main, component$ } from 'nanoviews'
-import { listenNavigationLinks$, Outlet } from '@nanoviews/router'
+import { useNavigationListenLinks, Outlet } from '@nanoviews/router'
 
 const MainLayout = component$(() => {
-  listenNavigationLinks$(navigation)
+  useNavigationListenLinks(navigation)
 
   return (
     main()(
@@ -281,7 +281,7 @@ const MainLayout = component$(() => {
 })
 ```
 
-With dependency injection, `listenLinks$()` reads `Navigation$` from the context. The clicks left to the browser are the ones a `Link` leaves, and a click that a `Link` has handled is not routed twice. [`listenLinks(navigation)`](https://nano-kit.js.org/router/core-concepts/#listenlinks) of the core starts at once and returns the function that stops it.
+With dependency injection, `useListenLinks()` reads `Navigation$` from the context. The clicks left to the browser are the ones a `Link` leaves, and a click that a `Link` has handled is not routed twice. [`listenLinks(navigation)`](https://nano-kit.js.org/router/core-concepts/#listenlinks) of the core starts at once and returns the function that stops it.
 
 ## `linkComponent` and `Link`
 
@@ -310,9 +310,9 @@ Link({
 
 The props are typed by the routes: `params` are required for a route with a required param, optional when all of its params are, and not allowed for a route without any, and every other prop but `preload` is an attribute of the `a`. Params given as an accessor, `params: () => ({ id: $userId() })`, keep the `href` in step, while static ones are read once, when the link is built, which suits a row of a `for_` tracked by id. A link routes its clicks with [`onLinkClick`](https://nano-kit.js.org/router/advanced/#onlinkclick), which leaves to the browser a click with Ctrl, Meta, Shift or Alt held or with a button other than the main one, a click the `onClick` of the link cancelled, and a click on a link to another origin, or with `target` set to `_blank` or `_self`, a file name in `download` or `rel` set to `external`. Other targets, such as `_top`, are routed.
 
-The DI `Link` and a `Link` from `linkComponent` are different components: the `enable…$` calls extend only the DI one, and the hooks given to `linkComponent` only its own links. An app uses one of them.
+The DI `Link` and a `Link` from `linkComponent` are different components: the `useLinkComponent…` hooks extend only the DI one, and the hooks given to `linkComponent` only its own links. An app uses one of them.
 
-## `preloadable` and `enableLinkComponentPreload$`
+## `preloadable` and `useLinkComponentPreload`
 
 These load the chunk of a page, and those of the layouts around it, the first time a link to it is hovered or focused. A link opts in or out with its `preload` prop, and the second argument, `true` here, is its default:
 
@@ -325,9 +325,9 @@ const Link = linkComponent(navigation, buildPaths(routes), [
 ])
 ```
 
-With dependency injection, `enableLinkComponentPreload$(true)` in the outermost layout does the same for `Link`, with the pages of `Pages$`. A link with an `href` in place of `to` never preloads.
+With dependency injection, `useLinkComponentPreload(true)` in the outermost layout does the same for `Link`, with the pages of `Pages$`. A link with an `href` in place of `to` never preloads.
 
-## `ariaCurrent` and `enableLinkComponentAriaCurrent$`
+## `ariaCurrent` and `useLinkComponentAriaCurrent`
 
 These set `aria-current="page"` on a link to the current location, and follow the location. The pathnames of the link and of the location are compared by default, and the optional predicate decides otherwise, here so that a link to `/users` is current on `/users/1` too:
 
@@ -344,18 +344,18 @@ const Link = linkComponent(navigation, buildPaths(routes), [
 ])
 ```
 
-With dependency injection, `enableLinkComponentAriaCurrent$(isAriaCurrent?)` in the outermost layout does the same for `Link`, with the location of `Location$`. A link with an `aria-current` of its own keeps it.
+With dependency injection, `useLinkComponentAriaCurrent(isAriaCurrent?)` in the outermost layout does the same for `Link`, with the location of `Location$`. A link with an `aria-current` of its own keeps it.
 
-## `syncPageHead$` and `syncHead$`
+## `usePageSyncHead` and `useSyncHead`
 
 These keep the document head in step with the `Head$` of the matched page and of its layouts, as long as the component they are called in is mounted. Call one of them once, in the outermost layout:
 
 ```ts
 import { main, component$ } from 'nanoviews'
-import { syncPageHead$, Outlet } from '@nanoviews/router'
+import { usePageSyncHead, Outlet } from '@nanoviews/router'
 
 const MainLayout = component$(() => {
-  syncPageHead$($page)
+  usePageSyncHead($page)
 
   return (
     main()(
@@ -365,7 +365,7 @@ const MainLayout = component$(() => {
 })
 ```
 
-With dependency injection, `syncHead$()` reads `Page$` and resolves the `Head$` factories in the injection context, so a `Head$` may `inject`, and runs once, the first time its page is matched. `syncPageHead$` calls `Head$` on every match, and `inject` in it throws. The `Head$` of a layout applies to its pages, and a `title`, `lang` or `dir` of the page wins over the one of the layout. The descriptors are covered in Nano Kit's [Head Management](https://nano-kit.js.org/router/advanced/#head-management).
+With dependency injection, `useSyncHead()` reads `Page$` and resolves the `Head$` factories in the injection context, so a `Head$` may `inject`, and runs once, the first time its page is matched. `usePageSyncHead` calls `Head$` on every match, and `inject` in it throws. The `Head$` of a layout applies to its pages, and a `title`, `lang` or `dir` of the page wins over the one of the layout. The descriptors are covered in Nano Kit's [Head Management](https://nano-kit.js.org/router/advanced/#head-management).
 
 `title`, `meta`, `link` and `script` are head descriptors from `@nanoviews/router` and element factories from `nanoviews`, and `nanoviews/svg` has a `title` and a `script` too. A module that needs both aliases one: `import { title as headTitle } from '@nanoviews/router'`.
 
@@ -387,17 +387,17 @@ const Breadcrumb = component$(() => {
 
 It resolves the `Head$` factories in the injection context it is first injected in, so a `Head$` may `inject`. Without dependency injection, Nano Kit's [`pageTitle($page)`](https://nano-kit.js.org/router/advanced/#pagetitle), re-exported here as well, gives the same signal.
 
-## `pageTitleAnnouncer$` and `titleAnnouncer$`
+## `usePageTitleAnnouncer` and `useTitleAnnouncer`
 
 A navigation in the app loads no document, so a screen reader has nothing to announce. These announce each new title of the matched page to screen readers, as long as the component they are called in is mounted. Call one of them once, in the outermost layout, next to the head sync:
 
 ```ts
 import { main, component$ } from 'nanoviews'
-import { syncPageHead$, pageTitleAnnouncer$, Outlet } from '@nanoviews/router'
+import { usePageSyncHead, usePageTitleAnnouncer, Outlet } from '@nanoviews/router'
 
 const MainLayout = component$(() => {
-  syncPageHead$($page)
-  pageTitleAnnouncer$($page)
+  usePageSyncHead($page)
+  usePageTitleAnnouncer($page)
 
   return (
     main()(
@@ -407,7 +407,7 @@ const MainLayout = component$(() => {
 })
 ```
 
-With dependency injection, `titleAnnouncer$()` reads `Page$` and resolves the `Head$` factories in the injection context, as `syncHead$()` does, while `pageTitleAnnouncer$` calls them as they are. The announcer follows the title: give every view a distinct title, as moving between two pages with the same title announces nothing, and keep values that change often, like timers, out of titles. When a title is announced is covered in Nano Kit's [`titleAnnouncer`](https://nano-kit.js.org/router/advanced/#titleannouncer).
+With dependency injection, `useTitleAnnouncer()` reads `Page$` and resolves the `Head$` factories in the injection context, as `useSyncHead()` does, while `usePageTitleAnnouncer` calls them as they are. The announcer follows the title: give every view a distinct title, as moving between two pages with the same title announces nothing, and keep values that change often, like timers, out of titles. When a title is announced is covered in Nano Kit's [`titleAnnouncer`](https://nano-kit.js.org/router/advanced/#titleannouncer).
 
 ## Location, Navigation and Paths from the Context
 
