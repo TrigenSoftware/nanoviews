@@ -244,7 +244,7 @@ describe('router', () => {
             href: '/about'
           })('About')
         })
-        const { container, destroy } = render(() => App())
+        const { container, unmount } = render(() => App())
         const link = container.querySelector('a')!
         // Whatever the listener does, the document is not navigated away
         const preventNavigation = (event: Event) => event.preventDefault()
@@ -257,7 +257,7 @@ describe('router', () => {
           expect($location().href).toBe('/about')
 
           navigation.push('/')
-          destroy()
+          unmount()
           document.body.appendChild(link)
           link.click()
           link.remove()

@@ -859,9 +859,9 @@ it('should close the connection after the view is gone', () => {
 
   onMount($messages, () => close)
 
-  const { destroy } = render(() => p()(length($messages)))
+  const { unmount } = render(() => p()(length($messages)))
 
-  destroy()
+  unmount()
 
   expect(close).not.toHaveBeenCalled()
 
@@ -959,7 +959,7 @@ The result contains:
 - `container`: the element the view is mounted into: the [`container`](#renderoptions) option, or the `<div>` that `render` appended to the base element.
 - `baseElement`: the element the queries are bound to: the [`baseElement`](#renderoptions) option, the `container` option when only it was passed, or `document.body`. A `portal` into the body lands in it, next to the container.
 - `debug(el = baseElement)`: logs the DOM of the element, formatted with `prettyDOM`.
-- `destroy()`: unmounts this view early. It is idempotent, and it leaves the container in the document; removing the element is the job of `cleanup`.
+- `unmount()`: unmounts this view early. It is idempotent, and it leaves the container in the document; removing the element is the job of `cleanup`.
 - All the [queries](https://testing-library.com/docs/queries/about): `getBy*`, `queryBy*`, `findBy*` and their `*All*` variants, bound to `baseElement`.
 
 ```ts
@@ -968,14 +968,14 @@ import { render } from '@nanoviews/testing-library'
 import { div } from 'nanoviews'
 
 it('should unmount early', () => {
-  const { container, baseElement, debug, destroy } = render(() => div()('bye'))
+  const { container, baseElement, debug, unmount } = render(() => div()('bye'))
 
   debug() // logs the pretty printed base element
 
   expect(container.innerHTML).toBe('<div>bye</div>')
   expect(baseElement.innerHTML).toBe('<div><div>bye</div></div>')
 
-  destroy()
+  unmount()
 
   expect(container.innerHTML).toBe('')
 })
@@ -1008,7 +1008,7 @@ it('should mount into the section', () => {
 
 ## `cleanup`
 
-Unmounts every view rendered by `render` and removes their containers from `document.body`. Views already unmounted with `destroy` are skipped, so calling it more than once is safe. The auto cleanup calls it after every test, and a test can call it by hand to unmount everything it rendered so far.
+Unmounts every view rendered by `render` and removes their containers from `document.body`. Views already unmounted are skipped, so calling it more than once is safe. The auto cleanup calls it after every test, and a test can call it by hand to unmount everything it rendered so far.
 
 > Note: Only containers sitting directly in `document.body` are removed. A custom `baseElement`, and the container inside of it, stays in the document, so a test that builds its own base element tears it down itself.
 

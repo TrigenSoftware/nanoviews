@@ -133,13 +133,13 @@ describe('nanoviews', () => {
 
           it('should drop the element on unmount', () => {
             const ref = signal<Element | null>(null)
-            const { destroy } = render(() => button({
+            const { unmount } = render(() => button({
               ref
             })('Click me!'))
 
             expect(ref()).toBeInstanceOf(HTMLButtonElement)
 
-            destroy()
+            unmount()
 
             expect(ref()).toBe(null)
           })
@@ -159,7 +159,7 @@ describe('nanoviews', () => {
 
           it('should call a callback with the element, then with null on unmount', () => {
             const seen: (Element | null)[] = []
-            const { destroy } = render(() => button({
+            const { unmount } = render(() => button({
               ref: (element: HTMLButtonElement | null) => {
                 seen.push(element)
               }
@@ -168,7 +168,7 @@ describe('nanoviews', () => {
             expect(seen).toHaveLength(1)
             expect(seen[0]).toBeInstanceOf(HTMLButtonElement)
 
-            destroy()
+            unmount()
 
             expect(seen).toEqual([
               expect.any(HTMLButtonElement),

@@ -451,14 +451,14 @@ describe('router', () => {
 
           return pageView($page)
         })
-        const { destroy } = render(() => Root())
+        const { unmount } = render(() => Root())
 
         navigation.push('/about')
         vi.advanceTimersByTime(100)
 
         expect(getAnnouncement()?.textContent).toBe('About')
 
-        destroy()
+        unmount()
 
         expect(getAnnouncement()).toBeUndefined()
       })
@@ -497,14 +497,14 @@ describe('router', () => {
 
           return App()
         })
-        const { destroy } = render(() => context$(provide(Page$, $page))(Root()))
+        const { unmount } = render(() => context$(provide(Page$, $page))(Root()))
 
         navigation.push('/about')
         vi.advanceTimersByTime(100)
 
         expect(getAnnouncement()?.textContent).toBe('About')
 
-        destroy()
+        unmount()
 
         expect(getAnnouncement()).toBeUndefined()
       })

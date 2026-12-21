@@ -22,14 +22,14 @@ describe('nanoviews', () => {
 
       it('should unmount a fragment whose children render nothing', () => {
         const sink = document.createElement('section')
-        const { destroy } = render(() => portal(
+        const { unmount } = render(() => portal(
           () => sink,
           fragment(
             null
           )
         ))
 
-        expect(destroy).not.toThrow()
+        expect(unmount).not.toThrow()
         expect(sink.innerHTML).toBe('')
       })
     })
