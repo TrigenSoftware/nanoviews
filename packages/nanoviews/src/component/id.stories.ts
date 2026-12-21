@@ -20,8 +20,12 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-const EmailField = component$(() => {
-  const id = useId()
+interface EmailFieldProps {
+  id?: string
+}
+
+const EmailField = component$((props: EmailFieldProps) => {
+  const id = useId(props.id)
 
   return (
     div()(
@@ -50,4 +54,11 @@ export const TwoFields: Story = {
     EmailField(),
     EmailField()
   )
+}
+
+/** The id comes from outside, so a link to the field can name it: the hint follows it */
+export const GivenId: Story = {
+  render: () => EmailField({
+    id: 'email'
+  })
 }

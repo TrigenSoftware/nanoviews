@@ -421,6 +421,19 @@ const EmailField = component$(() => {
 
 A render runs once, so the id stays the same for the whole life of the component. One call is enough: the other ids derive from it, as the one of the hint does here. The ids follow the order in which components are built, so styles and tests should not rely on their exact form, and the key of a list comes from its data, never from `useId`.
 
+A component that lets its user choose the id hands it over: `useId` returns the given id as it is, and makes one only where there is none.
+
+```ts
+const EmailField = component$((props: { id?: string }) => {
+  const id = useId(props.id)
+
+  // the same view
+})
+
+EmailField()
+EmailField({ id: 'email' }) // for a link to `#email`
+```
+
 ## Slots
 
 A layout with several places to fill, such as a header and a footer around the content, takes them as slots. A slot is a component made with `slot$`: its instances name the slot they belong to and keep their props, so a layout can pick them out of its children. `slots$` declares the slots a layout takes and gives its render the declared slots in order, an instance or `undefined` each, followed by the rest of the children. `component$` turns the result into a component.

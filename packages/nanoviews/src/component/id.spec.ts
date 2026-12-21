@@ -10,7 +10,10 @@ import {
 } from '@nanoviews/testing-library'
 import * as Stories from './id.stories.js'
 
-const { TwoFields } = composeStories(Stories)
+const {
+  TwoFields,
+  GivenId
+} = composeStories(Stories)
 
 describe('nanoviews', () => {
   describe('component', () => {
@@ -34,6 +37,17 @@ describe('nanoviews', () => {
 
         expect(ids).toHaveLength(8)
         expect(new Set(ids).size).toBe(8)
+      })
+
+      it('should keep to the id it is given', () => {
+        render(GivenId())
+
+        const field = screen.getByRole('textbox', {
+          name: 'Email',
+          description: 'Only to sign in'
+        })
+
+        expect(field.id).toBe('email')
       })
     })
   })
