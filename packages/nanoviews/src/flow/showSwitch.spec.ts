@@ -41,7 +41,7 @@ describe('nanoviews', () => {
       it('should render the case of a static value', () => {
         const { container } = render(StaticValue())
 
-        expect(container.innerHTML).toBe('<div><b>Counter</b></div>')
+        expect(container.innerHTML).toBe('<b>Counter</b>')
       })
 
       it('should build no other case for a static value', () => {
@@ -61,7 +61,7 @@ describe('nanoviews', () => {
           default_(() => 'Other')
         ))
 
-        expect(container.innerHTML).toBe('<div>Other</div>')
+        expect(container.innerHTML).toBe('Other')
       })
 
       it('should render nothing for a static value that no case matches without a default', () => {
@@ -69,7 +69,7 @@ describe('nanoviews', () => {
           case_('counter', () => b()('Counter'))
         ))
 
-        expect(container.innerHTML).toBe('<div></div>')
+        expect(container.innerHTML).toBe('')
       })
 
       it('should show the case of a reactive value', () => {
@@ -78,15 +78,15 @@ describe('nanoviews', () => {
           tab
         }))
 
-        expect(container.innerHTML).toBe('<div><b>Counter</b></div>')
+        expect(container.innerHTML).toBe('<b>Counter</b>')
 
         tab('text')
 
-        expect(container.innerHTML).toBe('<div><b>Text</b></div>')
+        expect(container.innerHTML).toBe('<b>Text</b>')
 
         tab('other')
 
-        expect(container.innerHTML).toBe('<div>Other</div>')
+        expect(container.innerHTML).toBe('Other')
       })
 
       it('should show nothing when no case matches and there is no default', () => {
@@ -97,7 +97,7 @@ describe('nanoviews', () => {
 
         tab('other')
 
-        expect(container.innerHTML).toBe('<div></div>')
+        expect(container.innerHTML).toBe('')
       })
 
       it('should build every case once, up front', () => {
@@ -134,7 +134,7 @@ describe('nanoviews', () => {
         text('b')
         tab('text')
 
-        expect(container.innerHTML).toBe('<div><b>b</b></div>')
+        expect(container.innerHTML).toBe('<b>b</b>')
         expect(container.getElementsByTagName('b')[0]).toBe(node)
       })
 
@@ -150,7 +150,7 @@ describe('nanoviews', () => {
         tab('counter')
 
         expect(container.getElementsByTagName('button')[0]).toBe(counter)
-        expect(container.innerHTML).toBe('<div><button>Count: 1</button></div>')
+        expect(container.innerHTML).toBe('<button>Count: 1</button>')
       })
 
       it('should run the effects of the shown case alone', () => {
@@ -193,7 +193,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><b>dark</b></div>')
+        expect(container.innerHTML).toBe('<b>dark</b>')
       })
     })
   })

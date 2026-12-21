@@ -33,7 +33,7 @@ describe('nanoviews', () => {
       it('should handle static value', () => {
         const { container } = render(StaticValue())
 
-        expect(container.innerHTML).toBe('<div><b>Loading</b></div>')
+        expect(container.innerHTML).toBe('<b>Loading</b>')
       })
 
       it('should handle reactive value', () => {
@@ -42,11 +42,11 @@ describe('nanoviews', () => {
           state
         }))
 
-        expect(container.innerHTML).toBe('<div><b>Loading</b></div>')
+        expect(container.innerHTML).toBe('<b>Loading</b>')
 
         state('success')
 
-        expect(container.innerHTML).toBe('<div>Success</div>')
+        expect(container.innerHTML).toBe('Success')
       })
 
       it('should build the case of a static value within the context it is placed in', () => {
@@ -58,7 +58,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><b>dark</b></div>')
+        expect(container.innerHTML).toBe('<b>dark</b>')
       })
     })
   })

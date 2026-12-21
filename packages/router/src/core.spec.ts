@@ -69,19 +69,19 @@ describe('router', () => {
         ])
         const { container } = render(() => pageView($page))
 
-        expect(container.innerHTML).toBe('<div></div>')
+        expect(container.innerHTML).toBe('')
 
         navigation.push('/home')
 
-        expect(container.innerHTML).toBe('<div><div>Home Page</div></div>')
+        expect(container.innerHTML).toBe('<div>Home Page</div>')
 
         navigation.push('/about')
 
-        expect(container.innerHTML).toBe('<div><div>About Page</div></div>')
+        expect(container.innerHTML).toBe('<div>About Page</div>')
 
         navigation.push('/unknown')
 
-        expect(container.innerHTML).toBe('<div></div>')
+        expect(container.innerHTML).toBe('')
       })
 
       it('should keep the page when only the params change', () => {
@@ -94,11 +94,11 @@ describe('router', () => {
         const { container } = render(() => pageView($page))
         const userPage = container.querySelector('p')
 
-        expect(container.innerHTML).toBe('<div><p>User 1</p></div>')
+        expect(container.innerHTML).toBe('<p>User 1</p>')
 
         navigation.push('/users/2')
 
-        expect(container.innerHTML).toBe('<div><p>User 2</p></div>')
+        expect(container.innerHTML).toBe('<p>User 2</p>')
         expect(container.querySelector('p')).toBe(userPage)
       })
 
@@ -112,11 +112,11 @@ describe('router', () => {
         ])
         const { container } = render(() => pageView($page))
 
-        expect(container.innerHTML).toBe('<div><div>Not Found</div></div>')
+        expect(container.innerHTML).toBe('<div>Not Found</div>')
 
         navigation.push('/')
 
-        expect(container.innerHTML).toBe('<div><div>Home Page</div></div>')
+        expect(container.innerHTML).toBe('<div>Home Page</div>')
       })
 
       it('should render the fallback while the page is loading', async () => {
@@ -131,11 +131,11 @@ describe('router', () => {
         ])
         const { container } = render(() => pageView($page))
 
-        expect(container.innerHTML).toBe('<div><div>Loading</div></div>')
+        expect(container.innerHTML).toBe('<div>Loading</div>')
 
         await about
 
-        expect(container.innerHTML).toBe('<div><div>About Page</div></div>')
+        expect(container.innerHTML).toBe('<div>About Page</div>')
       })
 
       describe('layout', () => {
@@ -159,16 +159,16 @@ describe('router', () => {
 
           const authLayout = container.querySelector('main')
 
-          expect(container.innerHTML).toBe('<div><main><div>Login Page</div></main></div>')
+          expect(container.innerHTML).toBe('<main><div>Login Page</div></main>')
 
           navigation.push('/register')
 
-          expect(container.innerHTML).toBe('<div><main><div>Register Page</div></main></div>')
+          expect(container.innerHTML).toBe('<main><div>Register Page</div></main>')
           expect(container.querySelector('main')).toBe(authLayout)
 
           navigation.push('/home')
 
-          expect(container.innerHTML).toBe('<div><div>Home Page</div></div>')
+          expect(container.innerHTML).toBe('<div>Home Page</div>')
         })
 
         it('should keep every layout above the page that swaps in nested layouts', () => {
@@ -195,22 +195,22 @@ describe('router', () => {
           const authLayout = container.querySelector('main')
           const dashboardLayout = container.querySelector('section')
 
-          expect(container.innerHTML).toBe('<div><main><section><div>Settings</div></section></main></div>')
+          expect(container.innerHTML).toBe('<main><section><div>Settings</div></section></main>')
 
           navigation.push('/dashboard')
 
-          expect(container.innerHTML).toBe('<div><main><section><div>Dashboard</div></section></main></div>')
+          expect(container.innerHTML).toBe('<main><section><div>Dashboard</div></section></main>')
           expect(container.querySelector('main')).toBe(authLayout)
           expect(container.querySelector('section')).toBe(dashboardLayout)
 
           navigation.push('/login')
 
-          expect(container.innerHTML).toBe('<div><main><div>Login</div></main></div>')
+          expect(container.innerHTML).toBe('<main><div>Login</div></main>')
           expect(container.querySelector('main')).toBe(authLayout)
 
           navigation.push('/settings')
 
-          expect(container.innerHTML).toBe('<div><main><section><div>Settings</div></section></main></div>')
+          expect(container.innerHTML).toBe('<main><section><div>Settings</div></section></main>')
           expect(container.querySelector('main')).toBe(authLayout)
         })
 
@@ -229,11 +229,11 @@ describe('router', () => {
           ])
           const { container } = render(() => pageView($page))
 
-          expect(container.innerHTML).toBe('<div><div>Loading</div></div>')
+          expect(container.innerHTML).toBe('<div>Loading</div>')
 
           await layoutModule
 
-          expect(container.innerHTML).toBe('<div><main><div>Home Page</div></main></div>')
+          expect(container.innerHTML).toBe('<main><div>Home Page</div></main>')
         })
 
         it('should resolve what the layout and its pages inject in the injection context above the layout', () => {
@@ -291,11 +291,11 @@ describe('router', () => {
         ])
         const { container } = render(() => pageView($page))
 
-        expect(container.innerHTML).toBe('<div><main><header>Header</header><section></section></main></div>')
+        expect(container.innerHTML).toBe('<main><header>Header</header><section></section></main>')
 
         $shown(true)
 
-        expect(container.innerHTML).toBe('<div><main><header>Header</header><section><div>Home Page</div></section></main></div>')
+        expect(container.innerHTML).toBe('<main><header>Header</header><section><div>Home Page</div></section></main>')
       })
 
       it('should throw outside of a layout', () => {
@@ -315,11 +315,11 @@ describe('router', () => {
         ])
         const { container } = render(() => context$(provide(Page$, $page))(App()))
 
-        expect(container.innerHTML).toBe('<div><div>Home Page</div></div>')
+        expect(container.innerHTML).toBe('<div>Home Page</div>')
 
         navigation.push('/about')
 
-        expect(container.innerHTML).toBe('<div><div>About Page</div></div>')
+        expect(container.innerHTML).toBe('<div>About Page</div>')
       })
     })
 

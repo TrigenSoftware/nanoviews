@@ -13,7 +13,7 @@ This page describes what `@nanoviews/testing-library` exports: `render` with its
 
 ## `render`
 
-Mounts a view into the document and returns handles to it, along with all the `@testing-library/dom` queries bound to the container.
+Mounts a view into the document and returns handles to it, along with all the `@testing-library/dom` queries bound to the base element.
 
 ### Arguments
 
@@ -21,7 +21,7 @@ The first argument is a function that returns a view, and `render` calls it unde
 
 The second argument is the optional [`RenderOptions`](#renderoptions).
 
-If mounting throws, a target sitting directly in `document.body` is removed and the error is rethrown, so a test that expects the throw leaves no element behind:
+If mounting throws, a container sitting directly in `document.body` is removed and the error is rethrown, so a test that expects the throw leaves no element behind:
 
 ```ts
 import { it, expect } from 'vitest'
@@ -53,11 +53,11 @@ it('should need an injection context', () => {
 
 The result contains:
 
-- `container`: the element the queries are bound to, `document.body` unless the [`container`](#renderoptions) option was passed. Note that the view is mounted into the target, not directly into the container.
-- `target`: the element the view is mounted into: the [`target`](#renderoptions) option, or the `<div>` that `render` appended to the container.
-- `debug(el = container)`: logs the DOM of the element, formatted with `prettyDOM`.
-- `destroy()`: unmounts this view early. It is idempotent, and it leaves the target element in the document; removing the element is the job of `cleanup`.
-- All the [queries](https://testing-library.com/docs/queries/about): `getBy*`, `queryBy*`, `findBy*` and their `*All*` variants, bound to `container`.
+- `container`: the element the view is mounted into: the [`container`](#renderoptions) option, or the `<div>` that `render` appended to the base element.
+- `baseElement`: the element the queries are bound to: the [`baseElement`](#renderoptions) option, the `container` option when only it was passed, or `document.body`. A [`portal`](/guides/advanced/#portal) into the body lands in it, next to the container.
+- `debug(el = baseElement)`: logs the DOM of the element, formatted with `prettyDOM`.
+- `destroy()`: unmounts this view early. It is idempotent, and it leaves the container in the document; removing the element is the job of `cleanup`.
+- All the [queries](https://testing-library.com/docs/queries/about): `getBy*`, `queryBy*`, `findBy*` and their `*All*` variants, bound to `baseElement`.
 
 ```ts
 import { it, expect } from 'vitest'
@@ -65,16 +65,16 @@ import { render } from '@nanoviews/testing-library'
 import { div } from 'nanoviews'
 
 it('should unmount early', () => {
-  const { container, target, debug, destroy } = render(() => div()('bye'))
+  const { container, baseElement, debug, destroy } = render(() => div()('bye'))
 
-  debug() // logs the pretty printed container
+  debug() // logs the pretty printed base element
 
-  expect(container.innerHTML).toBe('<div><div>bye</div></div>')
-  expect(target.innerHTML).toBe('<div>bye</div>')
+  expect(container.innerHTML).toBe('<div>bye</div>')
+  expect(baseElement.innerHTML).toBe('<div><div>bye</div></div>')
 
   destroy()
 
-  expect(container.innerHTML).toBe('<div></div>')
+  expect(container.innerHTML).toBe('')
 })
 ```
 
@@ -82,8 +82,8 @@ it('should unmount early', () => {
 
 The optional second argument of `render`:
 
-- `target`: the element to mount the view into. Defaults to a new `<div>` appended to the container. A given target is used as it is, so it has to be in the container already for the queries to find the view.
-- `container`: the element to bind the queries to and to append the default target to. Defaults to `document.body`.
+- `container`: the element to mount the view into. Defaults to a new `<div>` appended to the base element. A given container is used as it is, so it has to be in the base element already for the queries to find the view.
+- `baseElement`: the element to bind the queries to and to append the default container to. Defaults to the `container` option when it is passed, and to `document.body` otherwise.
 - `queries`: a [custom set of queries](https://testing-library.com/docs/dom-testing-library/api-custom-queries) to bind instead of the default ones. The set replaces the defaults, so spread `queries` from the package into it to keep them. The queries of the result are typed after the set.
 
 ```ts
@@ -92,23 +92,23 @@ import { render } from '@nanoviews/testing-library'
 import { div } from 'nanoviews'
 
 it('should mount into the section', () => {
-  const container = document.body.appendChild(document.createElement('main'))
-  const target = container.appendChild(document.createElement('section'))
-  const { getByText } = render(() => div()('x'), { target, container })
+  const baseElement = document.body.appendChild(document.createElement('main'))
+  const container = baseElement.appendChild(document.createElement('section'))
+  const { getByText } = render(() => div()('x'), { container, baseElement })
 
-  expect(container.innerHTML).toBe('<section><div>x</div></section>')
-  expect(getByText('x').parentElement).toBe(target)
+  expect(baseElement.innerHTML).toBe('<section><div>x</div></section>')
+  expect(getByText('x').parentElement).toBe(container)
 
-  container.remove()
+  baseElement.remove()
 })
 ```
 
 ## `cleanup`
 
-Unmounts every view rendered by `render` and removes the target elements from `document.body`. Views already unmounted with `destroy` are skipped, so calling it more than once is safe. The [auto cleanup](/testing/#auto-cleanup) calls it after every test, and a test can call it by hand to unmount everything it rendered so far.
+Unmounts every view rendered by `render` and removes their containers from `document.body`. Views already unmounted with `destroy` are skipped, so calling it more than once is safe. The [auto cleanup](/testing/#auto-cleanup) calls it after every test, and a test can call it by hand to unmount everything it rendered so far.
 
 <Aside>
-Only elements sitting directly in `document.body` are removed. A custom `container`, and the target inside of it, stays in the document, so a test that builds its own container tears it down itself.
+Only containers sitting directly in `document.body` are removed. A custom `baseElement`, and the container inside of it, stays in the document, so a test that builds its own base element tears it down itself.
 </Aside>
 
 ## Entry Points

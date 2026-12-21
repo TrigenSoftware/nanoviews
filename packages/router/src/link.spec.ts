@@ -68,7 +68,7 @@ describe('router', () => {
         ))
 
         expect(container.innerHTML).toBe(
-          '<div><a href="/about">About</a><a href="/users/1">User</a><a href="/external">External</a></div>'
+          '<a href="/about">About</a><a href="/users/1">User</a><a href="/external">External</a>'
         )
       })
 
@@ -173,7 +173,7 @@ describe('router', () => {
           to: 'about'
         })('About'))
 
-        expect(container.innerHTML).toBe('<div><a href="/about" data-first="" data-second="">About</a></div>')
+        expect(container.innerHTML).toBe('<a href="/about" data-first="" data-second="">About</a>')
         expect(first).toHaveBeenCalledTimes(1)
         expect(first).toHaveBeenCalledWith(expect.objectContaining({
           to: 'about',

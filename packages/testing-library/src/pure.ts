@@ -16,13 +16,12 @@ type App = () => Child
 
 interface ContainerCacheEntry {
   container: HTMLElement
-  target: HTMLElement
   unmount: Destroy
 }
 
 export interface RenderOptions<Q extends Queries = typeof defaultQueries> {
-  target?: HTMLElement
   container?: HTMLElement
+  baseElement?: HTMLElement
   queries?: Q
 }
 
@@ -37,15 +36,15 @@ const unmountCache = new Set<Destroy>()
  */
 export function render<Q extends Queries = typeof defaultQueries>(app: App, renderOptions: RenderOptions<Q> = {}) {
   const { queries } = renderOptions
-  const container = renderOptions.container || document.body
-  const target = renderOptions.target || container.appendChild(document.createElement('div'))
+  const baseElement = renderOptions.baseElement || renderOptions.container || document.body
+  const container = renderOptions.container || baseElement.appendChild(document.createElement('div'))
   let unmount: Destroy
 
   try {
-    unmount = mount(app, target)
+    unmount = mount(app, container)
   } catch (error) {
-    if (target.parentNode === document.body) {
-      document.body.removeChild(target)
+    if (container.parentNode === document.body) {
+      document.body.removeChild(container)
     }
 
     throw error
@@ -53,15 +52,14 @@ export function render<Q extends Queries = typeof defaultQueries>(app: App, rend
 
   containerCache.add({
     container,
-    target,
     unmount
   })
   unmountCache.add(unmount)
 
   return {
     container,
-    target,
-    debug(el: HTMLElement = container) {
+    baseElement,
+    debug(el: HTMLElement = baseElement) {
       console.log(prettyDOM(el))
     },
     destroy() {
@@ -70,12 +68,12 @@ export function render<Q extends Queries = typeof defaultQueries>(app: App, rend
         unmountCache.delete(unmount)
       }
     },
-    ...getQueriesForElement<Q>(container, queries)
+    ...getQueriesForElement<Q>(baseElement, queries)
   }
 }
 
 function cleanupAtContainer(cached: ContainerCacheEntry) {
-  const { target, unmount } = cached
+  const { container, unmount } = cached
 
   if (unmountCache.has(unmount)) {
     // Block can be destroyed in the test
@@ -86,8 +84,8 @@ function cleanupAtContainer(cached: ContainerCacheEntry) {
     }
   }
 
-  if (target.parentNode === document.body) {
-    document.body.removeChild(target)
+  if (container.parentNode === document.body) {
+    document.body.removeChild(container)
   }
 
   containerCache.delete(cached)

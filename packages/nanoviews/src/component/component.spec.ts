@@ -47,13 +47,13 @@ describe('nanoviews', () => {
       it('should render props and children', () => {
         const { container } = render(WithChildren())
 
-        expect(container.innerHTML).toBe('<div><div class="card">Hello, <b>world</b></div></div>')
+        expect(container.innerHTML).toBe('<div class="card">Hello, <b>world</b></div>')
       })
 
       it('should render with an empty children list when used without the children call', () => {
         const { container } = render(WithoutChildren())
 
-        expect(container.innerHTML).toBe('<div><div><div class="card">empty</div></div></div>')
+        expect(container.innerHTML).toBe('<div><div class="card">empty</div></div>')
       })
 
       it('should keep the render bound to a signal prop', () => {
@@ -62,21 +62,21 @@ describe('nanoviews', () => {
           name
         }))
 
-        expect(container.innerHTML).toBe('<div><p id="greeting">Hello, world!</p></div>')
+        expect(container.innerHTML).toBe('<p id="greeting">Hello, world!</p>')
 
         name('nanoviews')
 
-        expect(container.innerHTML).toBe('<div><p id="greeting">Hello, nanoviews!</p></div>')
+        expect(container.innerHTML).toBe('<p id="greeting">Hello, nanoviews!</p>')
       })
 
       it('should render without props', () => {
         const { container } = render(NoProps())
 
-        expect(container.innerHTML).toBe('<div><button>Count: 0</button></div>')
+        expect(container.innerHTML).toBe('<button>Count: 0</button>')
 
         fireEvent.click(screen.getByRole('button'))
 
-        expect(container.innerHTML).toBe('<div><button>Count: 1</button></div>')
+        expect(container.innerHTML).toBe('<button>Count: 1</button>')
       })
 
       it('should provide context to the children through context$', () => {
@@ -97,7 +97,7 @@ describe('nanoviews', () => {
         const { container } = render(TypedChildren())
 
         expect(container.innerHTML).toBe(
-          '<div><ul><li><b>Player: chopper</b></li><li><b>Player: magixx</b></li><li><b>Player: donk</b></li></ul></div>'
+          '<ul><li><b>Player: chopper</b></li><li><b>Player: magixx</b></li><li><b>Player: donk</b></li></ul>'
         )
       })
 
@@ -177,7 +177,7 @@ describe('nanoviews', () => {
           'Save'
         ))
 
-        expect(container.innerHTML).toBe('<div><button class="button button_primary" type="submit">Save</button></div>')
+        expect(container.innerHTML).toBe('<button class="button button_primary" type="submit">Save</button>')
       })
 
       it('should render the element given in `as`', () => {
@@ -188,7 +188,7 @@ describe('nanoviews', () => {
           'Docs'
         ))
 
-        expect(container.innerHTML).toBe('<div><a class="button button_primary" href="/docs/">Docs</a></div>')
+        expect(container.innerHTML).toBe('<a class="button button_primary" href="/docs/">Docs</a>')
       })
 
       it('should render the component given in `as`', () => {
@@ -200,7 +200,7 @@ describe('nanoviews', () => {
           'Home'
         ))
 
-        expect(container.innerHTML).toBe('<div><a href="/home" class="button button_secondary">Home</a></div>')
+        expect(container.innerHTML).toBe('<a href="/home" class="button button_secondary">Home</a>')
       })
 
       it('should type the props by the target in `as`', () => {
@@ -239,7 +239,7 @@ describe('nanoviews', () => {
           'Save'
         ))
 
-        expect(container.innerHTML).toBe('<div><button class="button button_secondary" type="submit">Save</button></div>')
+        expect(container.innerHTML).toBe('<button class="button button_secondary" type="submit">Save</button>')
 
         Box({
           as: NavLink,
@@ -292,7 +292,7 @@ describe('nanoviews', () => {
           'Alerts'
         ))
 
-        expect(container.innerHTML).toBe('<div><a class="danger" href="/alerts/">Alerts</a></div>')
+        expect(container.innerHTML).toBe('<a class="danger" href="/alerts/">Alerts</a>')
 
         Badge({
           // @ts-expect-error the own `color` keeps its type
@@ -313,7 +313,7 @@ describe('nanoviews', () => {
           'Letter'
         ))
 
-        expect(container.innerHTML).toBe('<div><article>Letter</article></div>')
+        expect(container.innerHTML).toBe('<article>Letter</article>')
 
         Paper()
         Paper({
@@ -330,7 +330,7 @@ describe('nanoviews', () => {
           'Save'
         ))
 
-        expect(container.innerHTML).toBe('<div><button type="submit">Save</button></div>')
+        expect(container.innerHTML).toBe('<button type="submit">Save</button>')
 
         Action({
           as: a,

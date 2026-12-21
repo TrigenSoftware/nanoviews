@@ -225,11 +225,11 @@ describe('nanoviews', () => {
           class: 'wide'
         }))
 
-        expect(container.innerHTML).toBe('<div><button title="Send it" id="send" class="button button_s wide">Send</button></div>')
+        expect(container.innerHTML).toBe('<button title="Send it" id="send" class="button button_s wide">Send</button>')
 
         $size('l')
 
-        expect(container.innerHTML).toBe('<div><button title="Send it" id="send" class="button button_l wide">Send</button></div>')
+        expect(container.innerHTML).toBe('<button title="Send it" id="send" class="button button_l wide">Send</button>')
       })
 
       describe('stories', () => {

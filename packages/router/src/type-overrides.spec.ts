@@ -48,11 +48,11 @@ describe('router', () => {
         ])
         const { container } = render(() => pageView($page))
 
-        expect(container.innerHTML).toBe('<div><div>Home Page</div></div>')
+        expect(container.innerHTML).toBe('<div>Home Page</div>')
 
         navigation.push('/unknown')
 
-        expect(container.innerHTML).toBe('<div><main><div>Not Found</div></main></div>')
+        expect(container.innerHTML).toBe('<main><div>Not Found</div></main>')
       })
     })
 
@@ -84,7 +84,7 @@ describe('router', () => {
 
         await expect(loading).rejects.toBe(error)
 
-        expect(container.innerHTML).toBe('<div><div>Failed Page</div></div>')
+        expect(container.innerHTML).toBe('<div>Failed Page</div>')
       })
 
       it('should take the failed page at the top level only', () => {

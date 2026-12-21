@@ -41,7 +41,7 @@ describe('nanoviews', () => {
       it('should show the first case that holds among static values', () => {
         const { container } = render(StaticValue())
 
-        expect(container.innerHTML).toBe('<div><b>Ready</b></div>')
+        expect(container.innerHTML).toBe('<b>Ready</b>')
       })
 
       it('should show the first case that holds', () => {
@@ -52,15 +52,15 @@ describe('nanoviews', () => {
           error
         }))
 
-        expect(container.innerHTML).toBe('<div><i>Loading</i></div>')
+        expect(container.innerHTML).toBe('<i>Loading</i>')
 
         loading(false)
 
-        expect(container.innerHTML).toBe('<div>Ready</div>')
+        expect(container.innerHTML).toBe('Ready')
 
         error(true)
 
-        expect(container.innerHTML).toBe('<div><b>Error</b></div>')
+        expect(container.innerHTML).toBe('<b>Error</b>')
       })
 
       it('should show nothing when no case holds and there is no default', () => {
@@ -73,7 +73,7 @@ describe('nanoviews', () => {
 
         loading(false)
 
-        expect(container.innerHTML).toBe('<div></div>')
+        expect(container.innerHTML).toBe('')
       })
 
       it('should build every case once, up front', () => {
@@ -106,12 +106,12 @@ describe('nanoviews', () => {
         fireEvent.click(counter)
         loading(true)
 
-        expect(container.innerHTML).toBe('<div><i>Loading</i></div>')
+        expect(container.innerHTML).toBe('<i>Loading</i>')
 
         loading(false)
 
         expect(container.getElementsByTagName('button')[0]).toBe(counter)
-        expect(container.innerHTML).toBe('<div><button>Count: 1</button></div>')
+        expect(container.innerHTML).toBe('<button>Count: 1</button>')
       })
 
       it('should not read a case below the one that holds', () => {
@@ -151,7 +151,7 @@ describe('nanoviews', () => {
           )
         ))
 
-        expect(container.innerHTML).toBe('<div><b>dark</b></div>')
+        expect(container.innerHTML).toBe('<b>dark</b>')
       })
     })
   })

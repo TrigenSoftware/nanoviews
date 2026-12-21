@@ -15,9 +15,9 @@ describe('nanoviews', () => {
   describe('elements', () => {
     describe('portal', () => {
       it('should portal block to target', () => {
-        render(Default())
+        const { baseElement } = render(Default())
 
-        expect(document.body.innerHTML).toBe('<div></div><div>I wanna be in the body!</div>')
+        expect(baseElement.innerHTML).toBe('<div></div><div>I wanna be in the body!</div>')
       })
 
       it('should unmount a fragment whose children render nothing', () => {
