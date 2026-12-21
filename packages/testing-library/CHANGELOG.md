@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.2.0...v2.0.0) (2026-12-21)
+
+### ⚠ BREAKING CHANGES
+
+* `container` of the `render` result is the element the
+  view is mounted into, and `document.body` is `baseElement`. The `target`
+  option is `container` now, the `container` option is `baseElement`, and
+  the result has no `target`.
+* the `render` result has `unmount` in place of `destroy`.
+
+### Features
+
+* rename `destroy` of the `render` result to `unmount` ([#131](https://github.com/TrigenSoftware/nanoviews/issues/131)) ([c84e6a6](https://github.com/TrigenSoftware/nanoviews/commit/c84e6a6745fecdc92ceb4c8b49748dfba243d4da))
+* return the mount node as `container` and the body as `baseElement` ([#112](https://github.com/TrigenSoftware/nanoviews/issues/112)) ([d383021](https://github.com/TrigenSoftware/nanoviews/commit/d383021fd7c4ee90adfc34405960aeea7a0c0957))
+
 ## [1.2.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.0.0...v1.2.0) (2026-12-06)
 
 ### Features

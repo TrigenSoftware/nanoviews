@@ -3,6 +3,49 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.2.2...v2.0.0) (2026-12-21)
+
+### ⚠ BREAKING CHANGES
+
+* **storybook,storybook-vite:** `@nanoviews/storybook` and `@nanoviews/storybook-vite` need Storybook 11 and
+  Vite 6.3 or later. Storybook 10 and Vite 5 are not supported any more.
+* **testing-library:** `container` of the `render` result is the element the
+  view is mounted into, and `document.body` is `baseElement`. The `target`
+  option is `container` now, the `container` option is `baseElement`, and
+  the result has no `target`.
+* **deps:** all `@nano_kit/*` packages of an app have to be updated to 6 together with
+  Nanoviews. `ValueOrAccessor`, `AnyValueOrAccessor`, `ValueOrSignal`, `ValueOrWritableSignal` and
+  `MaybeAccessorValue` are removed from `nanoviews/store`, use `Signalish`, `AnySignalish` and
+  `SignalishValue`. `canGoBack` and `CanGoBack$` are removed from `@nanoviews/router`, read
+  `navigation.$canGoBack()`.
+* **testing-library:** the `render` result has `unmount` in place of `destroy`.
+* **router:** the hooks have the names of `@nano_kit/react-router`:
+  - `syncHead$` is `useSyncHead`
+  - `syncPageHead$` is `usePageSyncHead`
+  - `titleAnnouncer$` is `useTitleAnnouncer`
+  - `pageTitleAnnouncer$` is `usePageTitleAnnouncer`
+  - `listenLinks$` is `useListenLinks`
+  - `listenNavigationLinks$` is `useNavigationListenLinks`
+  - `enableLinkComponentPreload$` is `useLinkComponentPreload`
+  - `enableLinkComponentAriaCurrent$` is `useLinkComponentAriaCurrent`
+* **nanoviews:** the type of `ref` includes a list, so a component that calls the `ref` it received,
+  `ref?.(element)`, puts it into the list of its element instead: `ref: [$own, ref]`.
+
+### Features
+
+* **nanoviews:** add `useId` for the ids that wire the elements of a component ([#125](https://github.com/TrigenSoftware/nanoviews/issues/125)) ([3a85300](https://github.com/TrigenSoftware/nanoviews/commit/3a85300f886ff540cb23642e6ec8bfa6f3d471a1))
+* **nanoviews:** let `ref` take a list, as `class` does ([#139](https://github.com/TrigenSoftware/nanoviews/issues/139)) ([76470af](https://github.com/TrigenSoftware/nanoviews/commit/76470af8495d17a633c6746616e10d1e5f5529a0)), closes [#126](https://github.com/TrigenSoftware/nanoviews/issues/126)
+* **router:** name the hooks as in React, `useSyncHead` in place of `syncHead$` ([#138](https://github.com/TrigenSoftware/nanoviews/issues/138)) ([d356a27](https://github.com/TrigenSoftware/nanoviews/commit/d356a27dd81d363b27b7aa27d18f5949733b42b6))
+* **storybook,storybook-vite:** require Storybook 11 ([#136](https://github.com/TrigenSoftware/nanoviews/issues/136)) ([a3a3436](https://github.com/TrigenSoftware/nanoviews/commit/a3a34361958bb8b687f26f8b5ba2c7f7b2eccd3b))
+* **testing-library:** rename `destroy` of the `render` result to `unmount` ([#131](https://github.com/TrigenSoftware/nanoviews/issues/131)) ([c84e6a6](https://github.com/TrigenSoftware/nanoviews/commit/c84e6a6745fecdc92ceb4c8b49748dfba243d4da))
+* **testing-library:** return the mount node as `container` and the body as `baseElement` ([#112](https://github.com/TrigenSoftware/nanoviews/issues/112)) ([d383021](https://github.com/TrigenSoftware/nanoviews/commit/d383021fd7c4ee90adfc34405960aeea7a0c0957))
+
+### Bug Fixes
+
+* **deps:** update dependency @astrojs/starlight to ^0.43.0 ([#93](https://github.com/TrigenSoftware/nanoviews/issues/93)) ([ff7657f](https://github.com/TrigenSoftware/nanoviews/commit/ff7657fa66000b75396eb048baa730c92f2573de))
+* **deps:** update nano_kit packages to 6 ([#128](https://github.com/TrigenSoftware/nanoviews/issues/128)) ([76b7f51](https://github.com/TrigenSoftware/nanoviews/commit/76b7f51c8e10bd2bc9ea45a1a052dc41b4254844))
+* **storybook:** drop the `type-fest` dependency ([#135](https://github.com/TrigenSoftware/nanoviews/issues/135)) ([674ab41](https://github.com/TrigenSoftware/nanoviews/commit/674ab41a8a6883d2c7188f3da211d565d10276fd))
+
 ## [1.2.2](https://github.com/TrigenSoftware/nanoviews/compare/v1.2.1...v1.2.2) (2026-12-20)
 
 ### Bug Fixes
