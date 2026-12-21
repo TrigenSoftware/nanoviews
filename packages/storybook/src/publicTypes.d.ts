@@ -10,10 +10,6 @@ import type {
   ProjectAnnotations
 } from 'storybook/internal/types'
 import type {
-  SetOptional,
-  Simplify
-} from 'type-fest'
-import type {
   AnyProps,
   NanoviewsRenderer,
   ComponentArgs,
@@ -21,6 +17,8 @@ import type {
   OrAnyProps,
   RawProps,
   Render,
+  SetOptional,
+  Simplify,
   WithRender
 } from './types.js'
 

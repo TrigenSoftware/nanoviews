@@ -6,7 +6,10 @@ import {
   expectTypeOf,
   vi
 } from 'vitest'
-import { composeStories } from '@nanoviews/storybook'
+import {
+  type StoryObj,
+  composeStories
+} from '@nanoviews/storybook'
 import { render } from '@nanoviews/testing-library'
 import {
   type Accessor,
@@ -14,6 +17,7 @@ import {
   signal,
   effect
 } from 'kida'
+import type { Child } from '../internals/index.js'
 import { button } from '../elements/elements.js'
 import { props$ } from './props.js'
 import * as Stories from './props.stories.js'
@@ -255,6 +259,18 @@ describe('nanoviews', () => {
           count(2)
 
           expect(container.textContent).toBe('Unread: 2')
+        })
+
+        it('should require only the args its meta has no default for', () => {
+          type Args = StoryObj<{
+            component: (props: ButtonProps) => Child
+            args: {
+              title: string
+            }
+          }>['args']
+
+          expectTypeOf<{ onSelect(): void }>().toExtend<Args>()
+          expectTypeOf<{ title: string }>().not.toExtend<Args>()
         })
       })
     })
