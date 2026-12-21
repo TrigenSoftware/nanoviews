@@ -30,6 +30,7 @@
     "docs:build": "pnpm -r --no-sort --filter './website' build",
     "skills:docs": "skills-docs --tabs pnpm --drop 'Next Steps'",
     "examples:sync": "pnpm -r --no-sort --if-present --filter './examples/*/common' sync",
+    "examples:lint": "oxlint examples",
     "examples:test": "pnpm -r --sequential --if-present --filter './examples/*/common' run test",
     "commit": "cz",
     "updateGitHooks": "simple-git-hooks"
