@@ -15,7 +15,10 @@ import {
   effect$,
   if_
 } from 'nanoviews'
-import { abort } from '@nano_kit/query'
+import {
+  type RequestPromise,
+  abort
+} from '@nano_kit/query'
 import type { ApplicationDraft } from '~/services/application.types'
 import typography from '~/uikit/typography.module.css'
 import { MAX_DETAILS_LENGTH } from '~/constants'
@@ -61,7 +64,7 @@ export const ApplicationForm = component$(({
   const $formData = record(signal<ApplicationDraft>(EMPTY_DRAFT))
   const $isValid = formValidity$($form, $formData)
   const $title = computed(() => [$formData.$title(), $formData.$company()].filter(v => v.trim()).join(', '))
-  let upsertTask: Promise<unknown> | null = null
+  let upsertTask: RequestPromise<void> | null = null
   const onSubmitCallback = (event: Event) => {
     event.preventDefault()
 

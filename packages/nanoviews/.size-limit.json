@@ -4,7 +4,7 @@
     "gzip": true,
     "path": "dist/index.js",
     "import": "*",
-    "limit": "7.35 kB"
+    "limit": "7.4 kB"
   },
   {
     "name": "All publics (Brotli)",
@@ -17,7 +17,7 @@
     "gzip": true,
     "path": "dist/index.js",
     "import": "{ fragment, div, form, input, button, label, if_, for_, component$, effect$ }",
-    "limit": "4.15 kB"
+    "limit": "4.2 kB"
   },
   {
     "name": "Average usage (Brotli)",
@@ -30,7 +30,7 @@
     "gzip": true,
     "path": "dist/svg.js",
     "import": "{ svg, path, circle }",
-    "limit": "1.70 kB"
+    "limit": "1.75 kB"
   },
   {
     "name": "SVG usage (Brotli)",

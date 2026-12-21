@@ -45,7 +45,7 @@ metadata:
 - **Module scope**: `router.ts` exports the route table `as const`, `[$location, navigation] = browserNavigation(routes)`, `paths = buildPaths(routes)` and the URL-state signals, `pages.ts` the page list, and `Link.ts` the `linkComponent(navigation, paths, [preloadable((): UnknownMatchRef[] => pages), ariaCurrent($location)])`. The root module creates `$page = router($location, pages)` once and mounts `pageView($page)`, and the outermost layout, declared in the pages, calls `listenNavigationLinks$(navigation)`, `syncPageHead$($page)` and `pageTitleAnnouncer$($page)` around its `Outlet()`.
 - **Dependency injection**: `main.ts` creates one `browserNavigation(routes)` and one `router($location, pages)` and provides `LocationNavigation$`, `Page$` and `Pages$` together in the root `context$` around `App()`, which is what goes into `mount`. The outermost layout, declared in the pages, calls `enableLinkComponentPreload$(true)`, `enableLinkComponentAriaCurrent$()`, `syncHead$()` and `titleAnnouncer$()` and renders the navigation and `Outlet()`. Views use the DI `Link`, inject the tokens in the render, and take URL state from a `Params$` factory that injects `Location$`.
 - Take dependency injection when each test or story must give the views a navigation of its own, module scope otherwise. Either way the routes and the pages live in modules of their own, so that pages, links and stores import them without the app. The DI `Link` and a `linkComponent` link are different components: the `enable…$` calls extend only the DI one.
-- Import everything router-related from `@nanoviews/router`, which types `page`, `layout`, `loadable` and `notFound` for nanoviews pages and composes layouts in its `router`: the `router` of `@nano_kit/router` rejects layouts and renders nothing for their pages.
+- Import everything router-related from `@nanoviews/router`, which types `page`, `layout`, `loadable`, `notFound` and `failed` for nanoviews pages and composes layouts in its `router`: the `router` of `@nano_kit/router` rejects layouts and renders nothing for their pages.
 
 ## Dependency injection
 
@@ -58,7 +58,7 @@ metadata:
 - An in-app link is `Link({ to, params })`, checked against the routes, and a URL built in code comes from the path builders, `paths.user({ id: 1 })`, never by hand. `Link({ href })` takes any URL.
 - Static `params` are read once, when the link is built, which is enough for a `for_` row tracked by id. Params that change are an accessor: `params: () => ({ id: $userId() })`.
 - A plain `a`, from markup or a component such as a button with `as: a`, navigates without a reload only under `listenNavigationLinks$` or `listenLinks$`.
-- To leave a same-origin link to the browser, give it `target: '_self'` or `rel: 'external'` exactly: `rel: 'external noopener'`, a named `target` and an empty `download` are routed.
+- A same-origin link with any `target`, with `download` or with `external` in its `rel` is left to the browser: `target: '_self'` takes a link out of the router.
 - `ariaCurrent` compares pathnames only, so a link to another site with the pathname `/` is current on `/`: give it an `aria-current` of its own, `'aria-current': false`, which the hook leaves.
 
 ## Pages, layouts and head

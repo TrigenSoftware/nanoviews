@@ -121,7 +121,9 @@ const LoginPage = component$(() => {
         $error => div({
           class: 'notice notice_error'
         })(
-          () => $t().errors($error())
+          $t.errors({
+            type: $error
+          })
         )
       ),
       button({

@@ -30,7 +30,7 @@ import {
   format,
   number,
   params,
-  text,
+  string,
   capitalize
 } from '@nano_kit/intl'
 import {
@@ -45,10 +45,10 @@ function Messages$() {
 
   return messages('event', {
     eventPageTitle: params({
-      title: text()
+      title: string()
     }),
     notFoundDescription: params({
-      slug: text()
+      slug: string()
     }),
     attendees: format(number()),
     eventDate: format(capitalize(datetime({
@@ -132,8 +132,8 @@ const EventPage = component$(() => {
           $t.$notFoundTitle
         ),
         p()(
-          () => $t().notFoundDescription({
-            slug: $slug()
+          $t.notFoundDescription({
+            slug: $slug
           })
         )
       ),
@@ -171,7 +171,7 @@ const EventPage = component$(() => {
               $t.$when
             ),
             dd()(
-              () => $t().eventDate($event()!.startsAt)
+              $t.eventDate($event.$startsAt)
             )
           ),
           div()(
@@ -197,7 +197,7 @@ const EventPage = component$(() => {
               $t.$going
             ),
             dd()(
-              () => $t().attendees($event()!.attendees)
+              $t.attendees($event.$attendees)
             )
           )
         ),

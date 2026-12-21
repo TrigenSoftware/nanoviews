@@ -81,17 +81,18 @@ export default component$(() => h1()('Home'))
 
 `@nanoviews/router` re-exports everything from `@nano_kit/router`: navigation, params, paths, head descriptors and the rest are imported from here. Their guide is the [router documentation](https://nano-kit.js.org/router/) of Nano Kit.
 
-| Re-exported                                                                                  | Guide                                                                                                                                                                                                                                                              |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `browserNavigation`, `virtualNavigation`, `canGoBack`                                        | [Navigation](https://nano-kit.js.org/router/core-concepts/#navigation), [`canGoBack`](https://nano-kit.js.org/router/advanced/#cangoback)                                                                                                                          |
-| `param`, `searchParams`, `searchParam`, `forRoute`                                           | [Route Parameters](https://nano-kit.js.org/router/core-concepts/#route-parameters), [Query Parameters](https://nano-kit.js.org/router/core-concepts/#query-parameters), [Route-Scoped Signals](https://nano-kit.js.org/router/core-concepts/#route-scoped-signals) |
-| `buildPaths`, `basePath`, `updateHref`                                                       | [Links](https://nano-kit.js.org/router/core-concepts/#links), [Utils](https://nano-kit.js.org/router/advanced/#utils)                                                                                                                                              |
-| `title`, `meta`, `link`, `script`, `lang`, `dir`                                             | [Head Management](https://nano-kit.js.org/router/advanced/#head-management)                                                                                                                                                                                        |
-| `resetScroll`, `scrollToAnchor`, `ScrollRestorator`                                          | [Scroll Management](https://nano-kit.js.org/router/advanced/#scroll-management)                                                                                                                                                                                    |
-| `loadPage`, `loadPages`                                                                      | [Code Splitting](https://nano-kit.js.org/router/advanced/#code-splitting)                                                                                                                                                                                          |
-| `LocationNavigation$`, `Location$`, `Navigation$`, `Page$`, `Pages$`, `Paths$`, `CanGoBack$` | [Dependency Injection](https://nano-kit.js.org/router/advanced/#dependency-injection)                                                                                                                                                                              |
+| Re-exported                                                                    | Guide                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `browserNavigation`, `virtualNavigation`                                       | [Navigation](https://nano-kit.js.org/router/core-concepts/#navigation)                                                                                                                                                                                             |
+| `blocker`                                                                      | [Unsaved Changes](https://nano-kit.js.org/router/advanced/#unsaved-changes)                                                                                                                                                                                        |
+| `param`, `searchParams`, `searchParam`, `forRoute`                             | [Route Parameters](https://nano-kit.js.org/router/core-concepts/#route-parameters), [Query Parameters](https://nano-kit.js.org/router/core-concepts/#query-parameters), [Route-Scoped Signals](https://nano-kit.js.org/router/core-concepts/#route-scoped-signals) |
+| `buildPaths`, `basePath`, `updateHref`                                         | [Links](https://nano-kit.js.org/router/core-concepts/#links), [Utils](https://nano-kit.js.org/router/advanced/#utils)                                                                                                                                              |
+| `title`, `meta`, `link`, `script`, `lang`, `dir`                               | [Head Management](https://nano-kit.js.org/router/advanced/#head-management)                                                                                                                                                                                        |
+| `resetScroll`, `scrollToAnchor`, `ScrollRestorator`                            | [Scroll Management](https://nano-kit.js.org/router/advanced/#scroll-management)                                                                                                                                                                                    |
+| `loadPage`, `loadPages`                                                        | [Code Splitting](https://nano-kit.js.org/router/advanced/#code-splitting)                                                                                                                                                                                          |
+| `LocationNavigation$`, `Location$`, `Navigation$`, `Page$`, `Pages$`, `Paths$` | [Dependency Injection](https://nano-kit.js.org/router/advanced/#dependency-injection)                                                                                                                                                                              |
 
-`@nanoviews/router` adds what renders: `router`, `pageView` and `Outlet`, `App`, the `Link` components with `preloadable` and `ariaCurrent`, the routing of plain anchors and the head sync. Specifics covers them, in their module scope and dependency injection forms. `router` takes the place of the one from `@nano_kit/router`: it composes layouts with `Outlet`. `page`, `layout`, `loadable` and `notFound` are the ones from `@nano_kit/router`, typed for Nanoviews pages.
+`@nanoviews/router` adds what renders: `router`, `pageView` and `Outlet`, `App`, the `Link` components with `preloadable` and `ariaCurrent`, the routing of plain anchors and the head sync. Specifics covers them, in their module scope and dependency injection forms. `router` takes the place of the one from `@nano_kit/router`: it composes layouts with `Outlet`. `page`, `layout`, `loadable`, `notFound` and [`failed`](https://nano-kit.js.org/router/advanced/#failed-page) are the ones from `@nano_kit/router`, typed for Nanoviews pages.
 
 The types of what it adds are exported too: `PageComponent` types a page or a layout, a function that returns a child; `LinkComponent<R>` and `LinkProps<R, K>` type a `Link` and its props for the routes `R`; `LinkSettingsHook` types a hook of `linkComponent`; `IsAriaCurrent<R>` types the predicate of `ariaCurrent`. `compose`, `LinkSettings$` and `defaultIsAriaCurrent` are the parts that `router`, the DI `Link` and `ariaCurrent` are built from.
 
@@ -410,20 +411,19 @@ With dependency injection, `titleAnnouncer$()` reads `Page$` and resolves the `H
 
 ## Location, Navigation and Paths from the Context
 
-With dependency injection, the rest of the router is injected: `Location$`, `Navigation$` and `Paths$`, typed by `AppContext`, and `CanGoBack$`. Like every `inject`, they are called in the render, and a handler uses what the render got:
+With dependency injection, the rest of the router is injected: `Location$`, `Navigation$` and `Paths$`, typed by `AppContext`. Like every `inject`, they are called in the render, and a handler uses what the render got:
 
 ```ts
 import { inject } from 'nanoviews/store'
 import { button, component$ } from 'nanoviews'
-import { Navigation$, CanGoBack$ } from '@nanoviews/router'
+import { Navigation$ } from '@nanoviews/router'
 
 const BackButton = component$(() => {
   const navigation = inject(Navigation$)
-  const $canGoBack = inject(CanGoBack$)
 
   return (
     button({
-      disabled: () => !$canGoBack(),
+      disabled: () => !navigation.$canGoBack(),
       onClick() {
         navigation.back()
       }
