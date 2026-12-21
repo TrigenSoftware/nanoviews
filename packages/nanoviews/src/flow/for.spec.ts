@@ -1277,16 +1277,13 @@ describe('nanoviews', () => {
                 ...player
               })))
 
-              const where = `seed ${seed}, step ${step}`
               const ids = model.map(player => player.id)
+              const rows = ids.length ? ids : ['nobody']
 
-              if (ids.length) {
-                expect([...container.querySelectorAll('li')].map(node => Number(node.textContent)), where).toEqual(ids)
-              } else {
-                expect(container.innerHTML, where).toBe('<ul><li>nobody</li></ul>')
-              }
-
-              expect(ids.filter(id => !started.has(id)), where).toEqual([])
+              expect(container.innerHTML, `seed ${seed}, step ${step}`).toBe(
+                `<ul>${rows.map(row => `<li>${row}</li>`).join('')}</ul>`
+              )
+              expect(ids.filter(id => !started.has(id)), `seed ${seed}, step ${step}`).toEqual([])
             }
           }
         )
