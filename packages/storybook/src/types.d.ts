@@ -21,6 +21,20 @@ export type AnyProps = Record<string, any>
 
 export type OrAnyProps<T> = T extends AnyProps ? T : AnyProps
 
+/**
+ * An intersection as one flat object type. `& {}` makes editors show the type itself,
+ * not the name of the alias.
+ */
+export type Simplify<T> = { [K in keyof T]: T[K] } & {}
+
+/**
+ * The same type with some of its keys optional.
+ */
+export type SetOptional<T, Keys extends keyof T> = Simplify<
+  // Not `Omit`: beside an index signature it loses the known keys
+  { [K in keyof T as K extends Keys ? never : K]: T[K] } & { [K in Keys]?: T[K] }
+>
+
 export type UniversalProps<T extends AnyProps> = {
   [K in keyof T]: T[K] extends EmptyValue
     ? T[K]

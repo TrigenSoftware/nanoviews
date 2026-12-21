@@ -56,9 +56,6 @@
     "nanoviews": "workspace:^",
     "storybook": "^10.5.10"
   },
-  "dependencies": {
-    "type-fest": "^5.9.0"
-  },
   "devDependencies": {
     "nanoviews": "workspace:^",
     "storybook": "catalog:"
