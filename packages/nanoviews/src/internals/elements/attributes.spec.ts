@@ -176,6 +176,58 @@ describe('nanoviews', () => {
             ])
           })
 
+          it('should pass over an undefined ref', () => {
+            const { container } = render(() => button({
+              ref: undefined
+            })('Click me!'))
+
+            expect(container.innerHTML).toBe('<button>Click me!</button>')
+          })
+
+          it('should hand the element to every ref of a list, then null on unmount', () => {
+            const ref = signal<Element | null>(null)
+            const seen: (Element | null)[] = []
+            const { unmount } = render(() => button({
+              ref: [
+                ref,
+                (element) => {
+                  seen.push(element)
+                }
+              ]
+            })('Click me!'))
+            const target = screen.getByRole('button')
+
+            expect(ref()).toBe(target)
+            expect(seen).toEqual([target])
+
+            unmount()
+
+            expect(ref()).toBe(null)
+            expect(seen).toEqual([target, null])
+          })
+
+          it('should pass over an undefined ref in a list', () => {
+            const ref = signal<Element | null>(null)
+
+            render(() => button({
+              ref: [undefined, ref]
+            })('Click me!'))
+
+            expect(ref()).toBeInstanceOf(HTMLButtonElement)
+          })
+
+          it('should take a list in a list', () => {
+            const ref = signal<Element | null>(null)
+            const nested = signal<Element | null>(null)
+
+            render(() => button({
+              ref: [ref, [nested, undefined]]
+            })('Click me!'))
+
+            expect(ref()).toBeInstanceOf(HTMLButtonElement)
+            expect(nested()).toBe(ref())
+          })
+
           it('should take a callback or a signal of the element, its tree or any element', () => {
             const seen: (Element | null)[] = []
 
@@ -204,6 +256,10 @@ describe('nanoviews', () => {
             button({
               ref: signal<Element | null>(null)
             })
+            button({
+              // so is an untyped arrow of a list
+              ref: [element => element?.type, signal<HTMLElement | null>(null)]
+            })
           })
 
           it('should reject a signal of a different element', () => {
@@ -212,6 +268,10 @@ describe('nanoviews', () => {
             button({
               // @ts-expect-error the button is not an input
               ref
+            })('Click me!')
+            button({
+              // @ts-expect-error the button is not an input
+              ref: [ref]
             })('Click me!')
 
             input({
@@ -225,6 +285,10 @@ describe('nanoviews', () => {
             button({
               // @ts-expect-error the button is not an input
               ref
+            })('Click me!')
+            button({
+              // @ts-expect-error the button is not an input
+              ref: [ref]
             })('Click me!')
 
             input({

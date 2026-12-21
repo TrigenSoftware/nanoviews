@@ -173,7 +173,7 @@ Price({
 
 A component that passes arbitrary attributes on to its element types its props as `Attributes<'tag'>` extended with its own, and spreads the rest onto the element. Two things go with the spread:
 
-- The `class` it received is folded into its own class list: left in the rest, it would replace the component's own. A list may hold another list or an accessor, so `class: ['grid', className]` takes whatever the caller gave.
+- The `class` it received is folded into its own class list: left in the rest, it would replace the component's own. A list may hold another list or an accessor, so `class: ['grid', className]` takes whatever the caller gave. A component with a [`ref`](/guides/core-concepts/#ref) of its own folds the one it received the same way: `ref: [$grid, ref]`.
 - Every prop that is not an attribute is taken out first. TypeScript does not check a spread for unknown keys, and a prop left in the rest is written to the element as an attribute.
 
 ```ts

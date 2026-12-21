@@ -78,7 +78,8 @@ export interface HTMLAttributes<T extends Node = Node> extends AriaAttributes, D
 
   // Element binding
   /**
-   * A signal that holds the element from its build to its unmount, then `null`
+   * A signal that holds the element from its build to its unmount, then
+   * `null`, a callback that receives the same, or a list of them
    */
   ref?: ElementRef<T>
 
@@ -818,7 +819,8 @@ export interface SVGAttributes<T extends Element> extends AriaAttributes, DOMAtt
 
   // Element binding
   /**
-   * A signal that holds the element from its build to its unmount, then `null`
+   * A signal that holds the element from its build to its unmount, then
+   * `null`, a callback that receives the same, or a list of them
    */
   ref?: ElementRef<T>
 
