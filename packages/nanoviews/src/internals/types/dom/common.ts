@@ -44,10 +44,12 @@ export type ClassList<V extends readonly unknown[]> = true extends { [K in keyof
 
 /**
  * A `ref` value: a callback or a writable signal that receives the element
- * once it is built, and `null` once it is unmounted. Both are checked against
- * the element; one of a wider type, that of its tree or `Element`, fits too.
- * The two members share the parameter, so an untyped arrow is still typed.
- * The first is the callback: anything it returns is fine, and it has no
+ * once it is built, and `null` once it is unmounted, or a list of them. A list
+ * drops its empty parts and may hold another list. A callback and a signal are
+ * checked against the element; one of a wider type, that of its tree or
+ * `Element`, fits too.
+ * The first two members share the parameter, so an untyped arrow is still
+ * typed. The first is the callback: anything it returns is fine, and it has no
  * `node`, which keeps a signal off it. The second is what a writable signal
  * fits with its setter; its getter returns the element, and `void | null`
  * turns it down, so a signal of another element has no way in.
@@ -55,3 +57,5 @@ export type ClassList<V extends readonly unknown[]> = true extends { [K in keyof
 export type ElementRef<T> =
   | (((ref: T | null) => void) & { node?: never })
   | ((ref: T | null) => void | null)
+  | EmptyValue
+  | readonly ElementRef<T>[]

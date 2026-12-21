@@ -574,7 +574,7 @@ A few attributes are bound to the element rather than written as attributes.
 
 ### `ref`
 
-`ref` receives the element once it is built, and `null` once it is unmounted. It takes a callback or a writable signal:
+`ref` receives the element once it is built, and `null` once it is unmounted. It takes a callback, a writable signal, or a list of them:
 
 ```ts
 import { signal } from 'nanoviews/store'
@@ -617,7 +617,37 @@ const Panel = component$(() => {
 })
 ```
 
-Both forms are checked against the element: a `signal<HTMLDivElement | null>` fits a `div`, a wider `HTMLElement | null` or `Element | null` fits any element, and a signal of another element is a type error.
+A callback and a signal are checked against the element: a `signal<HTMLDivElement | null>` fits a `div`, a wider `HTMLElement | null` or `Element | null` fits any element, and a signal of another element is a type error.
+
+A list hands the element to each of its refs. It drops `undefined` and may hold another list, so a component with a ref of its own folds the `ref` it received into it, as it does with the [`class`](#classes):
+
+```ts
+import { signal } from 'nanoviews/store'
+import { type Attributes, div, component$, effect$ } from 'nanoviews'
+
+const Panel = component$((
+  {
+    ref,
+    ...props
+  }: Attributes<'div'>,
+  children
+) => {
+  const $panel = signal<HTMLDivElement | null>(null)
+
+  effect$(() => {
+    $panel()?.scrollIntoView()
+  })
+
+  return (
+    div({
+      ref: [$panel, ref],
+      ...props
+    })(
+      ...children
+    )
+  )
+})
+```
 
 Inside `show_`, the first hide sets the ref to `null`, and showing the subtree again does not set it back. A subtree that needs a ref goes into `if_`.
 
@@ -1260,7 +1290,7 @@ Price({
 
 A component that passes arbitrary attributes on to its element types its props as `Attributes<'tag'>` extended with its own, and spreads the rest onto the element. Two things go with the spread:
 
-- The `class` it received is folded into its own class list: left in the rest, it would replace the component's own. A list may hold another list or an accessor, so `class: ['grid', className]` takes whatever the caller gave.
+- The `class` it received is folded into its own class list: left in the rest, it would replace the component's own. A list may hold another list or an accessor, so `class: ['grid', className]` takes whatever the caller gave. A component with a `ref` of its own folds the one it received the same way: `ref: [$grid, ref]`.
 - Every prop that is not an attribute is taken out first. TypeScript does not check a spread for unknown keys, and a prop left in the rest is written to the element as an attribute.
 
 ```ts
@@ -3332,7 +3362,7 @@ const SearchField = component$(({ onEnter, ...props }: SearchFieldProps) => {
 | `ClassList<V>`               | What `classList` returns for the parts `V`: an accessor, a string, or either.                                     |
 | `StyleValue`                 | A value of `style`: an object of properties, or an accessor of one.                                               |
 | `CSSProperties`              | The object of `style`: camelCased properties and `--custom` properties.                                           |
-| `ElementRef<T>`              | A value of `ref`: a callback or a writable signal that receives `T` or `null`.                                    |
+| `ElementRef<T>`              | A value of `ref`: a callback or a writable signal that receives `T` or `null`, or a list of them.                 |
 | `Booleanish`                 | `boolean \| 'true' \| 'false'`, for attributes like `draggable`.                                                  |
 
 ### Children and Components

@@ -27,13 +27,19 @@ function isEmptyAttribute(name: string, value: unknown) {
 }
 
 export function setAttribute(element: Element, name: string, $value: unknown) {
-  if (name === 'ref') {
-    ($value as WritableSignal<Element | null>)(element)
-
-    deferEffect(() => () => ($value as WritableSignal<Element | null>)(null))
-  } else if (name === 'autoFocus') {
+  if (name === 'autoFocus') {
     if ($get($value)) {
       deferEffect(() => (element as HTMLElement).focus())
+    }
+  } else if (name === 'ref') {
+    if (isFunction($value)) {
+      ($value as WritableSignal<Element | null>)(element)
+
+      deferEffect(() => () => ($value as WritableSignal<Element | null>)(null))
+    } else if ($value) {
+      for (const ref of $value as unknown[]) {
+        setAttribute(element, name, ref)
+      }
     }
   } else if (name === 'style') {
     setStyle(element as HTMLElement | SVGElement, $value as StyleValue)
