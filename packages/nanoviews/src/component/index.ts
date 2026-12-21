@@ -1,4 +1,5 @@
 export * from './effect.js'
+export * from './id.js'
 export * from './component.js'
 export * from './slots.js'
 export * from './context.js'
