@@ -314,20 +314,19 @@ With dependency injection, `titleAnnouncer$()` reads `Page$` and resolves the `H
 
 ## Location, Navigation and Paths from the Context
 
-With dependency injection, the rest of the router is injected: `Location$`, `Navigation$` and `Paths$`, typed by `AppContext`, and `CanGoBack$`. Like every `inject`, they are called in the render, and a handler uses what the render got:
+With dependency injection, the rest of the router is injected: `Location$`, `Navigation$` and `Paths$`, typed by `AppContext`. Like every `inject`, they are called in the render, and a handler uses what the render got:
 
 ```ts
 import { inject } from 'nanoviews/store'
 import { button, component$ } from 'nanoviews'
-import { Navigation$, CanGoBack$ } from '@nanoviews/router'
+import { Navigation$ } from '@nanoviews/router'
 
 const BackButton = component$(() => {
   const navigation = inject(Navigation$)
-  const $canGoBack = inject(CanGoBack$)
 
   return (
     button({
-      disabled: () => !$canGoBack(),
+      disabled: () => !navigation.$canGoBack(),
       onClick() {
         navigation.back()
       }

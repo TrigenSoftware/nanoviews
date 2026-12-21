@@ -206,7 +206,7 @@ const Home = component$(() => {
               () => $t().categories?.[$event().category]
             ),
             span()(
-              () => $t().eventDate($event().startsAt)
+              $t.eventDate($event.$startsAt)
             )
           ),
           h2()(
@@ -230,7 +230,9 @@ const Home = component$(() => {
               $event.$location
             ),
             span()(
-              () => $t().attendees($event().attendees)
+              $t.attendees({
+                count: $event.$attendees
+              })
             )
           )
         ))

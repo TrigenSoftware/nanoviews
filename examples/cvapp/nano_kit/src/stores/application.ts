@@ -1,7 +1,6 @@
 import { computed } from '@nano_kit/store'
 import {
   queryKey,
-  abortable,
   abortSignal
 } from '@nano_kit/query'
 import type {
@@ -66,9 +65,7 @@ export const [
       id: application.id
     }))
   }
-}, [
-  abortable()
-])
+})
 
 export const [
   deleteApplication,,
