@@ -14,6 +14,8 @@ import {
   circle,
   svg
 } from '../svg/index.js'
+import { effect$ } from '../component/index.js'
+import { if_ } from '../flow/index.js'
 import {
   button,
   div
@@ -23,26 +25,19 @@ import { defineCustomEvent } from './customEvents.js'
 declare module 'nanoviews' {
   interface CustomEvents {
     onDoublePress: (count: number) => void
+    onFocused: () => void
     onReplaced: () => void
   }
 }
 
-const unwatch = vi.fn()
-
 defineCustomEvent('onDoublePress', (element, handler) => {
   let count = 0
-  const onPress = () => {
+
+  element.addEventListener('click', () => {
     if (++count % 2 === 0) {
       handler(count)
     }
-  }
-
-  element.addEventListener('click', onPress)
-
-  return () => {
-    element.removeEventListener('click', onPress)
-    unwatch()
-  }
+  })
 })
 
 function press(element: Element) {
@@ -85,15 +80,48 @@ describe('nanoviews', () => {
           expect(onDoublePress).toHaveBeenCalledExactlyOnceWith(2)
         })
 
-        it('should run the cleanup when the element is unmounted', () => {
-          const { unmount } = render(() => div({
-            onDoublePress() {}
+        it('should listen from the start, as the handler of a DOM event does', () => {
+          const onFocus = vi.fn()
+          const onFocused = vi.fn()
+
+          defineCustomEvent('onFocused', (element, handler) => {
+            element.addEventListener('focus', handler)
+          })
+          render(() => button({
+            autoFocus: true,
+            onFocus,
+            onFocused
           })())
 
-          unwatch.mockClear()
-          unmount()
+          expect(onFocus).toHaveBeenCalledTimes(1)
+          expect(onFocused).toHaveBeenCalledTimes(1)
+        })
 
-          expect(unwatch).toHaveBeenCalledTimes(1)
+        it('should keep an effect of the definition with the element', () => {
+          const $shown = signal(true)
+          const start = vi.fn()
+          const stop = vi.fn()
+
+          defineCustomEvent('onReplaced', () => {
+            effect$(() => {
+              start()
+
+              return stop
+            })
+          })
+          render(() => if_($shown)(
+            () => div({
+              onReplaced() {}
+            })()
+          ))
+
+          expect(start).toHaveBeenCalledTimes(1)
+          expect(stop).not.toHaveBeenCalled()
+
+          $shown(false)
+
+          expect(start).toHaveBeenCalledTimes(1)
+          expect(stop).toHaveBeenCalledTimes(1)
         })
 
         it('should not subscribe the effect the handler was called from', () => {

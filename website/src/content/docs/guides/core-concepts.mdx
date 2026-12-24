@@ -285,7 +285,7 @@ div()(
 `defineCustomEvent` gives every HTML and SVG element a handler prop of your own, for what the DOM has no event for: a long press, or an element scrolled into view. The type of the handler goes into `CustomEvents`:
 
 ```ts
-import { defineCustomEvent } from 'nanoviews'
+import { defineCustomEvent, effect$ } from 'nanoviews'
 
 declare module 'nanoviews' {
   interface CustomEvents {
@@ -294,15 +294,17 @@ declare module 'nanoviews' {
 }
 
 defineCustomEvent('onVisible', (element, handler) => {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      handler()
-    }
+  effect$(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        handler()
+      }
+    })
+
+    observer.observe(element)
+
+    return () => observer.disconnect()
   })
-
-  observer.observe(element)
-
-  return () => observer.disconnect()
 })
 ```
 
@@ -324,7 +326,7 @@ section({
 )
 ```
 
-The second argument of `defineCustomEvent` watches the element: it calls the handler when the event happens and returns the cleanup. It runs as an effect of the element, once the view is mounted, and the cleanup runs when the element goes. The handler is not tracked, like that of a DOM event.
+The second argument of `defineCustomEvent` is called with each element that takes the prop, as the element is built. It listens to the element and calls the handler, which is not tracked, like that of a DOM event. Listeners on the element itself go with it. What has to be undone, such as an observer, a timer or a listener on the document, goes into an `effect$`, as in a component.
 
 Define an event before the elements that listen to it are built, such as at the start of the application: on an element built earlier the prop is taken for a DOM event of that name, which never comes. Give it a name the DOM does not use, as the definition takes the place of the DOM event.
 

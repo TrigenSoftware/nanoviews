@@ -110,7 +110,7 @@ export interface CustomEvents {}
 export type CustomEventWatcher<H = AnyFn> = (
   element: HTMLElement | SVGElement,
   handler: H
-) => (() => void) | void
+) => void
 
 export type CustomEventAttributes = {
   [N in keyof CustomEvents]?: CustomEvents[N] | undefined
