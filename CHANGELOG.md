@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.1](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.0...v2.1.1) (2026-12-24)
+
+### Bug Fixes
+
+* **nanoviews:** keep the types of the events of an element in `defineCustomEvent` ([#142](https://github.com/TrigenSoftware/nanoviews/issues/142)) ([2a7acc2](https://github.com/TrigenSoftware/nanoviews/commit/2a7acc24c9686526f80426c12f12523c025efbbd))
+
 ## [2.1.0](https://github.com/TrigenSoftware/nanoviews/compare/v2.0.0...v2.1.0) (2026-12-24)
 
 ### Features
