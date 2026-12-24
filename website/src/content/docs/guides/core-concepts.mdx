@@ -280,6 +280,56 @@ div()(
 )
 ```
 
+### Custom events
+
+`defineCustomEvent` gives every HTML and SVG element a handler prop of your own, for what the DOM has no event for: a long press, or an element scrolled into view. The type of the handler goes into `CustomEvents`:
+
+```ts
+import { defineCustomEvent, effect$ } from 'nanoviews'
+
+declare module 'nanoviews' {
+  interface CustomEvents {
+    onVisible: () => void
+  }
+}
+
+defineCustomEvent('onVisible', (element, handler) => {
+  effect$(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        handler()
+      }
+    })
+
+    observer.observe(element)
+
+    return () => observer.disconnect()
+  })
+})
+```
+
+The prop is then written like any other handler:
+
+```ts
+import { signal } from 'nanoviews/store'
+import { section } from 'nanoviews'
+
+const $seen = signal(false)
+
+section({
+  class: () => $seen() && 'seen',
+  onVisible() {
+    $seen(true)
+  }
+})(
+  'Pricing'
+)
+```
+
+The second argument of `defineCustomEvent` is called with each element that takes the prop, as the element is built. It listens to the element and calls the handler, which is not tracked, like that of a DOM event. Listeners on the element itself go with it. What has to be undone, such as an observer, a timer or a listener on the document, goes into an `effect$`, as in a component.
+
+Define an event before the elements that listen to it are built, such as at the start of the application: on an element built earlier the prop is taken for a DOM event of that name, which never comes. Give it a name the DOM does not use, as the definition takes the place of the DOM event.
+
 ## Reactive Values
 
 A value that changes is an accessor: a signal such as `$count`, or an arrow such as `() => $count() * 2`. Pass it to bind it, call it to read the current value. A function child that is not a description or a component instance is taken for an accessor and followed: its text node is updated in place when a signal it read changes. So is a function attribute value, with three exceptions: an `on*` handler is called on each event, `ref` receives the element, and `autoFocus` is read once.

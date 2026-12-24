@@ -10,6 +10,8 @@ import {
 import type {
   ClassPart,
   Primitive,
+  CustomEventWatcher,
+  CustomEvents,
   StyleValue,
   TargetEventHandler,
   AttributeSetter,
@@ -18,6 +20,10 @@ import type {
 import { isEmpty } from '../utils.js'
 import { cx } from './classList.js'
 import { setStyle } from './style.js'
+
+// Born at the first definition: with `defineCustomEvent` shaken out nothing
+// assigns the binding, and the lookup folds away
+let customEvents: Map<string, CustomEventWatcher> | undefined
 
 // A boolean attribute is switched off by its absence, so `false` leaves it
 // out, the way a React reader expects. The enumerated attributes and the
@@ -74,6 +80,17 @@ export function isEventHandler(key: string, value: unknown): value is TargetEven
 const eventNames: Record<string, string> = {}
 
 export function setEventListener(element: Element, name: string, value: TargetEventHandler) {
+  const watch = customEvents?.get(name)
+
+  if (watch) {
+    watch(
+      element as HTMLElement,
+      (...args: unknown[]) => untracked(() => (value as (...args: unknown[]) => unknown).apply(element, args))
+    )
+
+    return
+  }
+
   // `onGotPointerCapture` and `onLostPointerCapture` end with `Capture`
   // themselves, and are ordinary bubbling events
   const capture = name.endsWith('Capture') && !name.endsWith('PointerCapture')
@@ -110,4 +127,47 @@ export function setAttributes<E extends Element, A extends object>(
       attributeSetter(element, key, value)
     }
   }
+}
+
+/**
+ * Define a custom event: a handler prop that every HTML and SVG element takes
+ * beside `onClick`.
+ *
+ * The prop is typed by an augmentation of `CustomEvents`. An event is defined
+ * before the elements that listen to it are built, and a second definition of
+ * the same name takes the place of the first.
+ * @param name - Name of the prop, `on` plus the PascalCase name of the event
+ * @param watch - Called with each element that takes the handler, as it is
+ *   built: listens to the element and calls the handler. What has to be undone
+ *   goes into an `effect$`, as in a component
+ * @example
+ * ```ts
+ * declare module 'nanoviews' {
+ *   interface CustomEvents {
+ *     onVisible: () => void
+ *   }
+ * }
+ *
+ * defineCustomEvent('onVisible', (element, handler) => {
+ *   effect$(() => {
+ *     const observer = new IntersectionObserver(([entry]) => {
+ *       if (entry.isIntersecting) {
+ *         handler()
+ *       }
+ *     })
+ *
+ *     observer.observe(element)
+ *
+ *     return () => observer.disconnect()
+ *   })
+ * })
+ *
+ * div({ onVisible: () => console.log('In view') })
+ * ```
+ */
+export function defineCustomEvent<N extends keyof CustomEvents & `on${string}`>(
+  name: N,
+  watch: CustomEventWatcher<CustomEvents[N]>
+) {
+  (customEvents ??= new Map()).set(name, watch as CustomEventWatcher)
 }
