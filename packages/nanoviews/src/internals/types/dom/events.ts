@@ -1,3 +1,4 @@
+import type { AnyFn } from 'kida'
 import type {
   NativeEvent,
   NativeAnimationEvent,
@@ -100,7 +101,22 @@ export type PictureInPictureEventHandler<T extends EventTarget = EventTarget> = 
 export type SecurityPolicyViolationEventHandler<T extends EventTarget = EventTarget> = EventHandler<SecurityPolicyViolationEvent<T>>
 export type ToggleEventHandler<T extends EventTarget = EventTarget> = EventHandler<ToggleEvent<T>>
 
-export interface DOMAttributes<T extends EventTarget = EventTarget> {
+/**
+ * Custom events of the application and its libraries, by the name of the
+ * handler prop. Augmented beside the `defineCustomEvent` of each
+ */
+export interface CustomEvents {}
+
+export type CustomEventWatcher<H = AnyFn> = (
+  element: HTMLElement | SVGElement,
+  handler: H
+) => (() => void) | void
+
+export type CustomEventAttributes = {
+  [N in keyof CustomEvents]?: CustomEvents[N] | undefined
+}
+
+export interface DOMAttributes<T extends EventTarget = EventTarget> extends CustomEventAttributes {
   // Clipboard Events
   onCopy?: ClipboardEventHandler<T> | undefined
   onCopyCapture?: ClipboardEventHandler<T> | undefined

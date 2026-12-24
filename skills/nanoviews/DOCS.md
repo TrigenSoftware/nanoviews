@@ -120,7 +120,7 @@ mount(App, document.querySelector('#app')!)
 
 | Entry point       | Exports                                                                                                                                                                                                                                                                         |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `nanoviews`       | HTML element factories, components (`component$`, `slot$`, `slots$`), `effect$`, `context$` and `isolate$`, blocks (`if_`, `show_`, `switch_`, `match_`, `for_`...), `mount`, helpers (`fragment`, `classList`, `portal`, `shadow`, `dangerouslySetInnerHtml`) and their types. |
+| `nanoviews`       | HTML element factories, components (`component$`, `slot$`, `slots$`), `effect$`, `context$` and `isolate$`, blocks (`if_`, `show_`, `switch_`, `match_`, `for_`...), `mount`, helpers (`fragment`, `classList`, `defineCustomEvent`, `portal`, `shadow`, `dangerouslySetInnerHtml`) and their types. |
 | `nanoviews/store` | Signals, computeds, effects, operators, records, async data and dependency injection.                                                                                                                                                                                           |
 | `nanoviews/svg`   | SVG element factories (`svg`, `path`, `circle`...) and their types.                                                                                                                                                                                                             |
 
@@ -400,6 +400,54 @@ div()(
   )
 )
 ```
+
+### Custom events
+
+`defineCustomEvent` gives every HTML and SVG element a handler prop of your own, for what the DOM has no event for: a long press, or an element scrolled into view. The type of the handler goes into `CustomEvents`:
+
+```ts
+import { defineCustomEvent } from 'nanoviews'
+
+declare module 'nanoviews' {
+  interface CustomEvents {
+    onVisible: () => void
+  }
+}
+
+defineCustomEvent('onVisible', (element, handler) => {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      handler()
+    }
+  })
+
+  observer.observe(element)
+
+  return () => observer.disconnect()
+})
+```
+
+The prop is then written like any other handler:
+
+```ts
+import { signal } from 'nanoviews/store'
+import { section } from 'nanoviews'
+
+const $seen = signal(false)
+
+section({
+  class: () => $seen() && 'seen',
+  onVisible() {
+    $seen(true)
+  }
+})(
+  'Pricing'
+)
+```
+
+The second argument of `defineCustomEvent` watches the element: it calls the handler when the event happens and returns the cleanup. It runs as an effect of the element, once the view is mounted, and the cleanup runs when the element goes. The handler is not tracked, like that of a DOM event.
+
+Define an event before the elements that listen to it are built, such as at the start of the application: on an element built earlier the prop is taken for a DOM event of that name, which never comes. Give it a name the DOM does not use, as the definition takes the place of the DOM event.
 
 ## Reactive Values
 
@@ -3360,6 +3408,7 @@ const SearchField = component$(({ onEnter, ...props }: SearchFieldProps) => {
 | `ClassValue`                 | A value of `class`: a string, an accessor of one, or a list of parts.                                             |
 | `ClassPart`                  | A part of a `class` list: a string, a nested list, or an accessor of either.                                      |
 | `ClassList<V>`               | What `classList` returns for the parts `V`: an accessor, a string, or either.                                     |
+| `CustomEvents`               | Your custom events by the name of the prop, typed by an augmentation: see Custom events.                          |
 | `StyleValue`                 | A value of `style`: an object of properties, or an accessor of one.                                               |
 | `CSSProperties`              | The object of `style`: camelCased properties and `--custom` properties.                                           |
 | `ElementRef<T>`              | A value of `ref`: a callback or a writable signal that receives `T` or `null`, or a list of them.                 |
