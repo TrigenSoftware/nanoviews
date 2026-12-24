@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.0](https://github.com/TrigenSoftware/nanoviews/compare/v2.0.0...v2.1.0) (2026-12-24)
+
+### Features
+
+* add `defineCustomEvent` to give elements handler props of their own ([#140](https://github.com/TrigenSoftware/nanoviews/issues/140)) ([19ecfd1](https://github.com/TrigenSoftware/nanoviews/commit/19ecfd1961c9eeae02bebcbe862eb38060fe89cd))
+
 ## [2.0.0](https://github.com/TrigenSoftware/nanoviews/compare/v1.2.2...v2.0.0) (2026-12-21)
 
 ### ⚠ BREAKING CHANGES
