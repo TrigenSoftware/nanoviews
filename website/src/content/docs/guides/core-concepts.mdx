@@ -330,6 +330,8 @@ The second argument of `defineCustomEvent` is called with each element that take
 
 Define an event before the elements that listen to it are built, such as at the start of the application: on an element built earlier the prop is taken for a DOM event of that name, which never comes. Give it a name the DOM does not use, as the definition takes the place of the DOM event.
 
+In a library, put the definition in a function and call it in each component that uses the prop: a bundle then has the event only with such a component. An entry that calls the function once, for the whole application, also has to re-export the types of its module, such as `export type * from './defineVisible.js'`: the declarations TypeScript emits keep no import that is only called, and the application would not see the prop.
+
 ## Reactive Values
 
 A value that changes is an accessor: a signal such as `$count`, or an arrow such as `() => $count() * 2`. Pass it to bind it, call it to read the current value. A function child that is not a description or a component instance is taken for an accessor and followed: its text node is updated in place when a signal it read changes. So is a function attribute value, with three exceptions: an `on*` handler is called on each event, `ref` receives the element, and `autoFocus` is read once.
