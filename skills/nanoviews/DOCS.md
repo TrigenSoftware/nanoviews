@@ -118,11 +118,11 @@ mount(App, document.querySelector('#app')!)
 
 ## Entry Points
 
-| Entry point       | Exports                                                                                                                                                                                                                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entry point       | Exports                                                                                                                                                                                                                                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `nanoviews`       | HTML element factories, components (`component$`, `slot$`, `slots$`), `effect$`, `context$` and `isolate$`, blocks (`if_`, `show_`, `switch_`, `match_`, `for_`...), `mount`, helpers (`fragment`, `classList`, `defineCustomEvent`, `portal`, `shadow`, `dangerouslySetInnerHtml`) and their types. |
-| `nanoviews/store` | Signals, computeds, effects, operators, records, async data and dependency injection.                                                                                                                                                                                           |
-| `nanoviews/svg`   | SVG element factories (`svg`, `path`, `circle`...) and their types.                                                                                                                                                                                                             |
+| `nanoviews/store` | Signals, computeds, effects, operators, records, async data and dependency injection.                                                                                                                                                                                                                |
+| `nanoviews/svg`   | SVG element factories (`svg`, `path`, `circle`...) and their types.                                                                                                                                                                                                                                  |
 
 `nanoviews/store` re-exports the reactive core of [Nano Kit](https://nano-kit.js.org/), the one `@nano_kit/store` extends, so the signals of Nano Kit packages bind in views as they are, as long as a single copy of the core is installed: see Nanoviews and Nano Kit.
 
@@ -450,6 +450,8 @@ section({
 The second argument of `defineCustomEvent` is called with each element that takes the prop, as the element is built. It listens to the element and calls the handler, which is not tracked, like that of a DOM event. Listeners on the element itself go with it. What has to be undone, such as an observer, a timer or a listener on the document, goes into an `effect$`, as in a component.
 
 Define an event before the elements that listen to it are built, such as at the start of the application: on an element built earlier the prop is taken for a DOM event of that name, which never comes. Give it a name the DOM does not use, as the definition takes the place of the DOM event.
+
+In a library, put the definition in a function and call it in each component that uses the prop: a bundle then has the event only with such a component. An entry that calls the function once, for the whole application, also has to re-export the types of its module, such as `export type * from './defineVisible.js'`: the declarations TypeScript emits keep no import that is only called, and the application would not see the prop.
 
 ## Reactive Values
 

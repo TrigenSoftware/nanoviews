@@ -108,7 +108,8 @@ export type ToggleEventHandler<T extends EventTarget = EventTarget> = EventHandl
 export interface CustomEvents {}
 
 export type CustomEventWatcher<H = AnyFn> = (
-  element: HTMLElement | SVGElement,
+  // By the union alone the events of the element would have no types of their own
+  element: GlobalEventHandlers & (HTMLElement | SVGElement),
   handler: H
 ) => void
 

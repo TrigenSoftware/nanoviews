@@ -165,8 +165,11 @@ describe('nanoviews', () => {
           const onTriplePress = () => {}
 
           defineCustomEvent('onReplaced', (element, handler) => {
-            expectTypeOf(element).toEqualTypeOf<HTMLElement | SVGElement>()
+            expectTypeOf(element).toExtend<HTMLElement | SVGElement>()
             expectTypeOf(handler).toEqualTypeOf<() => void>()
+            element.addEventListener('pointerdown', (event) => {
+              expectTypeOf(event).toEqualTypeOf<PointerEvent>()
+            })
           })
 
           div({
