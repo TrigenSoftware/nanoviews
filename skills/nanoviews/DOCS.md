@@ -2509,24 +2509,39 @@ While the field holds no number yet, empty or a lone `-` the user is typing, its
 
 Attributes are applied in the order of the keys, and for a control the order can matter.
 
-A `range` input clamps its value to the `min` and `max` it has at the moment the value is written, so the bounds go before `value` and `defaultValue`:
+A `range` input clamps its value to the `min` and `max` it has at the moment the value is written, so the bounds go before `defaultValue` and a plain `value`:
 
 ```ts
-import { signal } from 'nanoviews/store'
 import { input } from 'nanoviews'
-
-const $volume = signal('150')
 
 input({
   type: 'range',
   min: 0,
   max: 200,
   step: 10,
-  value: $volume
+  value: 150
 })
 ```
 
-With `value` first, the control would still have the default bounds, 0 and 100, when the value lands, and would show 100 while the signal holds `'150'`.
+With `value` first, the control would still have the default bounds, 0 and 100, when the value lands, and would show 100.
+
+A signal or an accessor in `value` is written again after each of the bounds. The order does not matter to it, and it comes back when a bound that has clamped it changes:
+
+```ts
+import { signal } from 'nanoviews/store'
+import { input } from 'nanoviews'
+
+const $max = signal(100)
+const $volume = signal('150')
+
+input({
+  type: 'range',
+  max: $max,
+  value: $volume
+}) // shows 100
+
+$max(200) // shows 150
+```
 
 ## Handlers
 

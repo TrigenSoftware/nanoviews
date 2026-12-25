@@ -30,7 +30,8 @@ export type AttributeRecord = Record<string, unknown>
 export type AttributeSetter<E extends Element> = (
   element: E,
   name: string,
-  value: unknown
+  value: unknown,
+  attributes: AttributeRecord
 ) => void
 
 export interface CSSProperties extends CSS.Properties<string | number> {
