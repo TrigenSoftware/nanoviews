@@ -50,6 +50,14 @@ describe('nanoviews', () => {
           expect(container.innerHTML).toBe('<b>Hello, nanoviews!</b>')
         })
 
+        it('should render bigint child', () => {
+          const { container } = render(() => createElement('b')(
+            9007199254740993n, ' ', signal(1n)
+          ))
+
+          expect(container.innerHTML).toBe('<b>9007199254740993 1</b>')
+        })
+
         it('should render static primitive attribute', () => {
           const { container } = render(StaticPrimitiveAttribute())
 

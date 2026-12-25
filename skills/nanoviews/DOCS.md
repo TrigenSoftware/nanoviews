@@ -186,7 +186,7 @@ A child can be:
 - a description: `span()`, `b()('bold')`, and also a `fragment` or a block such as `if_`;
 - a component instance: `Counter()`;
 - a DOM node made elsewhere;
-- a string or a number, written as text;
+- a string, a number or a bigint, written as text;
 - a signal or an [accessor](#reactive-values), written as a text node that follows it;
 - `null`, `undefined`, `true` or `false`, which render nothing.
 
@@ -3454,13 +3454,13 @@ const SearchField = component$(({ onEnter, ...props }: SearchFieldProps) => {
 
 ### Values
 
-| Type                      | Description                                                                           |
-| ------------------------- | ------------------------------------------------------------------------------------- |
-| `Primitive`               | `string \| number \| boolean \| EmptyValue`: what a text child and an attribute hold. |
-| `EmptyValue`              | `undefined \| null \| void`.                                                          |
-| `FalsyValue`              | `EmptyValue \| false \| '' \| 0`.                                                     |
-| `NonEmptyValue<T>`        | `T` without its empty values.                                                         |
-| `AccessibleProps<T>`      | `T` with every prop optional and `Signalish`.                                         |
-| `Destroy`, `MaybeDestroy` | A cleanup function, and a cleanup function or nothing.                                |
-| `EffectCallback`          | The body of an effect: `(warmup?: true) => MaybeDestroy`.                             |
-| `AnyFn`, `AnyObject`      | Any function, any object.                                                             |
+| Type                      | Description                                                                                     |
+| ------------------------- | ----------------------------------------------------------------------------------------------- |
+| `Primitive`               | `string \| number \| boolean \| bigint \| EmptyValue`: what a text child and an attribute hold. |
+| `EmptyValue`              | `undefined \| null \| void`.                                                                    |
+| `FalsyValue`              | `EmptyValue \| false \| '' \| 0`.                                                               |
+| `NonEmptyValue<T>`        | `T` without its empty values.                                                                   |
+| `AccessibleProps<T>`      | `T` with every prop optional and `Signalish`.                                                   |
+| `Destroy`, `MaybeDestroy` | A cleanup function, and a cleanup function or nothing.                                          |
+| `EffectCallback`          | The body of an effect: `(warmup?: true) => MaybeDestroy`.                                       |
+| `AnyFn`, `AnyObject`      | Any function, any object.                                                                       |

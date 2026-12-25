@@ -3,6 +3,7 @@ import type {
   AnyObject,
   EmptyValue,
   FalsyValue,
+  Primitive,
   Destroy,
   MaybeDestroy,
   EffectCallback,
@@ -17,10 +18,9 @@ export type {
   AnyFn,
   AnyObject,
   EmptyValue,
-  FalsyValue
+  FalsyValue,
+  Primitive
 }
-
-export type Primitive = string | number | boolean | EmptyValue
 
 /**
  * Extract non-empty value type
