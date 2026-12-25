@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.2](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.1...v2.1.2) (2026-12-25)
+
+### Bug Fixes
+
+* let a bigint be a child, and take the `Primitive` type from `kida` ([#144](https://github.com/TrigenSoftware/nanoviews/issues/144)) ([aae9283](https://github.com/TrigenSoftware/nanoviews/commit/aae9283e8236a78c7257de2085351cc57b83407e))
+* put the value of a range back when a bound that has cut it changes ([#147](https://github.com/TrigenSoftware/nanoviews/issues/147)) ([ac80082](https://github.com/TrigenSoftware/nanoviews/commit/ac800823f6bc0d8cf78afa01ab251a5de8d20598))
+* write an attribute or a text only when its value changes ([#146](https://github.com/TrigenSoftware/nanoviews/issues/146)) ([77ed774](https://github.com/TrigenSoftware/nanoviews/commit/77ed774153c58a7132a4f543584074bfcb5f54e1))
+
 ## [2.1.1](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.0...v2.1.1) (2026-12-24)
 
 ### Bug Fixes
