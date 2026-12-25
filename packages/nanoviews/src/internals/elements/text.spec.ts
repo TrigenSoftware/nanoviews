@@ -1,4 +1,5 @@
 import {
+  vi,
   describe,
   it,
   expect
@@ -7,6 +8,7 @@ import { composeStories } from '@nanoviews/storybook'
 import { render } from '@nanoviews/testing-library'
 import { signal } from 'kida'
 import type { Primitive } from '../types/index.js'
+import { p } from '../../elements/elements.js'
 import * as Stories from './text.stories.js'
 
 const {
@@ -35,6 +37,34 @@ describe('nanoviews', () => {
           value('Hello, nanoviews!')
 
           expect(container.textContent).toBe('Hello, nanoviews!')
+        })
+
+        it('should be written only when the value changes', () => {
+          const $plant = signal({
+            name: 'Basil',
+            watered: false
+          })
+          const { container } = render(() => (
+            p()(() => $plant().name)
+          ))
+          const text = container.querySelector('p')!.firstChild as Text
+          const write = vi.spyOn(CharacterData.prototype, 'data', 'set')
+
+          $plant({
+            name: 'Basil',
+            watered: true
+          })
+
+          expect(write).not.toHaveBeenCalled()
+
+          $plant({
+            name: 'Mint',
+            watered: true
+          })
+
+          expect(write).toHaveBeenCalledExactlyOnceWith('Mint')
+          expect(text.data).toBe('Mint')
+          write.mockRestore()
         })
 
         it('should render empty value as empty string, but keep zero', () => {

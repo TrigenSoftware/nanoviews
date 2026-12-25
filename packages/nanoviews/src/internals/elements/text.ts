@@ -25,12 +25,18 @@ export function createTextNode(value: unknown = '') {
  */
 export function createTextNodeFromAccessor<T extends Primitive>($value: Accessor<T>) {
   const node = createTextNode()
+  let value: Primitive
 
-  // The body only writes to the DOM, so it is the whole binding
+  // The body only writes to the DOM, so it is the whole binding. The same text
+  // is not written again, or the user would lose what they have selected in it
   deferEffect(() => {
-    const value = $value()
+    const prev = value
 
-    node.data = isEmptyChild(value) ? '' : value as string
+    value = $value()
+
+    if (value !== prev) {
+      node.data = isEmptyChild(value) ? '' : value as string
+    }
   }, true)
 
   return node
