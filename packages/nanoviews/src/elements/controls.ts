@@ -4,9 +4,11 @@ import {
   deferEffect,
   isAccessor,
   isEmpty,
-  isWritable
+  isWritable,
+  untracked
 } from 'kida'
 import {
+  type AttributeRecord,
   type Attributes,
   Indeterminate,
   createVoidElement,
@@ -17,6 +19,9 @@ import {
 type InputElement = HTMLInputElement | HTMLTextAreaElement
 
 type InputProperty = 'checked' | 'defaultChecked' | 'value' | 'defaultValue'
+
+// The attributes that the browser holds the value of a range to
+const BOUNDS = ['min', 'max', 'step']
 
 function setInput(
   input: InputElement,
@@ -56,7 +61,8 @@ function setInput(
 function setInputAttribute(
   input: InputElement,
   name: string,
-  value: unknown
+  value: unknown,
+  attributes: AttributeRecord
 ) {
   const isLive = name === 'checked' || name === 'value'
 
@@ -71,6 +77,24 @@ function setInputAttribute(
       const apply = () => setInput(input, name, value() ?? '')
 
       deferEffect(apply, true)
+
+      // The browser cuts the value of a range to its bounds and does not keep
+      // what it was given, so it is written again after each of them. Deferred
+      // to stand after the bound itself, whatever the order of the keys
+      for (const bound of BOUNDS) {
+        if (bound in attributes) {
+          deferEffect(() => {
+            $get(attributes[bound])
+
+            // Asked here, as the type may be a signal. The other types keep
+            // their value, and a write would wipe what the user is typing, a
+            // `1e` in a number say
+            if (input.type === 'range') {
+              untracked(apply)
+            }
+          })
+        }
+      }
 
       // The state, and the state only, is two-way: the user's input goes to
       // a writable signal. A read-only accessor, a computed say, only drives

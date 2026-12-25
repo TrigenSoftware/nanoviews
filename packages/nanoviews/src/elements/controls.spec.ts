@@ -225,6 +225,85 @@ describe('nanoviews', () => {
             expect(textbox.value).toBe('user input')
           })
 
+          it('should put the value of a range back when a bound that has cut it changes', () => {
+            const $max = signal(100)
+            const $volume = signal('150')
+            const { container } = render(() => input({
+              type: 'range',
+              max: $max,
+              value: $volume
+            }))
+            const range = container.querySelector('input')!
+
+            expect(range.value).toBe('100')
+
+            $max(200)
+
+            expect(range.value).toBe('150')
+            expect($volume()).toBe('150')
+          })
+
+          it('should put the value of a range back when its type is an accessor', () => {
+            const $max = signal(100)
+            const { container } = render(() => input({
+              type: () => 'range',
+              max: $max,
+              value: signal('150')
+            }))
+
+            $max(200)
+
+            expect(container.querySelector('input')!.value).toBe('150')
+          })
+
+          it('should take the value of a range before its bounds', () => {
+            const { container } = render(() => input({
+              type: 'range',
+              value: signal('150'),
+              max: 200
+            }))
+
+            expect(container.querySelector('input')!.value).toBe('150')
+          })
+
+          it('should leave a plain value where the user has moved it when a bound changes', () => {
+            const $max = signal(100)
+            const { container } = render(() => input({
+              type: 'range',
+              max: $max,
+              value: 20
+            }))
+            const range = container.querySelector('input')!
+
+            fireEvent.input(range, {
+              target: {
+                value: '60'
+              }
+            })
+            $max(200)
+
+            expect(range.value).toBe('60')
+          })
+
+          it('should leave the text of another type when its bounds change', () => {
+            const $max = signal(100)
+            const { container } = render(() => input({
+              type: 'number',
+              max: $max,
+              value: () => '1'
+            }))
+            const field = container.querySelector('input')!
+
+            fireEvent.input(field, {
+              target: {
+                value: '15'
+              }
+            })
+            $max(200)
+
+            expect(field.value).toBe('15')
+          })
+
           it('should follow a default value one way', () => {
             const $default = signal('a')
             const { container } = render(() => input({
