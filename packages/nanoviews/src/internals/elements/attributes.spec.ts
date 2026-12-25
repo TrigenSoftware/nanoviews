@@ -1,4 +1,5 @@
 import {
+  vi,
   describe,
   it,
   expect,
@@ -53,6 +54,38 @@ describe('nanoviews', () => {
 
             expect(target.ownerDocument.activeElement).not.toBe(target)
             expect(target.hasAttribute('autofocus')).toBe(false)
+          })
+        })
+
+        describe('reactive value', () => {
+          it('should be written only when it changes', () => {
+            const $plant = signal({
+              name: 'Basil',
+              watered: false
+            })
+            const { container } = render(() => button({
+              title: () => $plant().name,
+              disabled: () => $plant().name === 'Mint'
+            })('Water'))
+            const target = container.querySelector('button')!
+            const setAttribute = vi.spyOn(target, 'setAttribute')
+            const removeAttribute = vi.spyOn(target, 'removeAttribute')
+
+            $plant({
+              name: 'Basil',
+              watered: true
+            })
+
+            expect(setAttribute).not.toHaveBeenCalled()
+            expect(removeAttribute).not.toHaveBeenCalled()
+
+            $plant({
+              name: 'Mint',
+              watered: true
+            })
+
+            expect(setAttribute.mock.calls).toEqual([['title', 'Mint'], ['disabled', true]])
+            expect(removeAttribute).not.toHaveBeenCalled()
           })
         })
 

@@ -55,13 +55,23 @@ export function setAttribute(element: Element, name: string, $value: unknown) {
     }
 
     if (isAccessor($value)) {
-      deferEffect(() => {
-        const value = ($value as Accessor<Primitive>)()
+      let value: Primitive
 
-        if (isEmptyAttribute(name, value)) {
-          element.removeAttribute(name)
-        } else {
-          element.setAttribute(name, value as string)
+      deferEffect(() => {
+        const prev = value
+
+        value = ($value as Accessor<Primitive>)()
+
+        // A function, those of `is` and `when` too, runs on every change of
+        // what it reads and often comes to the same value. Writing that again
+        // costs a write, and in Chromium a write of `min`, `max` or `step`
+        // wipes a half-typed date, even with the same value
+        if (value !== prev) {
+          if (isEmptyAttribute(name, value)) {
+            element.removeAttribute(name)
+          } else {
+            element.setAttribute(name, value as string)
+          }
         }
       }, true)
     } else if (!isEmptyAttribute(name, $value)) {

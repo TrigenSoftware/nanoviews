@@ -905,7 +905,7 @@ const Total = component$(() => {
 Total() // <p title="3 items">Total: <b>13.50</b></p>
 ```
 
-An accessor is not cached: each binding runs it on its own, and again on every change of what it read. That suits an expression used once. A value read in several places, or costly to compute, belongs in a [computed](#computeds), and an expression that an [operator](#operators) covers takes the operator.
+An accessor is not cached: each binding runs it on its own, and again on every change of what it read. A text or an attribute is written only when the result differs from the last one. That suits an expression used once. A value read in several places, or costly to compute, belongs in a [computed](#computeds), and an expression that an [operator](#operators) covers takes the operator.
 
 A component prop that may be static or reactive is typed `Signalish<T>`, which is `T | Accessor<T>`. Children, attributes, class lists and [operators](#operators) take both forms, so a component hands such a prop on as it came. Where it needs the value itself, `$get(value)` reads either form and tracks an accessor. The Components page shows both under Handing Props On, along with `style`, the one place where a prop does not go in as it came.
 

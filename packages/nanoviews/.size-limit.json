@@ -10,14 +10,14 @@
     "name": "All publics (Brotli)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "6.75 kB"
+    "limit": "6.8 kB"
   },
   {
     "name": "Average usage (Gzip)",
     "gzip": true,
     "path": "dist/index.js",
     "import": "{ fragment, div, form, input, button, label, if_, for_, component$, effect$ }",
-    "limit": "4.2 kB"
+    "limit": "4.25 kB"
   },
   {
     "name": "Average usage (Brotli)",
