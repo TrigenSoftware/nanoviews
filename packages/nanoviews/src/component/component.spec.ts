@@ -355,6 +355,42 @@ describe('nanoviews', () => {
         NavLink()
       })
 
+      it('should take a polymorphic component for the default target', () => {
+        const SubmitButton = polymorphic$(({ as = Button, ...props }: PolymorphicProps<typeof Button>, children) => as({
+          type: 'submit',
+          ...props
+        })(
+          ...children
+        ))
+        const { container } = render(SubmitButton({
+          variant: 'secondary'
+        })(
+          'Save'
+        ))
+
+        expect(container.innerHTML).toBe('<button class="button button_secondary" type="submit">Save</button>')
+
+        SubmitButton()
+        SubmitButton({
+          as: a,
+          href: '/docs/'
+        })
+
+        SubmitButton({
+          // @ts-expect-error the button keeps the type of its own prop
+          variant: 'tertiary'
+        })
+        SubmitButton({
+          // @ts-expect-error a button has no `href`
+          href: '/docs/'
+        })
+        SubmitButton({
+          as: a,
+          // @ts-expect-error a link has no `variant`
+          variant: 'secondary'
+        })
+      })
+
       it('should require `as` when the render has no default target', () => {
         interface CloseButtonProps extends PolymorphicProps<'button'> {
           as: ElementFactory<'button'>
