@@ -49,7 +49,8 @@ export function component$<
  * written for the default target: its props extend `PolymorphicProps` of
  * that target, and it sets the default of `as`. The component takes its own
  * props and those of the target in `as`, the default one without it, and
- * only the targets that `PolymorphicProps` allows
+ * only the targets that `PolymorphicProps` allows. A render with no default
+ * declares `as` required, and so the component requires it
  * @param render - Function to render the component with props and children
  * @returns The polymorphic component
  */

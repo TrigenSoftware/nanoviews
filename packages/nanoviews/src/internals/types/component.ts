@@ -82,7 +82,8 @@ type IsSame<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B
 /**
  * The own props of a polymorphic render: its props but `as` and those it
  * takes from the default target as they are. A prop declared again with a
- * type of its own, such as the `color` of a kit, is an own one
+ * type of its own, such as the `color` of a kit, is an own one. So is `as`
+ * that the render declares required, as it has no default for it
  */
 export type PolymorphicOwnProps<P extends { as?: PolymorphicTarget }> = {
   [K in keyof P as K extends 'as' | typeof targets
@@ -90,7 +91,9 @@ export type PolymorphicOwnProps<P extends { as?: PolymorphicTarget }> = {
     : K extends keyof PropsOf<NonNullable<P['as']>>
       ? IsSame<P[K], PropsOf<NonNullable<P['as']>>[K]> extends true ? never : K
       : K]: P[K]
-}
+} & (undefined extends P['as'] ? unknown : {
+  as: PolymorphicTarget
+})
 
 /**
  * The props of a polymorphic component called with a target: its own props,

@@ -15,6 +15,7 @@ import type {
   Attributes,
   Child,
   Component,
+  ElementFactory,
   LazyElement,
   PolymorphicProps,
   PropsOf
@@ -352,6 +353,49 @@ describe('nanoviews', () => {
 
         // @ts-expect-error the default link takes its `to`
         NavLink()
+      })
+
+      it('should require `as` when the render has no default target', () => {
+        interface CloseButtonProps extends PolymorphicProps<'button'> {
+          as: ElementFactory<'button'>
+        }
+
+        const CloseButton = polymorphic$(({ as, ...props }: CloseButtonProps, children) => as({
+          'aria-label': 'Close',
+          ...props
+        })(
+          ...children
+        ))
+        const { container } = render(CloseButton({
+          as: Button,
+          variant: 'secondary'
+        })(
+          '×'
+        ))
+
+        expect(container.innerHTML).toBe('<button class="button button_secondary" aria-label="Close">×</button>')
+        expectTypeOf<object>().not.toExtend<Pick<PropsOf<typeof CloseButton>, 'as'>>()
+
+        CloseButton({
+          as: Link,
+          to: '/home'
+        })
+
+        // @ts-expect-error nothing to render
+        CloseButton()
+        // @ts-expect-error nor here
+        CloseButton({
+          type: 'submit'
+        })
+        // @ts-expect-error the link takes its `to`
+        CloseButton({
+          as: Link
+        })
+        CloseButton({
+          as: button,
+          // @ts-expect-error a button has no `href`
+          href: '/docs/'
+        })
       })
 
       it('should take no children when the render has no children parameter', () => {
