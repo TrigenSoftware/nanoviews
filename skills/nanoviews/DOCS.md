@@ -1835,6 +1835,43 @@ Button({
 
 The default target can be a component as well: `PolymorphicProps<typeof Link>` in the props, `as = Link` in the render. A void element, such as `input`, is no target, since it takes no children. A prop of the component's own may take the name of an attribute, the way a kit has a `color` of its own: declared again with a type of its own, it stays the component's prop whatever the target.
 
+A component with no default target declares `as` again, as a required prop, and its caller always picks one:
+
+```ts
+import { type ElementFactory, type PolymorphicProps, polymorphic$ } from 'nanoviews'
+
+interface BackButtonProps extends PolymorphicProps<'button'> {
+  as: ElementFactory<'button'>
+}
+
+const BackButton = polymorphic$((
+  {
+    as,
+    ...props
+  }: BackButtonProps,
+  children
+) => (
+  as({
+    onClick() {
+      history.back()
+    },
+    ...props
+  })(
+    ...children
+  )
+))
+
+BackButton({
+  as: Button,
+  variant: 'secondary'
+})(
+  'Back'
+)
+// <button class="button button_secondary">Back</button>
+
+BackButton() // type error: there is nothing to render
+```
+
 A second type argument of `PolymorphicProps` limits `as` to the targets it names, the default one aside:
 
 ```ts
