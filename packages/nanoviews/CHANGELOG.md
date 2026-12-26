@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.5](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.4...v2.1.5) (2026-12-26)
+
+### Bug Fixes
+
+* keep the caret at the end when the value of a focused control is rewritten ([#153](https://github.com/TrigenSoftware/nanoviews/issues/153)) ([dc11ac9](https://github.com/TrigenSoftware/nanoviews/commit/dc11ac935d867e63bd119246979b80967a775831))
+* type `currentTarget` by the element, and pass the type check of TypeScript 5 ([#152](https://github.com/TrigenSoftware/nanoviews/issues/152)) ([b5c194b](https://github.com/TrigenSoftware/nanoviews/commit/b5c194b4981ee87ecef0ff33f6dacadeaf10fff4))
+
 ## [2.1.4](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.3...v2.1.4) (2026-12-26)
 
 ### Bug Fixes
