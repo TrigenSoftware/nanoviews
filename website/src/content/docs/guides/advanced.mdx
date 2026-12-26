@@ -225,7 +225,7 @@ const SearchField = component$(({ onEnter, ...props }: SearchFieldProps) => {
 
 | Type | Description |
 | --- | --- |
-| `Event<T>`, `MouseEvent<T>`, `KeyboardEvent<T>`, `PointerEvent<T>`, `FocusEvent<T>`, `ChangeEvent<T>`, `FormEvent<T>`... | The native event with `target` typed as `T`. Importing one hides the DOM type of the same name in that module. |
+| `Event<T>`, `MouseEvent<T>`, `KeyboardEvent<T>`, `PointerEvent<T>`, `FocusEvent<T>`, `ChangeEvent<T>`, `FormEvent<T>`... | The native event with `target` and `currentTarget` typed as `T`. Importing one hides the DOM type of the same name in that module. |
 | `EventHandler<E>`, `MouseEventHandler<T>`, `KeyboardEventHandler<T>`... | The type of an `on*` handler. |
 | `DOMAttributes<T>` | The `on*` handlers every element takes. |
 | `ModifierKey` | The key names `getModifierState` takes. |

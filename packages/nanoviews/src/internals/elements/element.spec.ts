@@ -2,7 +2,8 @@ import {
   vi,
   describe,
   it,
-  expect
+  expect,
+  expectTypeOf
 } from 'vitest'
 import { composeStories } from '@nanoviews/storybook'
 import {
@@ -190,6 +191,19 @@ describe('nanoviews', () => {
           fireEvent.click(screen.getByRole('button'))
 
           expect(onClick).toHaveBeenCalled()
+        })
+
+        it('should type the targets of an event by the element', () => {
+          createElement('input', {
+            onInput(event) {
+              expectTypeOf(event.target).toExtend<HTMLInputElement>()
+              expectTypeOf(event.currentTarget).toExtend<HTMLInputElement>()
+            },
+            onKeyDown(event) {
+              expectTypeOf(event.target).toExtend<HTMLInputElement>()
+              expectTypeOf(event.currentTarget).toExtend<HTMLInputElement>()
+            }
+          })
         })
 
         it('should handle events that do not bubble', () => {

@@ -23,6 +23,7 @@ import type {
 
 type TargetEvent<T extends EventTarget, E extends NativeEvent> = E & {
   target: T
+  currentTarget: T
 }
 
 type TargetEventExt<T extends EventTarget, E extends NativeEvent, Ext extends Record<string, unknown>> = Omit<TargetEvent<T, E>, keyof Ext> & Ext

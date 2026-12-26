@@ -11,9 +11,14 @@ export type NativePointerEvent = PointerEvent
 export type NativeTransitionEvent = TransitionEvent
 export type NativeUIEvent = UIEvent
 export type NativeWheelEvent = WheelEvent
-export type NativeCommandEvent = CommandEvent
 export type NativeContentVisibilityAutoStateChangeEvent = ContentVisibilityAutoStateChangeEvent
 export type NativeFormDataEvent = FormDataEvent
 export type NativePictureInPictureEvent = PictureInPictureEvent
 export type NativeSecurityPolicyViolationEvent = SecurityPolicyViolationEvent
 export type NativeToggleEvent = ToggleEvent
+
+// Its own, as the DOM types have no `CommandEvent` before TypeScript 6
+export interface NativeCommandEvent extends Event {
+  readonly command: string
+  readonly source: Element | null
+}

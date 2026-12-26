@@ -347,7 +347,7 @@ Boolean ARIA states such as `aria-expanded` and `aria-hidden` are typed as a boo
 
 An attribute named `on` plus the PascalCase DOM event name is an event handler: `onClick`, `onInput`, `onKeyDown`, `onPointerDown`. The DOM name is the rest of the key in lowercase, so the double click is `onDblClick`, and React's `onDoubleClick` is a type error. A `Capture` suffix listens in the capture phase: `onClickCapture`.
 
-The handler gets the native event, with `target` typed as the element the handler is set on:
+The handler gets the native event, with `target` and `currentTarget` typed as the element the handler is set on:
 
 ```ts
 import { input } from 'nanoviews'
@@ -361,6 +361,8 @@ input({
   }
 })
 ```
+
+An event that has bubbled up from a child has the child in `target`, whatever the type says: on an element with children read `currentTarget`.
 
 A handler is not tracked: the signals it reads subscribe nothing, so a plain call reads the current value. Its writes are not batched: each write updates the DOM on its own, so writes that belong together go into `batch`:
 
@@ -3497,12 +3499,12 @@ const SearchField = component$(({ onEnter, ...props }: SearchFieldProps) => {
 
 ### Events
 
-| Type                                                                                                                     | Description                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `Event<T>`, `MouseEvent<T>`, `KeyboardEvent<T>`, `PointerEvent<T>`, `FocusEvent<T>`, `ChangeEvent<T>`, `FormEvent<T>`... | The native event with `target` typed as `T`. Importing one hides the DOM type of the same name in that module. |
-| `EventHandler<E>`, `MouseEventHandler<T>`, `KeyboardEventHandler<T>`...                                                  | The type of an `on*` handler.                                                                                  |
-| `DOMAttributes<T>`                                                                                                       | The `on*` handlers every element takes.                                                                        |
-| `ModifierKey`                                                                                                            | The key names `getModifierState` takes.                                                                        |
+| Type                                                                                                                     | Description                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `Event<T>`, `MouseEvent<T>`, `KeyboardEvent<T>`, `PointerEvent<T>`, `FocusEvent<T>`, `ChangeEvent<T>`, `FormEvent<T>`... | The native event with `target` and `currentTarget` typed as `T`. Importing one hides the DOM type of the same name in that module. |
+| `EventHandler<E>`, `MouseEventHandler<T>`, `KeyboardEventHandler<T>`...                                                  | The type of an `on*` handler.                                                                                                      |
+| `DOMAttributes<T>`                                                                                                       | The `on*` handlers every element takes.                                                                                            |
+| `ModifierKey`                                                                                                            | The key names `getModifierState` takes.                                                                                            |
 
 ### Values
 
