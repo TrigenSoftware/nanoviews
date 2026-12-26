@@ -59,8 +59,9 @@ declare const targets: unique symbol
 
 /**
  * The props of a polymorphic render: `as` of the default target, given by its
- * tag name or as it is, and the props of that target. The targets that `as`
- * may take besides the default one are all of them, or those given second
+ * tag name or as it is, and the props of that target but its own `as`. The
+ * targets that `as` may take besides the default one are all of them, or those
+ * given second
  */
 export type PolymorphicProps<
   T extends ElementName | PolymorphicTarget,
@@ -68,7 +69,7 @@ export type PolymorphicProps<
 > = {
   as?: TargetOf<T>
   [targets]?: TargetOf<T | A>
-} & (TargetOf<T> extends PolymorphicTarget ? PropsOf<TargetOf<T>> : never)
+} & (TargetOf<T> extends PolymorphicTarget ? Omit<PropsOf<TargetOf<T>>, 'as'> : never)
 
 /**
  * The targets the `as` of a polymorphic render may take
