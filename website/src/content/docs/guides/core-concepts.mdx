@@ -226,7 +226,7 @@ The state of a form control is not an attribute: `value` of `input`, `textarea` 
 
 An attribute named `on` plus the PascalCase DOM event name is an event handler: `onClick`, `onInput`, `onKeyDown`, `onPointerDown`. The DOM name is the rest of the key in lowercase, so the double click is `onDblClick`, and React's `onDoubleClick` is a type error. A `Capture` suffix listens in the capture phase: `onClickCapture`.
 
-The handler gets the native event, with `target` typed as the element the handler is set on:
+The handler gets the native event, with `target` and `currentTarget` typed as the element the handler is set on:
 
 ```ts
 import { input } from 'nanoviews'
@@ -240,6 +240,8 @@ input({
   }
 })
 ```
+
+An event that has bubbled up from a child has the child in `target`, whatever the type says: on an element with children read `currentTarget`.
 
 A handler is not tracked: the signals it reads subscribe nothing, so a plain call reads the current value. Its writes are not batched: each write updates the DOM on its own, so writes that belong together go into [`batch`](/guides/advanced/#batching):
 
