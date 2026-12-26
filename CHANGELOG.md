@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.3](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.2...v2.1.3) (2026-12-26)
+
+### Bug Fixes
+
+* **nanoviews:** require `as` in a `polymorphic$` component whose render has no default for it ([#148](https://github.com/TrigenSoftware/nanoviews/issues/148)) ([0db01b9](https://github.com/TrigenSoftware/nanoviews/commit/0db01b963634f230dca0e41406fdecee1e08ba69))
+
 ## [2.1.2](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.1...v2.1.2) (2026-12-25)
 
 ### Bug Fixes
