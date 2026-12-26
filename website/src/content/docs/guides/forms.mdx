@@ -145,6 +145,8 @@ input({
 })
 ```
 
+A handler may write the signal too, to put a card number into groups say, and the control shows the new text at once. The caret keeps its place in the text, and one at the end stays at the end. To put it elsewhere, before a suffix say, call `event.target.setSelectionRange` after the write.
+
 The `Capture` handlers of the control run before the binding, while the signal still holds the previous value. One that calls `stopPropagation` refuses the input: the signal keeps its value, the control goes back to it, and the handlers after the binding do not run. Neither `input` nor `change` can be prevented, so `preventDefault` does nothing here.
 
 ```ts

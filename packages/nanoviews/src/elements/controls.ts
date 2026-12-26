@@ -39,15 +39,16 @@ function setInput(
     input.defaultValue = next as string
   } else if (input.matches(':focus')) {
     // The user is in the control: the value it already shows is left alone,
-    // for the caret and an IME composition, and a different one is written
-    // with the selection put back, the way React does after a commit. It is
-    // `null` on the types without a selection, `number` or `email` say
+    // for the caret and an IME composition. A different one moves the caret
+    // to the end: one that stood there stays, as the user types on from it,
+    // and any other is put back. The selection is `null` on the types without
+    // one, `number` or `email` say
     if (input.value !== next) {
-      const { selectionStart, selectionEnd, selectionDirection } = input
+      const { value, selectionStart, selectionEnd, selectionDirection } = input
 
       input.value = next as string
 
-      if (selectionStart !== null) {
+      if (selectionStart !== null && selectionStart < value.length) {
         input.setSelectionRange(selectionStart, selectionEnd, selectionDirection!)
       }
     }

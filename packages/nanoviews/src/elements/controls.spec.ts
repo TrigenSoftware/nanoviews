@@ -207,6 +207,23 @@ describe('nanoviews', () => {
             expect(textbox.selectionDirection).toBe('backward')
           })
 
+          it('should keep the caret at the end when the value is rewritten into a longer one', () => {
+            const $value = signal('')
+            const { container } = render(() => input({
+              value: $value,
+              onInput: () => $value(text => text.replace(/\d{4}(?=\d)/, '$& '))
+            }))
+            const textbox = container.querySelector('input')!
+
+            textbox.focus()
+            textbox.value = '12345'
+            fireEvent.input(textbox)
+
+            expect(textbox.value).toBe('1234 5')
+            expect(textbox.selectionStart).toBe(6)
+            expect(textbox.selectionEnd).toBe(6)
+          })
+
           it('should set a plain value', () => {
             const { container } = render(() => input({
               value: 'Hello, world!'
