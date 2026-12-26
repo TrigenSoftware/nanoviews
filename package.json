@@ -2,7 +2,7 @@
   "name": "nanoviews-monorepo",
   "type": "module",
   "private": true,
-  "version": "2.1.3",
+  "version": "2.1.4",
   "description": "A small Direct DOM library for building user interfaces.",
   "author": "dangreen",
   "license": "MIT",

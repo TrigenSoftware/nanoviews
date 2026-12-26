@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.4](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.3...v2.1.4) (2026-12-26)
+
+### Bug Fixes
+
+* let a polymorphic component be the default target of another one ([#150](https://github.com/TrigenSoftware/nanoviews/issues/150)) ([c3619b3](https://github.com/TrigenSoftware/nanoviews/commit/c3619b392590ccd1bd58dc50f102f5c2ca8e4b62))
+
 ## [2.1.3](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.2...v2.1.3) (2026-12-26)
 
 ### Bug Fixes
