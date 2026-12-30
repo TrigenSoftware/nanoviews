@@ -206,6 +206,26 @@ describe('nanoviews', () => {
           })
         })
 
+        it('should type an event by its own interface', () => {
+          createElement('form', {
+            onSubmit(event) {
+              expectTypeOf(event.submitter).toEqualTypeOf<HTMLElement | null>()
+              expectTypeOf(event.currentTarget).toExtend<HTMLFormElement>()
+            }
+          })
+          createElement('input', {
+            onBeforeInput(event) {
+              expectTypeOf(event.data).toEqualTypeOf<string | null>()
+              expectTypeOf(event.inputType).toEqualTypeOf<string>()
+            }
+          })
+          createElement('video', {
+            onEncrypted(event) {
+              expectTypeOf(event.initDataType).toEqualTypeOf<string>()
+            }
+          })
+        })
+
         it('should handle events that do not bubble', () => {
           const onFocus = vi.fn()
           const onPlay = vi.fn()

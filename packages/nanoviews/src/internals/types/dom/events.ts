@@ -16,8 +16,11 @@ import type {
   NativeCommandEvent,
   NativeContentVisibilityAutoStateChangeEvent,
   NativeFormDataEvent,
+  NativeInputEvent,
+  NativeMediaEncryptedEvent,
   NativePictureInPictureEvent,
   NativeSecurityPolicyViolationEvent,
+  NativeSubmitEvent,
   NativeToggleEvent
 } from './native.js'
 
@@ -73,8 +76,11 @@ export type WheelEvent<T extends EventTarget = EventTarget> = TargetEvent<T, Nat
 export type CommandEvent<T extends EventTarget = EventTarget> = TargetEvent<T, NativeCommandEvent>
 export type ContentVisibilityAutoStateChangeEvent<T extends EventTarget = EventTarget> = TargetEvent<T, NativeContentVisibilityAutoStateChangeEvent>
 export type FormDataEvent<T extends EventTarget = EventTarget> = TargetEvent<T, NativeFormDataEvent>
+export type InputEvent<T extends EventTarget = EventTarget> = TargetEvent<T, NativeInputEvent>
+export type MediaEncryptedEvent<T extends EventTarget = EventTarget> = TargetEvent<T, NativeMediaEncryptedEvent>
 export type PictureInPictureEvent<T extends EventTarget = EventTarget> = TargetEvent<T, NativePictureInPictureEvent>
 export type SecurityPolicyViolationEvent<T extends EventTarget = EventTarget> = TargetEvent<T, NativeSecurityPolicyViolationEvent>
+export type SubmitEvent<T extends EventTarget = EventTarget> = TargetEvent<T, NativeSubmitEvent>
 export type ToggleEvent<T extends EventTarget = EventTarget> = TargetEvent<T, NativeToggleEvent>
 
 export type EventHandler<E extends Event> = { bivarianceHack(event: E): void }['bivarianceHack']
@@ -98,8 +104,11 @@ export type TransitionEventHandler<T extends EventTarget = EventTarget> = EventH
 export type CommandEventHandler<T extends EventTarget = EventTarget> = EventHandler<CommandEvent<T>>
 export type ContentVisibilityAutoStateChangeEventHandler<T extends EventTarget = EventTarget> = EventHandler<ContentVisibilityAutoStateChangeEvent<T>>
 export type FormDataEventHandler<T extends EventTarget = EventTarget> = EventHandler<FormDataEvent<T>>
+export type InputEventHandler<T extends EventTarget = EventTarget> = EventHandler<InputEvent<T>>
+export type MediaEncryptedEventHandler<T extends EventTarget = EventTarget> = EventHandler<MediaEncryptedEvent<T>>
 export type PictureInPictureEventHandler<T extends EventTarget = EventTarget> = EventHandler<PictureInPictureEvent<T>>
 export type SecurityPolicyViolationEventHandler<T extends EventTarget = EventTarget> = EventHandler<SecurityPolicyViolationEvent<T>>
+export type SubmitEventHandler<T extends EventTarget = EventTarget> = EventHandler<SubmitEvent<T>>
 export type ToggleEventHandler<T extends EventTarget = EventTarget> = EventHandler<ToggleEvent<T>>
 
 /**
@@ -148,14 +157,14 @@ export interface DOMAttributes<T extends EventTarget = EventTarget> extends Cust
   // Form Events
   onChange?: FormEventHandler<T> | undefined
   onChangeCapture?: FormEventHandler<T> | undefined
-  onBeforeInput?: FormEventHandler<T> | undefined
-  onBeforeInputCapture?: FormEventHandler<T> | undefined
+  onBeforeInput?: InputEventHandler<T> | undefined
+  onBeforeInputCapture?: InputEventHandler<T> | undefined
   onInput?: FormEventHandler<T> | undefined
   onInputCapture?: FormEventHandler<T> | undefined
   onReset?: FormEventHandler<T> | undefined
   onResetCapture?: FormEventHandler<T> | undefined
-  onSubmit?: FormEventHandler<T> | undefined
-  onSubmitCapture?: FormEventHandler<T> | undefined
+  onSubmit?: SubmitEventHandler<T> | undefined
+  onSubmitCapture?: SubmitEventHandler<T> | undefined
   onInvalid?: FormEventHandler<T> | undefined
   onInvalidCapture?: FormEventHandler<T> | undefined
   onFormData?: FormDataEventHandler<T> | undefined
@@ -190,8 +199,8 @@ export interface DOMAttributes<T extends EventTarget = EventTarget> extends Cust
   onDurationChangeCapture?: TargetEventHandler<T> | undefined
   onEmptied?: TargetEventHandler<T> | undefined
   onEmptiedCapture?: TargetEventHandler<T> | undefined
-  onEncrypted?: TargetEventHandler<T> | undefined
-  onEncryptedCapture?: TargetEventHandler<T> | undefined
+  onEncrypted?: MediaEncryptedEventHandler<T> | undefined
+  onEncryptedCapture?: MediaEncryptedEventHandler<T> | undefined
   onEnded?: TargetEventHandler<T> | undefined
   onEndedCapture?: TargetEventHandler<T> | undefined
   onLoadedData?: TargetEventHandler<T> | undefined

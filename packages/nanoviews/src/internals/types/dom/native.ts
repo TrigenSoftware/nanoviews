@@ -13,8 +13,11 @@ export type NativeUIEvent = UIEvent
 export type NativeWheelEvent = WheelEvent
 export type NativeContentVisibilityAutoStateChangeEvent = ContentVisibilityAutoStateChangeEvent
 export type NativeFormDataEvent = FormDataEvent
+export type NativeInputEvent = InputEvent
+export type NativeMediaEncryptedEvent = MediaEncryptedEvent
 export type NativePictureInPictureEvent = PictureInPictureEvent
 export type NativeSecurityPolicyViolationEvent = SecurityPolicyViolationEvent
+export type NativeSubmitEvent = SubmitEvent
 export type NativeToggleEvent = ToggleEvent
 
 // Its own, as the DOM types have no `CommandEvent` before TypeScript 6
