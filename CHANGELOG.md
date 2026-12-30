@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.6](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.5...v2.1.6) (2026-12-30)
+
+### Bug Fixes
+
+* **nanoviews:** type the events of `onSubmit`, `onBeforeInput` and `onEncrypted` by their own interfaces ([#155](https://github.com/TrigenSoftware/nanoviews/issues/155)) ([b883242](https://github.com/TrigenSoftware/nanoviews/commit/b88324238d9b5c8ad8968d8771c645b5c76c883e))
+
 ## [2.1.5](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.4...v2.1.5) (2026-12-26)
 
 ### Bug Fixes
