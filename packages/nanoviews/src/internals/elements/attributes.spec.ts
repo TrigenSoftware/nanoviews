@@ -13,6 +13,8 @@ import {
 import { signal } from 'kida'
 import { button } from '../../elements/elements.js'
 import { input } from '../../elements/controls.js'
+import { effect$ } from '../../component/effect.js'
+import { show_ } from '../../flow/show.js'
 import * as Stories from './attributes.stories.js'
 
 const {
@@ -207,6 +209,87 @@ describe('nanoviews', () => {
               expect.any(HTMLButtonElement),
               null
             ])
+          })
+
+          it('should keep the element while a `show_` hides it', () => {
+            const $visible = signal(true)
+            const ref = signal<Element | null>(null)
+            const { unmount } = render(() => show_($visible, () => button({
+              ref
+            })('Click me!')))
+            const target = screen.getByRole('button')
+
+            $visible(false)
+
+            expect(target.isConnected).toBe(false)
+            expect(ref()).toBe(target)
+
+            $visible(true)
+
+            expect(target.isConnected).toBe(true)
+            expect(ref()).toBe(target)
+
+            unmount()
+
+            expect(ref()).toBe(null)
+          })
+
+          it('should call a callback of a `show_` once for the element and once for the unmount', () => {
+            const $visible = signal(true)
+            const seen: (Element | null)[] = []
+            const { unmount } = render(() => show_($visible, () => button({
+              ref: (element) => {
+                seen.push(element)
+              }
+            })('Click me!')))
+            const target = screen.getByRole('button')
+
+            $visible(false)
+            $visible(true)
+            unmount()
+
+            expect(seen).toEqual([target, null])
+          })
+
+          it('should drop the element of a `show_` that was never shown on unmount', () => {
+            const ref = signal<Element | null>(null)
+            const { unmount } = render(() => show_(signal(false), () => button({
+              ref
+            })('Click me!')))
+
+            expect(ref()).toBeInstanceOf(HTMLButtonElement)
+
+            unmount()
+
+            expect(ref()).toBe(null)
+          })
+
+          it('should stop an effect opened in a callback while a `show_` hides the element', () => {
+            const $visible = signal(true)
+            const log: string[] = []
+            const { unmount } = render(() => show_($visible, () => button({
+              ref: (element) => {
+                if (element) {
+                  effect$(() => {
+                    log.push('start')
+
+                    return () => log.push('stop')
+                  })
+                }
+              }
+            })('Click me!')))
+
+            $visible(false)
+
+            expect(log).toEqual(['start', 'stop'])
+
+            $visible(true)
+
+            expect(log).toEqual(['start', 'stop', 'start'])
+
+            unmount()
+
+            expect(log).toEqual(['start', 'stop', 'start', 'stop'])
           })
 
           it('should pass over an undefined ref', () => {

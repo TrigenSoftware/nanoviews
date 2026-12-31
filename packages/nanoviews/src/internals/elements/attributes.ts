@@ -41,7 +41,8 @@ export function setAttribute(element: Element, name: string, $value: unknown) {
     if (isFunction($value)) {
       ($value as WritableSignal<Element | null>)(element)
 
-      deferEffect(() => () => ($value as WritableSignal<Element | null>)(null))
+      // `show_` hides the element and keeps it, so a pause does not let go of it
+      deferEffect(() => () => ($value as WritableSignal<Element | null>)(null), true)
     } else if ($value) {
       for (const ref of $value as unknown[]) {
         setAttribute(element, name, ref)

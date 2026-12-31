@@ -703,7 +703,7 @@ const Panel = component$((
 })
 ```
 
-Inside `show_`, the first hide sets the ref to `null`, and showing the subtree again does not set it back. A subtree that needs a ref goes into `if_`.
+Inside `show_` a ref keeps its element while the subtree is hidden: the element is only out of the document, and the same one comes back. The ref receives `null` once the block itself is destroyed.
 
 ### `autoFocus`
 
@@ -1988,7 +1988,7 @@ A plain value picks the branch once, at build time: `if_(isAdmin)(() => li()('Se
 `show_` hides and shows a child instead of rebuilding it. The child is built once, when the block is built, even if the value is falsy then. Hiding parks the tree instead of destroying it:
 
 - The nodes leave the document and are kept: showing puts the same nodes back.
-- Local state is kept: the signals the render created live on.
+- Local state is kept: the signals the render created live on, and a `ref` keeps its element.
 - Bindings keep updating: text, attributes and `style` follow their signals while hidden, so the tree comes back up to date.
 - `effect$` effects stop: their cleanups run on hide, while the DOM is still attached, and they run again on show, with `warmup` set to `true` as on the first run.
 
@@ -2048,7 +2048,7 @@ show_($visible, () => Stopwatch())
 
 A plain value renders the child or nothing: `show_(false, render)` never calls `render`.
 
-> Keep portals and refs out of show\_: Hiding runs the cleanups a `portal` and a `ref` register, the way it runs those of `effect$`: the portal removes its content, the `ref` receives `null`, and showing again restores neither. Put the `show_` inside the portal instead, `portal(() => document.body, show_($open, () => Modal()))`: the parked DOM leaves the target and comes back with its state. A subtree that needs a live `ref` belongs in `if_`. See `portal`.
+> Keep portals out of show\_: Hiding runs the cleanup a `portal` registers, the way it runs those of `effect$`: the portal removes its content, and showing again does not restore it. Put the `show_` inside the portal instead, `portal(() => document.body, show_($open, () => Modal()))`: the parked DOM leaves the target and comes back with its state. See `portal`.
 
 ## `switch_`
 
@@ -2167,7 +2167,7 @@ $tab('settings')
 // <b>Settings</b>
 ```
 
-The counter keeps its count while another tab is open: with `switch_` it would start from zero every time its tab comes back. A parked case follows the rules of `show_`: its bindings keep it up to date, its `effect$` effects run only while it is shown, and a `portal` or a live `ref` does not belong in it. A write that keeps the same case matching wakes no case, and a plain value builds the matching case alone.
+The counter keeps its count while another tab is open: with `switch_` it would start from zero every time its tab comes back. A parked case follows the rules of `show_`: its bindings keep it up to date, its `effect$` effects run only while it is shown, and a `portal` does not belong in it. A write that keeps the same case matching wakes no case, and a plain value builds the matching case alone.
 
 ## `show_match_`
 
@@ -3384,8 +3384,6 @@ portal(
 ```
 
 While `$open` is false, the parked tree is out of the target, and it comes back with its state on show.
-
-The same goes for `ref` under `show_`: the element is handed over once, when it is built, and hiding hands over `null`, so after the first hide the ref stays `null`. Use `if_` for a subtree whose `ref` matters: every build hands the new element over.
 
 ## Batching
 

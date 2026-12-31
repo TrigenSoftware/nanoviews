@@ -107,8 +107,6 @@ portal(
 
 While `$open` is false, the parked tree is out of the target, and it comes back with its state on show.
 
-The same goes for `ref` under `show_`: the element is handed over once, when it is built, and hiding hands over `null`, so after the first hide the ref stays `null`. Use `if_` for a subtree whose `ref` matters: every build hands the new element over.
-
 ## Batching
 
 A write to a signal flushes at once: the effects and bindings that depend on it run before the write returns. Some writes are held instead, so what depends on them runs once, after all of them:
