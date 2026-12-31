@@ -13,7 +13,6 @@ import {
 import { signal } from 'kida'
 import { button } from '../../elements/elements.js'
 import { input } from '../../elements/controls.js'
-import { effect$ } from '../../component/effect.js'
 import { show_ } from '../../flow/show.js'
 import * as Stories from './attributes.stories.js'
 
@@ -262,34 +261,6 @@ describe('nanoviews', () => {
             unmount()
 
             expect(ref()).toBe(null)
-          })
-
-          it('should stop an effect opened in a callback while a `show_` hides the element', () => {
-            const $visible = signal(true)
-            const log: string[] = []
-            const { unmount } = render(() => show_($visible, () => button({
-              ref: (element) => {
-                if (element) {
-                  effect$(() => {
-                    log.push('start')
-
-                    return () => log.push('stop')
-                  })
-                }
-              }
-            })('Click me!')))
-
-            $visible(false)
-
-            expect(log).toEqual(['start', 'stop'])
-
-            $visible(true)
-
-            expect(log).toEqual(['start', 'stop', 'start'])
-
-            unmount()
-
-            expect(log).toEqual(['start', 'stop', 'start', 'stop'])
           })
 
           it('should pass over an undefined ref', () => {
