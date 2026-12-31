@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.7](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.6...v2.1.7) (2026-12-31)
+
+### Bug Fixes
+
+* **nanoviews:** keep the element in a `ref` while `show_` hides it ([#157](https://github.com/TrigenSoftware/nanoviews/issues/157)) ([c577b9e](https://github.com/TrigenSoftware/nanoviews/commit/c577b9e1c0bd6f96b164f2bd7e24495371307d5d))
+
 ## [2.1.6](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.5...v2.1.6) (2026-12-30)
 
 ### Bug Fixes
