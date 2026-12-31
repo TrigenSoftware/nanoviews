@@ -23,7 +23,7 @@
     "name": "Average usage (Brotli)",
     "path": "dist/index.js",
     "import": "{ fragment, div, form, input, button, label, if_, for_, component$, effect$ }",
-    "limit": "3.95 kB"
+    "limit": "4 kB"
   },
   {
     "name": "SVG usage (Gzip)",

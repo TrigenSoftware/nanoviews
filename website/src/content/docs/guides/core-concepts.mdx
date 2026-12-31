@@ -582,7 +582,7 @@ const Panel = component$((
 })
 ```
 
-Inside [`show_`](/guides/control-flow/#show_), the first hide sets the ref to `null`, and showing the subtree again does not set it back. A subtree that needs a ref goes into `if_`.
+Inside [`show_`](/guides/control-flow/#show_) a ref keeps its element while the subtree is hidden: the element is only out of the document, and the same one comes back. The ref receives `null` once the block itself is destroyed.
 
 ### `autoFocus`
 

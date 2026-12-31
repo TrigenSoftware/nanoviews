@@ -150,7 +150,7 @@ export const TodoList = component$(({ title, $todos, $left }: TodoListProps) => 
 
 ## Pitfalls
 
-- `show_`, `show_switch_` and `show_match_` run the cleanups of a `portal` and of a `ref` on hide and restore neither on show. Put the `show_` inside the portal, `portal(() => document.body, show_($open, () => Modal()))`, and a subtree whose `ref` matters under `if_`.
+- `show_`, `show_switch_` and `show_match_` run the cleanup of a `portal` on hide and do not restore it on show. Put the `show_` inside the portal, `portal(() => document.body, show_($open, () => Modal()))`. A `ref` keeps its element while hidden: that it is set does not say the element is in the document.
 - `for_` keys must be unique: a repeated key renders a row short, or makes the write throw and leaves the old rows on screen. Track by an id, or give no tracker when values repeat.
 - In a `for_` row, read `$item()` and `$index()`, never `$items()`, which wakes every row on every change of the list. A list typed `T[] | null` has read-only rows: keep an edited list non-nullable, `[]` for no items.
 - `record` and `deepRecord` share one cached record per signal, shaped by the first call: use one of them per signal. `pick` throws on a `null` collection, while the children of a record read `undefined`.
