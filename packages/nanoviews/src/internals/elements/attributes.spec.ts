@@ -165,6 +165,19 @@ describe('nanoviews', () => {
             expect(ref()).toBeInstanceOf(HTMLButtonElement)
           })
 
+          it('should set ref once the attributes are set, whatever the order of the keys', () => {
+            const ref = vi.fn((element: HTMLButtonElement | null) => element?.getAttributeNames())
+
+            render(() => button({
+              ref,
+              type: 'button',
+              class: ['btn', 'primary'],
+              title: () => 'Press'
+            })('Click me!'))
+
+            expect(ref).toHaveReturnedWith(['type', 'class', 'title'])
+          })
+
           it('should drop the element on unmount', () => {
             const ref = signal<Element | null>(null)
             const { unmount } = render(() => button({

@@ -1,4 +1,5 @@
 import {
+  vi,
   describe,
   it,
   expect
@@ -69,6 +70,18 @@ describe('nanoviews', () => {
 
           expect(element.getAttribute('tabindex')).toBe('0')
           expect(element.getAttribute('crossorigin')).toBe('anonymous')
+        })
+
+        it('should set ref once the attributes are set, whatever the order of the keys', () => {
+          const ref = vi.fn((element: Element | null) => element?.getAttributeNames())
+
+          createElement({
+            ref,
+            d: 'M0 0',
+            strokeWidth: 2
+          })
+
+          expect(ref).toHaveReturnedWith(['d', 'stroke-width'])
         })
 
         it('should map the name of a reactive attribute once', () => {

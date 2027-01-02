@@ -1,6 +1,5 @@
 import {
   type Accessor,
-  type WritableSignal,
   isAccessor,
   isFunction,
   deferEffect,
@@ -12,6 +11,7 @@ import type {
   Primitive,
   CustomEventWatcher,
   CustomEvents,
+  ElementRef,
   StyleValue,
   TargetEventHandler,
   AttributeSetter,
@@ -36,17 +36,6 @@ export function setAttribute(element: Element, name: string, $value: unknown) {
   if (name === 'autoFocus') {
     if ($get($value)) {
       deferEffect(() => (element as HTMLElement).focus())
-    }
-  } else if (name === 'ref') {
-    if (isFunction($value)) {
-      ($value as WritableSignal<Element | null>)(element)
-
-      // `show_` hides the element and keeps it, so a pause does not let go of it
-      deferEffect(() => () => ($value as WritableSignal<Element | null>)(null), true)
-    } else if ($value) {
-      for (const ref of $value as unknown[]) {
-        setAttribute(element, name, ref)
-      }
     }
   } else if (name === 'style') {
     setStyle(element as HTMLElement | SVGElement, $value as StyleValue)
@@ -77,6 +66,21 @@ export function setAttribute(element: Element, name: string, $value: unknown) {
       }, true)
     } else if (!isEmptyAttribute(name, $value)) {
       element.setAttribute(name, $value as string)
+    }
+  }
+}
+
+// Called once the loop over the attributes is done, so that a callback gets the
+// element with all of them, whatever the order of the keys
+export function setRef(element: Element, ref: ElementRef<Element>) {
+  if (isFunction(ref)) {
+    ref(element)
+
+    // `show_` hides the element and keeps it, so a pause does not let go of it
+    deferEffect(() => () => ref(null), true)
+  } else if (ref) {
+    for (const item of ref) {
+      setRef(element, item)
     }
   }
 }
@@ -134,10 +138,12 @@ export function setAttributes<E extends Element, A extends object>(
 
     if (isEventHandler(key, value)) {
       setEventListener(element, key, value)
-    } else {
+    } else if (key !== 'ref') {
       attributeSetter(element, key, value, attributes as AttributeRecord)
     }
   }
+
+  setRef(element, (attributes as { ref?: ElementRef<Element> }).ref)
 }
 
 /**
