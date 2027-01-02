@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.8](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.7...v2.1.8) (2027-01-02)
+
+### Bug Fixes
+
+* **nanoviews:** set `ref` once the element has all its attributes, whatever the order of the keys ([#161](https://github.com/TrigenSoftware/nanoviews/issues/161)) ([c82b881](https://github.com/TrigenSoftware/nanoviews/commit/c82b8811ded797348643c8207809345bf9c32987))
+* **nanoviews:** set `srcSet` and `src` of an `img` last, so that Safari heeds its `loading`, `sizes` and `referrerPolicy` in any order of the keys ([#160](https://github.com/TrigenSoftware/nanoviews/issues/160)) ([4aae774](https://github.com/TrigenSoftware/nanoviews/commit/4aae77435e6c90ffa9d8c0099bd1fdf7c8bbb2a9))
+
 ## [2.1.7](https://github.com/TrigenSoftware/nanoviews/compare/v2.1.6...v2.1.7) (2026-12-31)
 
 ### Bug Fixes
