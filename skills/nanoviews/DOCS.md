@@ -648,7 +648,7 @@ div()(
 )
 ```
 
-The ref is set while the element is built: before its children are in it, and before it is in the document. Work that needs either, measuring or scrolling say, goes to an `effect$` that reads the signal: it first runs once `mount` has appended the tree.
+The ref is set once the element has all its attributes, whatever the order of the keys, but before its children are in it, and before it is in the document. Work that needs either, measuring or scrolling say, goes to an `effect$` that reads the signal: it first runs once `mount` has appended the tree.
 
 ```ts
 import { signal } from 'nanoviews/store'

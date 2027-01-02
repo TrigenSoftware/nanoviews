@@ -36,6 +36,6 @@
     "name": "SVG usage (Brotli)",
     "path": "dist/svg.js",
     "import": "{ svg, path, circle }",
-    "limit": "1.60 kB"
+    "limit": "1.65 kB"
   }
 ]

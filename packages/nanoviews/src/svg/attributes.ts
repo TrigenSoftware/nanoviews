@@ -1,9 +1,11 @@
 import {
+  type ElementRef,
   type PrimitiveAttributeValue,
   type TargetEventHandler,
   isEventHandler,
   setEventListener,
-  setAttribute
+  setAttribute,
+  setRef
 } from '../internals/index.js'
 
 type AttributeValue = PrimitiveAttributeValue | TargetEventHandler
@@ -39,8 +41,10 @@ export function setAttributes<A extends object>(element: Element, attributes: A)
 
     if (isEventHandler(key, value)) {
       setEventListener(element, key, value)
-    } else {
+    } else if (key !== 'ref') {
       setAttribute(element, attributeNames[key] ??= toAttributeName(key), value)
     }
   }
+
+  setRef(element, (attributes as { ref?: ElementRef<Element> }).ref)
 }
