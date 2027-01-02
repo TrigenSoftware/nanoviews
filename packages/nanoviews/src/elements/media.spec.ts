@@ -12,7 +12,8 @@ import {
 import { signal } from 'kida'
 import {
   audio,
-  video
+  video,
+  img
 } from '../index.js'
 import * as Stories from './media.stories.js'
 
@@ -65,6 +66,28 @@ describe('nanoviews', () => {
 
           expect(player.muted).toBe(true)
           expect(player.hasAttribute('controls')).toBe(true)
+        })
+      })
+
+      describe('img', () => {
+        it('should set `srcSet` and `src` after the other attributes', () => {
+          const { container } = render(() => img({
+            src: () => 'plan.png',
+            srcSet: 'plan-400.png 400w, plan-1600.png 1600w',
+            sizes: '100px',
+            loading: () => 'lazy',
+            referrerPolicy: 'no-referrer',
+            alt: 'Plan'
+          }))
+
+          // The markup lists the attributes as they were set
+          expect(container.innerHTML).toBe('<img sizes="100px" loading="lazy" referrerpolicy="no-referrer" alt="Plan" srcset="plan-400.png 400w, plan-1600.png 1600w" src="plan.png">')
+        })
+
+        it('should be an empty element without attributes', () => {
+          const { container } = render(() => img())
+
+          expect(container.innerHTML).toBe('<img>')
         })
       })
     })
