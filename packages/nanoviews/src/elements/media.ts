@@ -6,6 +6,7 @@ import {
 } from 'kida'
 import {
   type Attributes,
+  createVoidElement,
   createElement,
   setAttribute
 } from '../internals/index.js'
@@ -59,4 +60,21 @@ export function audio(attributes?: Attributes<'audio'>) {
 /* @__NO_SIDE_EFFECTS__ */
 export function video(attributes?: Attributes<'video'>) {
   return createElement('video', attributes, setMediaAttribute)
+}
+
+/**
+ * Describe an `img`. Whatever the order of the keys, `srcSet` and `src` are
+ * set after the other attributes: Safari sends the request as soon as it has
+ * one of them, and a `loading`, a `sizes` or a `referrerPolicy` that comes
+ * later is too late
+ * @param attributes - Element attributes
+ * @returns Element description
+ */
+/* @__NO_SIDE_EFFECTS__ */
+export function img({ srcSet, src, ...attributes }: Attributes<'img'> = {}) {
+  return createVoidElement('img', {
+    ...attributes,
+    srcSet,
+    src
+  })
 }
